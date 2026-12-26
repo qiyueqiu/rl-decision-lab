@@ -1,0 +1,17 @@
+# 本地环境与编辑器
+.venv/
+venv/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Notebook 及实验产生的临时文件
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.log
+maze-run-*/
+dist/

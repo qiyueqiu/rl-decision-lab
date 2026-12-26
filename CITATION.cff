@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "引用实验时请注明篇名、章号、版本和配置。论文中的结果请直接引用原论文。"
+title: "强化学习决策实验室"
+authors:
+  - name: "强化学习决策实验室贡献者"
+    website: "https://github.com/qiyueqiu/rl-decision-lab"
+version: "0.1.0"
+date-released: "2026-12-26"
+repository-code: "https://github.com/qiyueqiu/rl-decision-lab"
+url: "https://github.com/qiyueqiu/rl-decision-lab/releases/tag/v0.1.0"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+license-url: "https://github.com/qiyueqiu/rl-decision-lab/blob/v0.1.0/LICENSE.md"
+keywords:
+  - reinforcement-learning
+  - jupyter-notebook
+  - chinese
+  - decision-making

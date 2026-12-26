@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验场 · 强化学习决策实验室</title>
+<link rel="stylesheet" href="lab/studio.css">
+</head>
+<body>
+<div id="offline-help" role="status" style="max-width:42em;margin:1.5em auto;padding:1em;line-height:1.8">
+  <strong>如何进入实验场</strong>
+  <p>如果这里一直没有游戏画面，当前窗口可能只显示静态预览。请在文件管理器中打开项目文件夹，双击 <code>projects/实验场.html</code>，并保留旁边的 <code>lab</code> 文件夹。可以从上方菜单或左侧目录选择对应章节。</p>
+  <p>只下载了一个文件时，请先下载完整项目并解压。也可以回到 Notebook，原有实验可独立运行。</p>
+</div>
+<header class="mast">
+  <div class="brand">
+    <svg width="37" height="36" aria-hidden="true" viewBox="0 0 46 40"><path fill="#124752" d="M4 3h11v20h12v11H4z"/><path fill="#ed672f" d="M20 3h22v22l-8-8-9 9-7-7 10-9z"/></svg>
+    强化学习实验场
+  </div>
+  <div class="links"><a href="驾驶场.html">实时驾驶场</a><a id="lesson">打开本章 ↗</a><button id="help">操作说明</button></div>
+</header>
+<main>
+  <nav aria-label="选择项目" id="places"></nav>
+  <div class="bench">
+    <article>
+      <div class="title">
+        <h1 id="title"></h1>
+        <div class="scene"><span id="seed"></span><button id="another" title="换用另一组环境随机数">换一关 ↻</button></div>
+      </div>
+      <p id="goal"></p>
+      <div class="stage">
+        <div id="art"></div>
+        <div id="stats"></div>
+      </div>
+      <div id="status" role="status"></div>
+      <div id="actions" aria-label="手动操作"></div>
+      <div class="film">
+        <button id="back" title="退回一拍" aria-label="退回一拍">◀</button>
+        <input id="seek" type="range" value="0" min="0" max="0" aria-label="回放位置">
+        <output for="seek" id="time"></output>
+        <button id="repeat">回放</button>
+        <button id="fork">从此接手</button>
+      </div>
+      <div id="branch"></div>
+    </article>
+    <aside>
+      <h2>这一局交给谁</h2>
+      <div id="pilot" role="group" aria-label="选择操作者"></div>
+      <p id="method"></p>
+      <div class="control">
+        <button id="play" class="primary">自动演示</button><button id="step">单步</button><button id="reset">重开</button>
+      </div>
+      <details id="recipe">
+        <summary>设计自己的策略</summary>
+        <div class="choices">
+          <label>如果<select id="sense"></select></label>
+          <label>大于等于<input id="threshold" type="number" step="any" required></label>
+          <label>就用<select id="yes"></select></label>
+          <label>否则用<select id="no"></select></label>
+          <p id="customNotes"></p>
+          <button id="tryRule">从起点试跑我的规则</button>
+          <label><input id="include" type="checkbox"> 加入同场比较</label>
+        </div>
+      </details>
+      <div class="tools">
+        <h2>改变条件</h2>
+        <div id="settings"></div>
+        <p id="extra"></p>
+      </div>
+      <div class="smallrow"><span>改条件后从同一起点重开</span><button id="defaults">恢复默认</button></div>
+    </aside>
+    <section id="compare">
+      <h2>同场比较</h2>
+      <p id="question"></p>
+      <div class="buttons"><button id="compareHere">比较这一关</button><button id="compareNew">另测 20 关</button></div>
+      <div id="results" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<dialog id="instructions">
+  <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+  <h2>先玩一局，再改条件</h2>
+  <p>画面下方的按钮每次执行一个动作，也可以按数字键。选择另一位操作者后，可单步观察，也可点击画面后按空格播放和暂停。手动模式下点自动演示，使用第三位操作者。</p>
+  <p>拖动回放条，再点“从此接手”。旧路线会留下来供比较。回放只看已经发生的动作，重开保留当前关卡的随机数。换关或改变环境会清除旧路线。</p>
+  <p>展开“设计自己的策略”，选一个观测量和阈值，决定读数高低时分别采用什么动作或策略。点击试跑会从头运行，同场比较可加入自己的规则。</p>
+  <p>每个项目都有两种自动策略，选中即可阅读其使用的信息。先猜哪一方会赢，再运行同场比较。另测会为所有策略换同一批 20 个关卡。页面刷新后，关卡编号会从头开始。改过策略或规则之后，要用新的一批再做判断。</p>
+  <p>页面离线运行，记录只保留在当前页面。每个项目的完整原理、训练实验和数据见相应 Notebook。浏览器下载文件时，可从本地 Jupyter 打开同名章节。</p>
+</dialog>
+<script src="lab/core.js"></script>
+<script src="lab/flight.js"></script>
+<script src="lab/routes.js"></script>
+<script src="lab/workshop.js"></script>
+<script src="lab/city.js"></script>
+<script src="lab/policy.js"></script>
+<script src="lab/studio.js"></script>
+</body>
+</html>
