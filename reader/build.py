@@ -39,6 +39,7 @@ EXTRA = ("research/maze_control.csv","research/maze_results.csv","research/maze_
 MATH = re.compile(r'\$\$(.+?)\$\$|(?<!\\)\$([^$\n]+?)\$', re.S)
 routes = {"README.md":"index.html", **DOCS}
 catalog={}
+cases={}
 formulas=[]
 search=[]
 saved={}
@@ -98,6 +99,10 @@ def adapt(markup, src, page, key, label):
     for tag in doc.select("a[href], img[src]"):
         attr='href' if tag.name=='a' else 'src'
         url=urlsplit(tag[attr])
+        # 本站在在线和离线两种方式下使用同一组书页。
+        if tag[attr]=="https://qiyueqiu.github.io/rl-decision-lab/trial.html":
+            tag[attr]=rel(page,"trial.html")
+            continue
         if url.scheme and url.scheme not in ['https','http']:raise ValueError(tag[attr])
         if url.scheme or url.netloc:
             if tag.name=='img':raise ValueError('插图需要在本地')
@@ -146,6 +151,10 @@ def notebook(src,page,key,label):
     for i,c in enumerate(n['cells']):
         raw="".join(c['source'])
         if c['cell_type']=='markdown':
+            if 'transfer' in c.get('metadata',{}).get('tags',[]):
+                card=re.fullmatch(r'### 再试一题　([^\n]+)\n\n([^\n]+)\n\n<details>\n<summary>.*?</summary>\n\n([^\n]+)\n\n</details>',raw.strip())
+                if not card or not key or key in cases:raise ValueError(f"请检查迁移题 {src}")
+                cases[key]=(*card.groups(),page,label)
             if i==0:raw=re.sub(r'^# [^\n]*\n?', '',raw,count=1)
             if i==len(n['cells'])-1 and 'README.md' in raw and ('上一章' in raw or '下一章' in raw or '目录' in raw) and len(raw)<320:continue
             parts.append(markdown(raw,src))
@@ -235,7 +244,8 @@ def build():
         group=next((k for k,(directory,*_) in PARTS.items() if page==directory+'/index.html'),None)
         saved[page]=shell(page,label,content,heads,catalog,group,None,src,None)
     saved['index.html']=home(catalog)
-    saved['trial.html']=trial()
+    if set(cases)!=set(QUESTIONS):raise ValueError("每章应有一道迁移题")
+    saved['trial.html']=trial(cases)
     search.append(['独立试读','trial.html','先做决定，再揭晓依据','不看提示 迁移 反例'])
     (OUT/'assets/index.js').write_text('window.bookIndex='+json.dumps(search,ensure_ascii=False)+';\n',encoding='utf-8')
     rendered=math_html()

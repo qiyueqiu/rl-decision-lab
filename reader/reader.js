@@ -159,3 +159,47 @@
   window.addEventListener("resize",update);
   window.addEventListener("load",update);
 })();
+
+// 每次打开时只在本页打乱题目，展开依据以后才显示章名。
+(() => {
+  const get=id=>document.getElementById(id);
+  if(!get("pick"))return;
+  const deck=Array.from(document.querySelectorAll("#current .task"));
+  const shuffle=()=>{
+    for(let i=deck.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [deck[i],deck[j]]=[deck[j],deck[i]];
+    }
+  };
+  let index=0;
+  const reveal=get("reveal");
+  const display=()=>{
+    const card=deck[index];
+    card.hidden=false;
+    card.querySelector(".key").hidden=true;
+    get("deck").textContent="本轮 "+(index+1)+" / "+deck.length;
+    reveal.setAttribute("aria-expanded","false");
+    reveal.textContent="核对思路";
+    get("again").textContent=index===deck.length-1?"再来一轮 ↻":"换一道 →";
+  };
+  get("again").addEventListener("click",()=>{
+    const old=deck[index];
+    old.hidden=true;
+    index=(index+1)%deck.length;
+    if(index===0){
+      shuffle();
+      if(old===deck[0])[deck[0],deck[1]]=[deck[1],deck[0]];
+    }
+    display();
+    if(get("pick").getBoundingClientRect().top<70)get("pick").scrollIntoView();
+  });
+  reveal.addEventListener("click",()=>{
+    const key=deck[index].querySelector(".key");
+    key.hidden=!key.hidden;
+    reveal.textContent=key.hidden?"核对思路":"收起依据";
+    reveal.setAttribute("aria-expanded",String(!key.hidden));
+  });
+  shuffle();
+  display();
+  get("pick").hidden=false;
+})();

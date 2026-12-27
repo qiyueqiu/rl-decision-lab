@@ -271,3 +271,16 @@ dialog input{background:transparent;width:100%;min-width:0;padding:6px;font-size
 #wall{text-align:left;text-decoration:underline;text-underline-offset:4px;font-weight:600}
 #explain{margin-top:10px;font-size:15px;color:var(--ink);border-left:3px solid #c78b17;padding:5px 12px;line-height:1.75;background:#fbf6e7}
 .credit h2{font-size:24px;color:var(--ink);margin-bottom:12px}
+.practice{margin:28px 0 38px;padding:24px clamp(16px,4vw,34px);background:#f0f6f2;border-top:3px solid var(--bay)}
+.practice .row,.playcase{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.practice .row{color:var(--bay);font-size:14px;font-weight:620;font-variant-numeric:tabular-nums}
+.task h3{font-size:23px;line-height:1.5;margin:18px 0 10px}
+.task p{font:18px/1.95 var(--book)}
+.task .key{border-top:1px solid #b7d4c8;padding:15px 0 5px;margin-top:18px}
+.key a{display:inline-block;font-size:15px;margin-top:12px}
+.playcase{margin-top:18px}
+.playcase button{color:var(--bay);font-size:16px;font-weight:620;padding:11px}
+.playcase button:first-child{background:var(--bay);color:white;border-radius:6px;padding:11px 20px}
+.playcase button:hover{color:var(--ink);text-decoration:underline}
+.playcase button:first-child:hover{background:var(--deep);color:white}
+@media(max-width:690px){.task p{font-size:16px}.task h3{font-size:20px}}

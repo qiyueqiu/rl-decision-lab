@@ -123,11 +123,20 @@ def shell(page,t,content,heads,catalog,group,i,src,q):
     <aside class="toc"><nav aria-label="本页内容">{toc}</nav><div class="tools">{ops}<a href="#main">回页首 ↑</a></div></aside></div>''')
 
 
-def trial():
+def trial(cases):
+    cards=[]
+    for title,q,a,page,label in cases.values():
+        cards.append(f"""<section class="task" hidden><h3>{e(title)}</h3><p>{e(q)}</p>
+        <div hidden class="key"><p>{e(a)}</p><a href="{e(page)}">回读{e(label)} →</a></div></section>""")
     return frame("trial.html","独立试读",'''<main id="main" class="trial">
     <a class="series" href="plan.html">十二周学习计划　/　独立试读</a>
     <h1>换个问题，你会怎么选？</h1>
-    <p>每次选一道，先给出一个决定和能让你改主意的条件。想好再打开折页。这里没有计分，也不收集答案。</p>
+    <p>先给出一个决定和能让你改主意的条件。想好再打开折页。这里没有计分，也不收集答案。</p>
+    <section class="practice" id="pick" hidden><div class="row"><span>不看章名</span>
+    <span id="deck"></span></div><div id="current" aria-live="polite">'''+''.join(cards)+'''</div>
+    <div class="playcase"><button type="button" id="reveal" aria-expanded="false" aria-controls="current">核对思路</button>
+    <button type="button" id="again">换一道 →</button></div></section>
+    <p>也可以从下面三道题开始。每题都可以再改变一个条件。</p>
     <article>
     <h2>01　山路上的提示牌</h2>
     <p>两台小车先后到了岔路口，位置和电量相同。甲经过传感器时见过“前方有路障”，乙经过时没见到提示。路障可以移走，提示只闪一次。谁先探路？你最想补一条什么信息？</p>
