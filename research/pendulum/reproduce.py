@@ -3,10 +3,14 @@ import csv
 import hashlib
 from pathlib import Path
 import random
-import gym
+import sys
 import numpy as np
 import torch
 from models import SACContinuous, CQL
+
+# 运行脚本时可以从空输出目录指向原位置，不必复制或修改随书数据。
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "course"))
+from rl_pendulum import Pendulum
 
 torch.set_num_threads(1)
 params = (3, 128, 1, 2., 3e-4, 3e-3, 3e-4, -1, .005, .99, torch.device('cpu'))
@@ -17,9 +21,7 @@ def reset(seed):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    env = gym.make('Pendulum-v0')
-    env.seed(seed)
-    return env
+    return Pendulum(seed)
 
 
 def collect():

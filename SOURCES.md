@@ -7,6 +7,7 @@
 | 材料 | 来源及范围 | 核对方法 |
 | --- | --- | --- |
 | 原书正文、原图、排版公式及课件 | 请查阅[原书网站](https://hrl.boyuai.com/)和[官方课件](https://hrl.boyuai.com/slides/)。这些材料的使用条件应向相应权利人确认 | 上游 README 单独说明了[代码版的用途](https://github.com/boyu-ai/Hands-on-RL/tree/4a151a4bfeafd3061c0e0ef59bece25ca8fb2bf8) |
+| [随书单摆](course/rl_pendulum.py) | 以 [Gym 0.18.3 的单摆](https://github.com/openai/gym/blob/0.18.3/gym/envs/classic_control/pendulum.py)和[初始随机流](https://github.com/openai/gym/blob/0.18.3/gym/utils/seeding.py)为数值参照，改写为只依赖 NumPy 的教学模型。另见[许可](LICENSES/Gym-0.18.3.txt) | 对照初始观测、力矩裁剪、报酬、先更新角度再限速的时序以及每局 200 步的边界 |
 | [摆杆实验模型](research/pendulum/models.py) | 改自[上游第 18 章](https://github.com/boyu-ai/Hands-on-RL/blob/4a151a4bfeafd3061c0e0ef59bece25ca8fb2bf8/第18章-离线强化学习.ipynb)中的 SAC 和 CQL 实现。提取成模块，显式绑定设备，允许调整均匀采样的范围与密度 | 文件头有修改说明。上游代码的[许可文本](https://github.com/boyu-ai/Hands-on-RL/blob/4a151a4bfeafd3061c0e0ef59bece25ca8fb2bf8/LICENSE)为 Apache-2.0。默认采用实际力矩密度。采集旧日志及 A、B、C 组显式复现上游的旧密度，D、E 组采用修正密度。比较时请读[科研篇第 4 章](research/第4章-复现与基线选择.ipynb) |
 | 论文、算法与论文中的数字 | 各章在相关小节或参考文献中指向原始工作。[科研篇第 2 章](research/第2章-文献与问题定位.ipynb)取自 [TD3 论文表 2](https://proceedings.mlr.press/v80/fujimoto18a/fujimoto18a.pdf#page=8)的几项数值只供练习复算差值 | 区分论文报告、教学构造与本地重跑。引用原始研究结果时请直接引用原论文 |
 | 十个交互关卡、实时驾驶场、各章图与数值练习 | 关卡在浏览器本地运行，图表可从对应单元格重新生成。练习中的服务、机器人与测试任务均为教学模型 | 先看每项任务中能看到什么、何时决策、怎样计分。网页和同名 Notebook 可能采用不同的动作空间与时间尺度 |
@@ -16,7 +17,7 @@
 | 数据 | 生成方式与可复核范围 |
 | --- | --- |
 | [迷宫主实验](research/maze_results.csv)、[对照](research/maze_control.csv)与[曲线](research/maze_curves.png) | 运行[动态迷宫实验](research/01-changing-maze.ipynb)。主实验 240 条记录使用种子 10–29，四组对照 80 条记录使用种子 30–49。核对种子、条件、状态指纹和抵达次数，耗时随设备和负载变化。详见[短报告](research/01-review.md) |
-| [摆杆回放](research/pendulum/replay.npz)、[第一批评估](research/pendulum/pilot.csv)与[订正后的对照](research/pendulum/density.csv) | 在空目录运行[复验脚本](research/pendulum/reproduce.py)与同目录模型。回放含 4,000 条仿真转移。保持采集日志不变。A、B、C 三组共 120 条，D、E 两组共 80 条。每组使用两个相同编号的训练种子，每次训练后在 20 个共同起点评估。数据只支持这次小预算对照 |
+| [摆杆回放](research/pendulum/replay.npz)、[第一批评估](research/pendulum/pilot.csv)与[订正后的对照](research/pendulum/density.csv) | 从新目录用绝对路径调用[复验脚本](research/pendulum/reproduce.py)，保留同目录模型和进阶篇的单摆模块。回放含 4,000 条仿真转移。保持采集日志不变。A、B、C 三组共 120 条，D、E 两组共 80 条。每组使用两个相同编号的训练种子，每次训练后在 20 个共同起点评估。数据只支持这次小预算对照 |
 | [科研篇第 9 章](research/第9章-独立复核与写作.ipynb)的下载材料 | 在本地运行第 9.6–9.7 节，按选择的配置生成报告、121 行记录和复核说明。自由输入的判断不写进下载包。静态预览可直接读示例表格 |
 
 ## 如何引用一次结果

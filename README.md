@@ -29,15 +29,16 @@
 
 GitHub 的 [Notebook 预览](https://docs.github.com/en/repositories/working-with-files/using-files/working-with-non-code-files#working-with-jupyter-notebook-files-on-github)只显示已保存的内容。想输入参数或生成复核材料，请在本地 Jupyter 中选择相应的 Python 内核，按顺序运行。篇内 HTML 链接在预览中可能显示源码或提示页，下载后从文件管理器打开。实时驾驶入口是 `projects/驾驶场.html`。
 
-| 想做什么 | Linux 上用 Python 3.10 复跑时的环境 |
+在单独的 Python 3.10 或 3.11 环境中选择一条路径。已有 Jupyter 或编辑器的读者只需让它使用对应的 Python 解释器。每章从头运行，出现输入框时可以直接回车使用默认示例。
+
+| 想做什么 | 如何准备 |
 | --- | --- |
-| 运行项目、数学和科研篇的正式章节 | Python 3.10、Jupyter 内核、NumPy 1.26.4、Matplotlib 3.8.4。见[轻量依赖](requirements.txt)。这 27 章不依赖 PyTorch 或 Gym。科研篇保留随书数据的相对路径 |
-| 运行进阶篇 | 在轻量依赖上另加 PyTorch 2.7.0。第 4–7 章还依赖 Gym 0.18.3 的旧版倒立摆环境 |
-| 重新采集科研篇的摆杆数据 | 使用含 Gym 0.18.3 和 PyTorch 的独立环境。在空目录执行复验脚本。只读随书记录时可跳过采集 |
+| 打开阅读站、玩十关和驾驶场 | 只需要浏览器，离线版保留完整目录 |
+| 运行项目、数学和科研篇 27 章 | `python -m pip install -r requirements.txt` |
+| 运行所有 50 章或重新采集摆杆数据 | `python -m pip install -r requirements-full.txt`，默认可在 CPU 上运行 |
+| 批量复核结果 | 在所选环境另装 `requirements-check.txt`，运行 `python tools/check_lessons.py p3 m5 r4`。不指定章节时复核全部 50 章 |
 
-已有 Jupyter 的读者，可以在独立的 Python 3.10 环境中用 `python -m pip install -r requirements.txt` 准备轻量依赖，再在编辑器中选择这个环境。文件里保存的 `hrl` 是本地内核名。其他名字也可以，按实际解释器来选。从 Notebook 所在目录启动，注意输入提示，直接回车可以查看默认示例。
-
-**旧版环境的限制**　Gym 0.18.3 的可选依赖声明会让部分安装工具报错。四个倒立摆章节在单独的 Linux 环境中复验过，构建前只调整了安装元数据，使用 PyTorch 2.7.0 CPU 版、SciPy 1.13.1、Pillow 8.2.0、pyglet 1.5.15 和 cloudpickle 1.6.0。请勿直接在日常环境降级。其余 46 章可独立运行。只是想理解这四章的读者可以先看保存的结果。
+第 4–7 章和科研篇复验使用[随书单摆](course/rl_pendulum.py)。数值模型、初值和计时约定沿用旧版实验，无需安装 Gym。复跑请保留目录结构。环境核对方法、不同系统的测试范围以及重现数据的步骤见[运行说明](RUNNING.md)。
 
 ## 来源与反馈
 
