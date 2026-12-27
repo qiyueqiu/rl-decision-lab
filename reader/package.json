@@ -1,0 +1,8 @@
+{
+  "name": "rl-decision-reader",
+  "private": true,
+  "description": "Pre-render mathematical notation in the book reader",
+  "dependencies": {
+    "katex": "0.16.47"
+  }
+}

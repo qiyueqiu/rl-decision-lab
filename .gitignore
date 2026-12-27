@@ -15,3 +15,7 @@ __pycache__/
 *.log
 maze-run-*/
 dist/
+
+# 阅读站的本地构建目录
+node_modules/
+site/
