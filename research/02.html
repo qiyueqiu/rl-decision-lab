@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hans" data-base="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科研篇 · 第 2 章　文献与问题定位 · 强化学习决策实验室</title><meta name="theme-color" content="#fbfcfa">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/index.js"></script><script defer src="../assets/reader.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitebar"><div>
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="35" height="35" alt="">强化学习决策实验室</a>
+<nav aria-label="主导航"><a href="../index.html#book">四篇目录</a><a href="../plan.html">学习计划</a>
+<a href="../trial.html">试读题</a><a href="../projects/实验场.html">实验场</a></nav>
+<button type="button" class="find" id="find" aria-label="查找章节"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>查找章节</span><kbd>Ctrl K</kbd></button>
+<a class="source" href="https://github.com/qiyueqiu/rl-decision-lab">GitHub ↗</a>
+</div><div id="progress"></div></header>
+<div class="reading"><button id="veil" type="button" aria-label="关闭章节目录" hidden></button><aside class="panel" id="panel"><div class="handle">篇章目录<button type="button" id="shut">收起</button></div><nav class="tree" aria-label="篇章目录"><details ><summary>项目篇</summary><a class="group" href="../projects/index.html">项目篇导读 ↗</a><ol><li><a href="../projects/01.html"><b>01</b><span>火箭着陆</span></a></li><li><a href="../projects/02.html"><b>02</b><span>弯道赛车</span></a></li><li><a href="../projects/03.html"><b>03</b><span>会变化的迷宫</span></a></li><li><a href="../projects/04.html"><b>04</b><span>双人传球</span></a></li><li><a href="../projects/05.html"><b>05</b><span>工具寻宝</span></a></li><li><a href="../projects/06.html"><b>06</b><span>桌面绕障</span></a></li><li><a href="../projects/07.html"><b>07</b><span>共享单车调度</span></a></li><li><a href="../projects/08.html"><b>08</b><span>修复小程序</span></a></li><li><a href="../projects/09.html"><b>09</b><span>微型交通城</span></a></li><li><a href="../projects/10.html"><b>10</b><span>多机器人探险</span></a></li></ol></details><details ><summary>进阶篇</summary><a class="group" href="../course/index.html">进阶篇导读 ↗</a><ol><li><a href="../course/01.html"><b>01</b><span>优先经验回放</span></a></li><li><a href="../course/02.html"><b>02</b><span>回报分布与C51算法</span></a></li><li><a href="../course/03.html"><b>03</b><span>分位数回归与QR-DQN算法</span></a></li><li><a href="../course/04.html"><b>04</b><span>噪声网络与Rainbow算法</span></a></li><li><a href="../course/05.html"><b>05</b><span>TD3算法</span></a></li><li><a href="../course/06.html"><b>06</b><span>截断分位数评论家TQC</span></a></li><li><a href="../course/07.html"><b>07</b><span>随机集成双重Q学习REDQ</span></a></li><li><a href="../course/08.html"><b>08</b><span>隐式Q学习IQL</span></a></li><li><a href="../course/09.html"><b>09</b><span>决策Transformer</span></a></li><li><a href="../course/10.html"><b>10</b><span>扩散策略</span></a></li><li><a href="../course/11.html"><b>11</b><span>流匹配与Flow-Q学习</span></a></li><li><a href="../course/12.html"><b>12</b><span>部分可观测决策与DRQN</span></a></li><li><a href="../course/13.html"><b>13</b><span>循环状态空间模型与DreamerV3</span></a></li><li><a href="../course/14.html"><b>14</b><span>潜在空间规划与TD-MPC2</span></a></li><li><a href="../course/15.html"><b>15</b><span>随机网络蒸馏RND</span></a></li><li><a href="../course/16.html"><b>16</b><span>无监督技能发现DIAYN</span></a></li><li><a href="../course/17.html"><b>17</b><span>时间抽象与分层强化学习</span></a></li><li><a href="../course/18.html"><b>18</b><span>价值分解与QMIX</span></a></li><li><a href="../course/19.html"><b>19</b><span>MAPPO与集中式价值函数</span></a></li><li><a href="../course/20.html"><b>20</b><span>偏好学习与RLHF</span></a></li><li><a href="../course/21.html"><b>21</b><span>直接偏好优化DPO</span></a></li><li><a href="../course/22.html"><b>22</b><span>可验证奖励与GRPO</span></a></li><li><a href="../course/23.html"><b>23</b><span>多轮工具调用与信用分配</span></a></li></ol></details><details ><summary>数学伴学篇</summary><a class="group" href="../math/index.html">数学伴学篇导读 ↗</a><ol><li><a href="../math/01.html"><b>01</b><span>函数与变化</span></a></li><li><a href="../math/02.html"><b>02</b><span>概率与决策</span></a></li><li><a href="../math/03.html"><b>03</b><span>向量与矩阵</span></a></li><li><a href="../math/04.html"><b>04</b><span>优化</span></a></li><li><a href="../math/05.html"><b>05</b><span>信息与推断</span></a></li><li><a href="../math/06.html"><b>06</b><span>动态系统</span></a></li><li><a href="../math/07.html"><b>07</b><span>统计与证据</span></a></li><li><a href="../math/08.html"><b>08</b><span>协调与博弈</span></a></li></ol></details><details open><summary>科研篇</summary><a class="group" href="../research/index.html">科研篇导读 ↗</a><ol><li><a href="../research/01.html"><b>01</b><span>从现象到可检验的假设</span></a></li><li><a href="../research/02.html" aria-current="page"><b>02</b><span>文献与问题定位</span></a></li><li><a href="../research/03.html"><b>03</b><span>建模与可识别性</span></a></li><li><a href="../research/04.html"><b>04</b><span>复现与基线选择</span></a></li><li><a href="../research/05.html"><b>05</b><span>机制与消融</span></a></li><li><a href="../research/06.html"><b>06</b><span>不确定性与泛化</span></a></li><li><a href="../research/07.html"><b>07</b><span>从现象到算法</span></a></li><li><a href="../research/08.html"><b>08</b><span>从算法到系统证据</span></a></li><li><a href="../research/09.html"><b>09</b><span>独立复核与写作</span></a></li></ol></details></nav></aside>
+    <main id="main" class="chapter" data-page="research/02.html" data-label="科研篇 · 第 2 章　文献与问题定位"><div class="crumb"><button type="button" id="open" aria-controls="panel" aria-expanded="false">☰ 目录</button><a href="index.html">科研篇</a>　/　第 02 章</div>
+    <h1>文献与问题定位</h1><p class="question">一篇论文里的表格能支持多大的主张？</p><div class="quick"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/research/%E7%AC%AC2%E7%AB%A0-%E6%96%87%E7%8C%AE%E4%B8%8E%E9%97%AE%E9%A2%98%E5%AE%9A%E4%BD%8D.ipynb">查看 Notebook ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a></div>
+    <article>
+<h2 id="21-先把论文的解法盖住">2.1 先把论文的解法盖住</h2>
+<p>上一章的迷宫里，一条常走的路突然被堵住。只要再去一次，原有预测就会出错。如果一直绕行的那条路突然变短，智能体什么时候才有机会发现？</p>
+<p>把门换成服务。A 每次耗时 4，B 原来耗时 9，某一刻可能降为 1。只有发出请求才能看见耗时。你愿意每隔几次请求重试 B？先选一个间隔，再看恢复时刻变化的影响。以下时刻都从 0 开始。</p>
+<section class="example"><details class="code"><summary>代码 1<span>Python · 38 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'figure.figsize'</span><span class="p">:</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">),</span> <span class="s1">'axes.grid'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                     <span class="s1">'grid.alpha'</span><span class="p">:</span> <span class="mf">.22</span><span class="p">,</span> <span class="s1">'figure.constrained_layout.use'</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.core.error</span><span class="w"> </span><span class="kn">import</span> <span class="n">StdinNotImplementedError</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">choose</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">default</span><span class="p">,</span> <span class="n">options</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s1">（回车取 </span><span class="si">{</span><span class="n">default</span><span class="si">}</span><span class="s1">）'</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">options</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">value</span>
+        <span class="k">if</span> <span class="n">value</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'超出选项，采用默认值'</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">EOFError</span><span class="p">,</span> <span class="n">StdinNotImplementedError</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">default</span>
+
+<span class="n">gap</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">choose</span><span class="p">(</span><span class="s2">"重试间隔选 4、12、30"</span><span class="p">,</span><span class="s2">"12"</span><span class="p">,[</span><span class="s2">"4"</span><span class="p">,</span><span class="s2">"12"</span><span class="p">,</span><span class="s2">"30"</span><span class="p">]))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">probe</span><span class="p">(</span><span class="n">period</span><span class="p">,</span> <span class="n">change</span><span class="p">,</span> <span class="n">horizon</span><span class="o">=</span><span class="mi">90</span><span class="p">):</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">regret</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">horizon</span><span class="p">):</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="mi">9</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">change</span> <span class="k">else</span> <span class="mi">1</span>
+        <span class="n">use_b</span> <span class="o">=</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">t</span><span class="o">%</span><span class="n">period</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="n">cost</span> <span class="o">=</span> <span class="n">b</span> <span class="k">if</span> <span class="n">use_b</span> <span class="k">else</span> <span class="mi">4</span>
+        <span class="k">if</span> <span class="n">use_b</span> <span class="ow">and</span> <span class="n">cost</span> <span class="o">&lt;</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="n">t</span>
+        <span class="n">regret</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cost</span><span class="o">-</span><span class="nb">min</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">found</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">regret</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">change</span><span class="p">,</span><span class="n">ls</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="mi">31</span><span class="p">,</span><span class="mi">58</span><span class="p">,</span><span class="mi">90</span><span class="p">],[</span><span class="s1">'-'</span><span class="p">,</span><span class="s1">'--'</span><span class="p">,</span><span class="s1">':'</span><span class="p">]):</span>
+    <span class="n">hit</span><span class="p">,</span> <span class="n">curve</span> <span class="o">=</span> <span class="n">probe</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span><span class="n">change</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"恢复、首次发现、累计额外耗时"</span><span class="p">,</span><span class="n">change</span><span class="p">,</span><span class="n">hit</span><span class="p">,</span><span class="n">curve</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">curve</span><span class="p">)),</span><span class="n">curve</span><span class="p">,</span><span class="n">ls</span><span class="o">=</span><span class="n">ls</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"change = </span><span class="si">{</span><span class="n">change</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Excess cost"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Request index"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></details>
+<pre class="result" tabindex="0">恢复、首次发现、累计额外耗时 31 36 30
+恢复、首次发现、累计额外耗时 58 60 31
+恢复、首次发现、累计额外耗时 90 None 40</pre>
+<button aria-label="放大图像" class="picture" type="button"><img alt="科研篇 · 2 文献与问题定位，第 1 个代码单元的运行图" loading="lazy" src="../assets/figures/467e17db7895e9df3709.png"/></button>
+</section>
+<h2 id="22-搜索之前先写出问题的边界">2.2 搜索之前，先写出问题的边界</h2>
+<p>图中每次在恢复前试探，损失 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">9-4=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span>。恢复后每多等一步，损失 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">4-1=3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span>。最后一条曲线代表整个观察期都没有恢复。在这个世界里发现一次低耗时就够了。如果 B 只是偶尔很快，还能信任单次记录吗？</p>
+<p>先把“如何更快适应”拆成三件事。谁负责获取新样本？谁判断变化已经发生？判断之后丢掉哪些历史？检索时可以分别使用 forced exploration、change detection、piecewise stationary bandit，再加上 load balancing 和 QoS，逐步收窄。</p>
+<p><strong>读之前先作选择。</strong> 假如你能改变的只有一处，是想让新样本更快到来，还是让同一批观测更快触发报警？分别说出一条公平比较的办法。读完下面两项工作，回来检查你的改变落在了哪个位置。</p>
+<section class="example"><details class="code" open=""><summary>代码 2<span>Python · 5 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="n">focus</span> <span class="o">=</span> <span class="n">choose</span><span class="p">(</span><span class="s2">"先研究取得样本选 1，识别变化选 2，回车只读示范"</span><span class="p">,</span><span class="s2">"0"</span><span class="p">,[</span><span class="s2">"0"</span><span class="p">,</span><span class="s2">"1"</span><span class="p">,</span><span class="s2">"2"</span><span class="p">])</span>
+<span class="k">if</span> <span class="n">focus</span><span class="o">==</span><span class="s2">"1"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"对照论文时，请标出每种方法实际看过多少次 B。"</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">focus</span><span class="o">==</span><span class="s2">"2"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"对照论文时，请标出两种报警规则能否接收相同的观测流。"</span><span class="p">)</span>
+</code></pre></details>
+</section>
+<p>先查与机制直接相关的公式，再看任务上相似的工作。下面给出两条检索线索和一个原书参照。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>读哪项工作</th>
+<th>作者处理的困难</th>
+<th>返回本例要检查的前提</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/1711.03539" rel="noopener noreferrer">Liu 等，CD-UCB，AAAI 2018</a></td>
+<td>分段平稳老虎机中，用 CUSUM 等检测变化并重启 UCB 指标</td>
+<td>检测器只能消费获得的样本。变化后还会采到几次 B？</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.18915v2" rel="noopener noreferrer">Čilić 等，QEdgeProxy，预印本 v2</a></td>
+<td>多个负载均衡器估计各自满足服务质量的概率，并自适应探索</td>
+<td>多人分流会影响负载。这里用单路由器，目标是耗时，不能照搬成功率结论</td>
+</tr>
+<tr>
+<td><a href="https://hrl.boyuai.com/chapter/1/dyna-q%E7%AE%97%E6%B3%95/" rel="noopener noreferrer">原书第 6 章</a></td>
+<td>模型规划将已观察到的转移用于更多更新</td>
+<td>若模型从未收到新数据，它的预测经过多少次更新会改变？</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="23-用一个反例筛选基线">2.3 用一个反例筛选基线</h2>
+<p>保持采样时刻相同，只改报警规则。第一次低耗时就切换，或等第二次低耗时再切换。先给第 12 次请求一个假信号。这里特意选用周期 6，让两种规则都有机会遇到它。</p>
+<section class="example"><details class="code" open=""><summary>代码 3<span>Python · 9 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">alarm</span><span class="p">(</span><span class="n">required</span><span class="p">,</span> <span class="n">spike</span><span class="p">):</span>
+    <span class="n">streak</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">90</span><span class="p">,</span><span class="mi">6</span><span class="p">):</span>
+        <span class="n">fast</span> <span class="o">=</span> <span class="n">t</span><span class="o">&gt;=</span><span class="mi">31</span> <span class="ow">or</span> <span class="p">(</span><span class="n">spike</span> <span class="ow">and</span> <span class="n">t</span><span class="o">==</span><span class="mi">12</span><span class="p">)</span>
+        <span class="n">streak</span> <span class="o">=</span> <span class="n">streak</span><span class="o">+</span><span class="mi">1</span> <span class="k">if</span> <span class="n">fast</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">streak</span><span class="o">&gt;=</span><span class="n">required</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">t</span>
+<span class="k">for</span> <span class="n">spike</span> <span class="ow">in</span> <span class="p">[</span><span class="kc">False</span><span class="p">,</span><span class="kc">True</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"有无假信号"</span><span class="p">,</span><span class="n">spike</span><span class="p">,</span><span class="s2">"一次确认、两次确认"</span><span class="p">,</span><span class="n">alarm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">spike</span><span class="p">),</span><span class="n">alarm</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">spike</span><span class="p">))</span>
+</code></pre></details>
+<pre class="result" tabindex="0">有无假信号 False 一次确认、两次确认 36 42
+有无假信号 True 一次确认、两次确认 12 42</pre>
+</section>
+<h2 id="24-从算法中找出可以被替换的一步">2.4 从算法中找出可以被替换的一步</h2>
+<p>把“连续两次确认”当成自己的初稿。打开 <a href="https://arxiv.org/pdf/1711.03539#page=4" rel="noopener noreferrer">Liu 等的 CD-UCB 原文，第 4 页</a>，按式 (3)–(5) 和算法 1 找出三件事。哪一步给长期未使用的臂采样机会？哪一行调用检测器？发出警报后清掉谁的历史？</p>
+<details>
+<summary>对完原文再展开</summary>
+<p>式 (5) 把按指标选臂和均匀探索混合。算法 1 只把本次选择的臂及其观测交给检测器。报警后更新该臂的统计起点，并重置相应检测器。论文还给出了双侧 CUSUM 的实现。上面的连续计数规则仅用来构造反例，既没有实现这套算法，也没有继承其遗憾界。</p>
+</details>
+<p>再做一个量级检查。假设只靠均匀探索去看 B，共有两个臂，探索概率是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span>。每次请求取得 B 的概率为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\alpha/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord">/2</span></span></span></span>。若还允许原指标主动选择 B，下面算的是一条保守的等待参照。</p>
+<section class="example"><details class="code" open=""><summary>代码 4<span>Python · 4 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">for</span> <span class="n">alpha_cd</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">.02</span><span class="p">,</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.4</span><span class="p">):</span>
+    <span class="n">p_b</span> <span class="o">=</span> <span class="n">alpha_cd</span><span class="o">/</span><span class="mi">2</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"探索概率"</span><span class="p">,</span><span class="n">alpha_cd</span><span class="p">,</span><span class="s2">"只靠随机试探时首次见到 B 所需请求数的均值"</span><span class="p">,</span>
+          <span class="nb">round</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="n">p_b</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="s2">"连续 30 次没见到的概率"</span><span class="p">,</span><span class="nb">round</span><span class="p">((</span><span class="mi">1</span><span class="o">-</span><span class="n">p_b</span><span class="p">)</span><span class="o">**</span><span class="mi">30</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+</code></pre></details>
+<pre class="result" tabindex="0">探索概率 0.02 只靠随机试探时首次见到 B 所需请求数的均值 100.0 连续 30 次没见到的概率 0.74
+探索概率 0.1 只靠随机试探时首次见到 B 所需请求数的均值 20.0 连续 30 次没见到的概率 0.215
+探索概率 0.4 只靠随机试探时首次见到 B 所需请求数的均值 5.0 连续 30 次没见到的概率 0.001</pre>
+</section>
+<p>如果连一条新记录都等不到，调低报警阈值能带来什么？现在可以把最初的问题改写成一个实验。固定检测器，比较同一试探预算下取得新样本的时间。或者固定带时间戳的观测，比较噪声下的误报与发现延迟。两个问题值得用两张不同的表来答。</p>
+<h2 id="25-换一篇论文先猜作者会改什么">2.5 换一篇论文，先猜作者会改什么</h2>
+<p>连续控制中，策略总往估值高的地方移动。若价值网络恰好在某个动作附近估计偏高，策略可能会反复选中它。给你两个网络和同样多的交互机会，你会改目标值、策略更新频率，还是选动作的方式？先提出一条改法，再说出“即使回报提高，也不能证明高估减轻”的理由。</p>
+<p>读 <a href="https://proceedings.mlr.press/v80/fujimoto18a/fujimoto18a.pdf#page=3" rel="noopener noreferrer">Fujimoto 等的论文，图 1 及相邻正文</a>。它给出估计价值和用当前策略回放所得折扣回报的比较。再看<a href="https://proceedings.mlr.press/v80/fujimoto18a/fujimoto18a.pdf#page=8" rel="noopener noreferrer">第 8 页表 2</a>，找到完整方法和去掉双评论家取小机制的两行。你觉得两个任务上的变化方向一定相同吗？</p>
+<section class="example"><details class="code" open=""><summary>代码 5<span>Python · 7 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="c1"># 原论文表 2 的两个任务列。只做公开汇总数值的复算。</span>
+<span class="n">tasks</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"HalfCheetah"</span><span class="p">,</span><span class="s2">"Hopper"</span><span class="p">]</span>
+<span class="n">full</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">9532.99</span><span class="p">,</span><span class="mf">3304.75</span><span class="p">])</span>
+<span class="n">without</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">9792.80</span><span class="p">,</span><span class="mf">1837.32</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">task</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span><span class="n">full</span><span class="p">,</span><span class="n">without</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">task</span><span class="p">,</span><span class="s2">"完整方法减去移除该机制的版本"</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">y</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">full</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">&lt;</span><span class="n">without</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="ow">and</span> <span class="p">(</span><span class="n">full</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">&gt;</span><span class="n">without</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</code></pre></details>
+<pre class="result" tabindex="0">HalfCheetah 完整方法减去移除该机制的版本 -259.81
+Hopper 完整方法减去移除该机制的版本 1467.43</pre>
+</section>
+<p>表 2 汇总了 10 次试验中末 10 次评估的回报，训练长度为一百万步。这里的两个差分别是 −259.81 和 1467.43。仅这两个任务就足以提醒我们检查“所有任务”的说法。均值差没有逐种子不确定性，不能直接用来宣称显著，也不能代替针对价值误差的图 1。上面的算术核对不包含重新训练。</p>
+<p>把问题、最接近的机制、可能推翻自己的结果分别说一句。回去对照<a href="../course/05.html">进阶第 5 章</a>的相关误差实验，想一想小算例和原论文各能回答哪个问题。这里重走的是一种可能的发现路径，不能代替作者的研究记录。</p>
+<h2 id="26-审读练习把论文中间的一步盖住">2.6 审读练习　把论文中间的一步盖住</h2>
+<p>让 B 变成偶尔也会误报的服务。试探一次只读出“快”或“慢”。修复前有 0.2 的概率快，修复后有 0.8 的概率快。给定修复状态后，各次读数独立。有人主张“只要有一次慢就清零，连续三次快再报警”。</p>
+<p>你可以使用一个数作记忆。能否让一次慢抵消一部分好消息，同时让很久以前的坏消息不至于压住新证据？先写出或口述更新规则，选一段能让自己的办法输给连续计数的记录。再看下面从两个概率推出来的方案。</p>
+<p>每读到一次快，修复后与修复前给这条记录的概率之比是 4。读到慢则是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/4</span></span></span></span>。把对数似然比用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>log</mi><mo>⁡</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\log 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span></span></span></span> 作单位，读数就成了 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">1</span></span></span></span> 或 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span>。假定改变可能才刚发生，累计值跌到负数时允许从零重新开始。这个单侧累积和检测器在达到 3 时报警。这里假定两个概率均已知。</p>
+<p><strong>待审主张。</strong> “一次慢不再清零，所以一定更快而且不会误报。”在只看八次试探的条件下，怎样分别核对“快”和“误报”？</p>
+<section class="example"><details class="code"><summary>代码 6<span>Python · 23 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">detect</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span><span class="n">forget</span><span class="p">):</span>
+    <span class="n">level</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">fast</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span><span class="mi">1</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">fast</span><span class="p">:</span>
+            <span class="n">level</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">level</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">forget</span> <span class="k">else</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">level</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">level</span><span class="o">&gt;=</span><span class="mi">3</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">t</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">bits</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>  <span class="c1"># 超出记录范围表示未报警</span>
+
+<span class="k">for</span> <span class="n">chance</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">.2</span><span class="p">,</span><span class="mf">.8</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">reset_all</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span><span class="kc">False</span><span class="p">):</span>
+        <span class="n">alert</span><span class="p">,</span><span class="n">observed</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span>
+        <span class="k">for</span> <span class="n">bits</span> <span class="ow">in</span> <span class="n">product</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="n">repeat</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
+            <span class="n">weight</span> <span class="o">=</span> <span class="n">chance</span><span class="o">**</span><span class="nb">sum</span><span class="p">(</span><span class="n">bits</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">chance</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="mi">8</span><span class="o">-</span><span class="nb">sum</span><span class="p">(</span><span class="n">bits</span><span class="p">))</span>
+            <span class="n">stop</span> <span class="o">=</span> <span class="n">detect</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span><span class="n">reset_all</span><span class="p">)</span>
+            <span class="n">alert</span> <span class="o">+=</span> <span class="n">weight</span><span class="o">*</span><span class="p">(</span><span class="n">stop</span><span class="o">&lt;=</span><span class="mi">8</span><span class="p">)</span>
+            <span class="n">observed</span> <span class="o">+=</span> <span class="n">weight</span><span class="o">*</span><span class="nb">min</span><span class="p">(</span><span class="n">stop</span><span class="p">,</span><span class="mi">8</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"每次读到快的概率"</span><span class="p">,</span><span class="n">chance</span><span class="p">,</span><span class="s2">"遇慢清零"</span><span class="p">,</span><span class="n">reset_all</span><span class="p">,</span>
+              <span class="s2">"八次内报警概率、实际观察次数的期望"</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">alert</span><span class="p">,</span><span class="mi">4</span><span class="p">),</span><span class="nb">round</span><span class="p">(</span><span class="n">observed</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"两快一慢再两快，6 表示未报警"</span><span class="p">,</span> <span class="p">[</span><span class="n">detect</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span><span class="kc">False</span><span class="p">]])</span>
+</code></pre></details>
+<pre class="result" tabindex="0">每次读到快的概率 0.2 遇慢清零 True 八次内报警概率、实际观察次数的期望 0.0399 7.896
+每次读到快的概率 0.2 遇慢清零 False 八次内报警概率、实际观察次数的期望 0.0438 7.89
+每次读到快的概率 0.8 遇慢清零 True 八次内报警概率、实际观察次数的期望 0.9087 4.468
+每次读到快的概率 0.8 遇慢清零 False 八次内报警概率、实际观察次数的期望 0.9427 4.305
+两快一慢再两快，6 表示未报警 [6, 5]</pre>
+</section>
+<details>
+<summary>把自己的办法和原文分开核对</summary>
+<p>一直未修复时，报警就是误报。“快、快、慢、快、快”已经能把两条规则分开。累计法会报警，连续法不会。若只把这段记录放在修复后的世界里，就漏掉了它也可能发生在修复前。更公平的下一步是先限定允许的误报概率，再比较延迟。</p>
+<p>这里沿用<a href="https://arxiv.org/pdf/1711.03539#page=4" rel="noopener noreferrer">原文的变化检测思路</a>，但直接指定了两种伯努利分布，用等距观测比较两条检测规则。论文中的取样、重启和未知均值处理还需逐项核对。没有在本节运行完整的 CD-UCB，也没有验证其理论界。</p>
+</details>
+<h3 id="再换一篇挑战者赢了一局">再换一篇　挑战者赢了一局</h3>
+<p>一个导航器顺利到达过终点。你还没有最短路线的答案，怎样找出它绕远的证据？如果手里只有它过去走过的路，允许你学出另一个导航器，你希望怎样安排两者的下一次测试？</p>
+<details>
+<summary>带着比较条件读论文</summary>
+<p><a href="https://arxiv.org/abs/2608.22284" rel="noopener noreferrer">Delta</a>（2026 年预印本）把测试期间收集的交互记录用于离线学习，训练挑战者，再通过策略间的表现差异寻找值得检查的情形。读方法时，先在纸上画出“取得日志、训练挑战者、相同条件比较”三个环节。原策略从未走过的路，挑战者凭什么知道能通？这与<a href="../course/08.html">进阶第 8 章</a>中的覆盖问题有关。</p>
+<p>若环境是确定的，起点、时限、代价和可见信息都相同，一条实际走通且更短的路已足以反驳“原策略从这个起点走得最短”。它还不足以证明挑战者处处最优。若路上有随机事件，单局差距可能只是运气。把各自表现最好的局拿出来比，能回答哪个问题呢？</p>
+</details>
+<p>下一次找新工作时，先写下版本日期和要核对的那一步。阅读摘要只确定候选，方法部分用来核对新信息从哪里进入，结果表用来核对预算和重复单位，附录用来寻找适用条件。预印本更新时先比较相应段落。若声称已复现，应另附实际运行的设置和逐次记录。</p>
+<h3 id="再试一题两个相似的标题">再试一题　两个相似的标题</h3>
+<p>甲论文里所有候选服务每分钟都自动上报耗时。乙论文里只能看到真正调用过的那一个，两篇都声称“及时发现恢复”。若你的系统只能付费探测，读哪一篇的实验设置更有用？怎样保留另一篇的价值？</p>
+<details>
+<summary>想好以后再核对</summary>
+<p>先读乙的观测与费用约定，查它是否也允许额外探测。甲可以用作免费全反馈条件下的参照，说明信息缺口有多大。除非已证明它在更多信息下达到最优，否则不能直接把甲的算法成绩叫作所有方法的上界。</p>
+</details>
+<h2 id="27-小结">2.7 小结</h2>
+<p>干净数据上两次确认多等 6 步，有假信号时却避免了第 12 步误报。这里的连续计数器只作对照。若主张改进<strong>探测</strong>，应给各方法同一个检测器和相同可用反馈，再与调过间隔的周期探测比较。若主张改进<strong>检测</strong>，先回放同一观察序列，再引入真实决策反馈。</p>
+<p>这几篇论文帮助我们定位问题，尚不足以宣称新颖性。值得追查的差异是，当探测本身改变排队状态时，静态日志上的报警优势还能保留多少。下一章先看更根本的问题，旧日志是否允许我们回答它。</p>
+</article>
+    <nav class="pager" aria-label="翻页"><a href="../research/01.html"><span>上一章</span>从现象到可检验的假设</a><a href="../research/03.html"><span>下一章</span>建模与可识别性</a></nav></main>
+    <aside class="toc"><nav aria-label="本页内容"><strong>本页内容</strong><a href="#21-先把论文的解法盖住">2.1 先把论文的解法盖住</a><a href="#22-搜索之前先写出问题的边界">2.2 搜索之前，先写出问题的边界</a><a href="#23-用一个反例筛选基线">2.3 用一个反例筛选基线</a><a href="#24-从算法中找出可以被替换的一步">2.4 从算法中找出可以被替换的一步</a><a href="#25-换一篇论文先猜作者会改什么">2.5 换一篇论文，先猜作者会改什么</a><a href="#26-审读练习把论文中间的一步盖住">2.6 审读练习　把论文中间的一步盖住</a><a href="#27-小结">2.7 小结</a></nav><div class="tools"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/research/%E7%AC%AC2%E7%AB%A0-%E6%96%87%E7%8C%AE%E4%B8%8E%E9%97%AE%E9%A2%98%E5%AE%9A%E4%BD%8D.ipynb">查看 Notebook ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a><a href="#main">回页首 ↑</a></div></aside></div>
+<footer><div><span>强化学习决策实验室　v0.2.0</span>
+<nav aria-label="更多资料"><a href="../basics.html">前置知识</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版</a>
+<a href="../sources.html">资料来源</a><a href="../license.html">许可</a>
+<a href="../LICENSES/KaTeX-MIT.txt">KaTeX</a><a href="../contribute.html">勘误</a></nav></div></footer>
+<dialog id="search" aria-label="查找章节"><form method="dialog"><input type="search" placeholder="搜索标题、问题或算法名" autocomplete="off" aria-label="查找章节" id="query"><button>关闭</button></form>
+<div class="match" aria-live="polite"></div><div class="matches"></div></dialog>
+<dialog id="zoom" aria-label="放大图像"><form method="dialog"><button>关闭</button></form><img alt=""></dialog>
+</body></html>

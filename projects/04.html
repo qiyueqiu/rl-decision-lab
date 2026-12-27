@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hans" data-base="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目篇 · 第 4 章　双人传球 · 强化学习决策实验室</title><meta name="theme-color" content="#fbfcfa">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/index.js"></script><script defer src="../assets/reader.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitebar"><div>
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="35" height="35" alt="">强化学习决策实验室</a>
+<nav aria-label="主导航"><a href="../index.html#book">四篇目录</a><a href="../plan.html">学习计划</a>
+<a href="../trial.html">试读题</a><a href="../projects/实验场.html">实验场</a></nav>
+<button type="button" class="find" id="find" aria-label="查找章节"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>查找章节</span><kbd>Ctrl K</kbd></button>
+<a class="source" href="https://github.com/qiyueqiu/rl-decision-lab">GitHub ↗</a>
+</div><div id="progress"></div></header>
+<div class="reading"><button id="veil" type="button" aria-label="关闭章节目录" hidden></button><aside class="panel" id="panel"><div class="handle">篇章目录<button type="button" id="shut">收起</button></div><nav class="tree" aria-label="篇章目录"><details open><summary>项目篇</summary><a class="group" href="../projects/index.html">项目篇导读 ↗</a><ol><li><a href="../projects/01.html"><b>01</b><span>火箭着陆</span></a></li><li><a href="../projects/02.html"><b>02</b><span>弯道赛车</span></a></li><li><a href="../projects/03.html"><b>03</b><span>会变化的迷宫</span></a></li><li><a href="../projects/04.html" aria-current="page"><b>04</b><span>双人传球</span></a></li><li><a href="../projects/05.html"><b>05</b><span>工具寻宝</span></a></li><li><a href="../projects/06.html"><b>06</b><span>桌面绕障</span></a></li><li><a href="../projects/07.html"><b>07</b><span>共享单车调度</span></a></li><li><a href="../projects/08.html"><b>08</b><span>修复小程序</span></a></li><li><a href="../projects/09.html"><b>09</b><span>微型交通城</span></a></li><li><a href="../projects/10.html"><b>10</b><span>多机器人探险</span></a></li></ol></details><details ><summary>进阶篇</summary><a class="group" href="../course/index.html">进阶篇导读 ↗</a><ol><li><a href="../course/01.html"><b>01</b><span>优先经验回放</span></a></li><li><a href="../course/02.html"><b>02</b><span>回报分布与C51算法</span></a></li><li><a href="../course/03.html"><b>03</b><span>分位数回归与QR-DQN算法</span></a></li><li><a href="../course/04.html"><b>04</b><span>噪声网络与Rainbow算法</span></a></li><li><a href="../course/05.html"><b>05</b><span>TD3算法</span></a></li><li><a href="../course/06.html"><b>06</b><span>截断分位数评论家TQC</span></a></li><li><a href="../course/07.html"><b>07</b><span>随机集成双重Q学习REDQ</span></a></li><li><a href="../course/08.html"><b>08</b><span>隐式Q学习IQL</span></a></li><li><a href="../course/09.html"><b>09</b><span>决策Transformer</span></a></li><li><a href="../course/10.html"><b>10</b><span>扩散策略</span></a></li><li><a href="../course/11.html"><b>11</b><span>流匹配与Flow-Q学习</span></a></li><li><a href="../course/12.html"><b>12</b><span>部分可观测决策与DRQN</span></a></li><li><a href="../course/13.html"><b>13</b><span>循环状态空间模型与DreamerV3</span></a></li><li><a href="../course/14.html"><b>14</b><span>潜在空间规划与TD-MPC2</span></a></li><li><a href="../course/15.html"><b>15</b><span>随机网络蒸馏RND</span></a></li><li><a href="../course/16.html"><b>16</b><span>无监督技能发现DIAYN</span></a></li><li><a href="../course/17.html"><b>17</b><span>时间抽象与分层强化学习</span></a></li><li><a href="../course/18.html"><b>18</b><span>价值分解与QMIX</span></a></li><li><a href="../course/19.html"><b>19</b><span>MAPPO与集中式价值函数</span></a></li><li><a href="../course/20.html"><b>20</b><span>偏好学习与RLHF</span></a></li><li><a href="../course/21.html"><b>21</b><span>直接偏好优化DPO</span></a></li><li><a href="../course/22.html"><b>22</b><span>可验证奖励与GRPO</span></a></li><li><a href="../course/23.html"><b>23</b><span>多轮工具调用与信用分配</span></a></li></ol></details><details ><summary>数学伴学篇</summary><a class="group" href="../math/index.html">数学伴学篇导读 ↗</a><ol><li><a href="../math/01.html"><b>01</b><span>函数与变化</span></a></li><li><a href="../math/02.html"><b>02</b><span>概率与决策</span></a></li><li><a href="../math/03.html"><b>03</b><span>向量与矩阵</span></a></li><li><a href="../math/04.html"><b>04</b><span>优化</span></a></li><li><a href="../math/05.html"><b>05</b><span>信息与推断</span></a></li><li><a href="../math/06.html"><b>06</b><span>动态系统</span></a></li><li><a href="../math/07.html"><b>07</b><span>统计与证据</span></a></li><li><a href="../math/08.html"><b>08</b><span>协调与博弈</span></a></li></ol></details><details ><summary>科研篇</summary><a class="group" href="../research/index.html">科研篇导读 ↗</a><ol><li><a href="../research/01.html"><b>01</b><span>从现象到可检验的假设</span></a></li><li><a href="../research/02.html"><b>02</b><span>文献与问题定位</span></a></li><li><a href="../research/03.html"><b>03</b><span>建模与可识别性</span></a></li><li><a href="../research/04.html"><b>04</b><span>复现与基线选择</span></a></li><li><a href="../research/05.html"><b>05</b><span>机制与消融</span></a></li><li><a href="../research/06.html"><b>06</b><span>不确定性与泛化</span></a></li><li><a href="../research/07.html"><b>07</b><span>从现象到算法</span></a></li><li><a href="../research/08.html"><b>08</b><span>从算法到系统证据</span></a></li><li><a href="../research/09.html"><b>09</b><span>独立复核与写作</span></a></li></ol></details></nav></aside>
+    <main id="main" class="chapter" data-page="projects/04.html" data-label="项目篇 · 第 4 章　双人传球"><div class="crumb"><button type="button" id="open" aria-controls="panel" aria-expanded="false">☰ 目录</button><a href="index.html">项目篇</a>　/　第 04 章</div>
+    <h1>双人传球</h1><p class="question">怎样配合一位也会改变打法的队友？</p><div class="quick"><a href="实验场.html#p4">进入实验场 →</a><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/projects/%E7%AC%AC4%E7%AB%A0-%E5%8F%8C%E4%BA%BA%E4%BC%A0%E7%90%83.ipynb">查看 Notebook ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a></div>
+    <article>
+<p><strong><a href="实验场.html#p4">先玩一局　三队联赛</a></strong>　挑一名射手练一种固定打法，再让他连续挑战守中、轮换和跟招三支队伍。先定下最想赢的对手和不肯放弃的一场。</p>
+<p>实验场把传球与射门合成一个回合，攻防同拍决定。下文把两人的动作拆开，能继续追问持球奖励与视野怎样影响配合。</p>
+<h2 id="41-跑到空位去">4.1 跑到空位去</h2>
+<p>甲带球，乙接应。防守者封住甲的直线。你先扮演乙。选 1 去空位，选 0 跟着球跑。甲看见自己被挡就传球，否则射门。传球和跑位要同时发生，错过会丢球。接球后选 0 射门，1 原地护球。每局最多 4 拍。想一想，队友要学会传球，自己该先学会哪一步？</p>
+<section class="example"><details class="code"><summary>展开核对程序<span>Python · 38 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'figure.figsize'</span><span class="p">:</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">),</span> <span class="s1">'axes.grid'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                     <span class="s1">'grid.alpha'</span><span class="p">:</span> <span class="mf">.22</span><span class="p">,</span> <span class="s1">'figure.constrained_layout.use'</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.core.error</span><span class="w"> </span><span class="kn">import</span> <span class="n">StdinNotImplementedError</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">play</span><span class="p">(</span><span class="n">scene</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">example</span><span class="p">):</span>
+    <span class="n">tape</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">scene</span><span class="p">,</span><span class="s2">"paused"</span><span class="p">,</span><span class="s2">""</span><span class="p">)</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">view</span><span class="p">,</span> <span class="n">over</span> <span class="o">=</span> <span class="n">scene</span><span class="p">(</span><span class="n">tape</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">tape</span> <span class="ow">or</span> <span class="s2">"起点"</span><span class="p">,</span> <span class="n">view</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">over</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">cmd</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"选 "</span> <span class="o">+</span> <span class="n">keys</span> <span class="o">+</span> <span class="s2">"，回车看示范，r 重开，b 撤回，q 暂停 "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">EOFError</span><span class="p">,</span> <span class="n">StdinNotImplementedError</span><span class="p">):</span>
+            <span class="n">cmd</span> <span class="o">=</span> <span class="s2">""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">cmd</span><span class="p">:</span>
+            <span class="n">tape</span> <span class="o">=</span> <span class="n">example</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"示范"</span><span class="p">,</span> <span class="n">tape</span><span class="p">,</span> <span class="n">scene</span><span class="p">(</span><span class="n">tape</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="k">break</span>
+        <span class="k">if</span> <span class="n">cmd</span> <span class="o">==</span> <span class="s2">"q"</span><span class="p">:</span>
+            <span class="n">scene</span><span class="o">.</span><span class="n">paused</span> <span class="o">=</span> <span class="n">tape</span>
+            <span class="k">return</span> <span class="n">tape</span>
+        <span class="k">if</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"r"</span><span class="p">,</span><span class="s2">"b"</span><span class="p">):</span>
+            <span class="n">tape</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">cmd</span><span class="o">==</span><span class="s2">"r"</span> <span class="k">else</span> <span class="n">tape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span><span class="o">==</span><span class="mi">1</span> <span class="ow">and</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+            <span class="n">tape</span> <span class="o">+=</span> <span class="n">cmd</span>
+    <span class="n">scene</span><span class="o">.</span><span class="n">paused</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">return</span> <span class="n">tape</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">replay</span><span class="p">(</span><span class="n">scene</span><span class="p">,</span> <span class="n">tape</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tape</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">view</span><span class="p">,</span> <span class="n">over</span> <span class="o">=</span> <span class="n">scene</span><span class="p">(</span><span class="n">tape</span><span class="p">[:</span><span class="n">i</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">view</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">over</span><span class="p">:</span>
+            <span class="k">break</span>
+</code></pre></details>
+</section>
+<section class="example"><details class="code"><summary>代码 2<span>Python · 19 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="c1"># 状态为持球者、被防者、剩余拍数。持球者可等、传、射。另一人可追球或跑空位。</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="n">action</span><span class="p">):</span>
+    <span class="n">owner</span><span class="p">,</span><span class="n">guard</span><span class="p">,</span><span class="n">t</span> <span class="o">=</span> <span class="n">state</span>
+    <span class="n">ball</span><span class="p">,</span><span class="n">run</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">action</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">goal</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ball</span><span class="o">==</span><span class="mi">2</span> <span class="ow">and</span> <span class="n">owner</span><span class="o">!=</span><span class="n">guard</span><span class="p">)</span>
+    <span class="n">passed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ball</span><span class="o">==</span><span class="mi">1</span> <span class="ow">and</span> <span class="n">run</span><span class="o">==</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="n">t</span><span class="o">==</span><span class="mi">1</span> <span class="ow">or</span> <span class="n">ball</span><span class="o">==</span><span class="mi">2</span> <span class="ow">or</span> <span class="p">(</span><span class="n">ball</span><span class="o">==</span><span class="mi">1</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">run</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">owner</span><span class="o">^</span><span class="n">passed</span><span class="p">,</span><span class="n">guard</span><span class="p">,</span><span class="n">t</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span><span class="n">goal</span><span class="p">,</span><span class="n">passed</span><span class="p">,</span><span class="n">end</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">team</span><span class="p">(</span><span class="n">tape</span><span class="p">):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+    <span class="n">events</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">tape</span><span class="p">:</span>
+        <span class="n">ball</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">==</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">else</span> <span class="p">(</span><span class="mi">2</span> <span class="k">if</span> <span class="n">k</span><span class="o">==</span><span class="s2">"0"</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">s</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">end</span> <span class="o">=</span> <span class="n">move</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">ball</span><span class="o">+</span><span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
+        <span class="n">events</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"进球"</span> <span class="k">if</span> <span class="n">g</span> <span class="k">else</span> <span class="s2">"传到空位"</span> <span class="k">if</span> <span class="n">p</span> <span class="k">else</span> <span class="s2">"护球"</span> <span class="k">if</span> <span class="n">ball</span><span class="o">==</span><span class="mi">0</span> <span class="k">else</span> <span class="s2">"丢球"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">end</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">" → "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">events</span><span class="p">),</span><span class="kc">True</span>
+    <span class="k">return</span> <span class="s2">"甲准备传球"</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">tape</span> <span class="k">else</span> <span class="s2">"你已接球，0 射门，1 护球"</span><span class="p">,</span><span class="kc">False</span>
+</code></pre></details>
+</section>
+<p><strong>轮到你了。</strong> 每次输入一个数字。回车直接看示范，输入 <code>b</code> 撤回一步，<code>r</code> 重开，<code>q</code> 暂停。暂停后重新运行下面这一格就能续玩。</p>
+<section class="example"><details class="code" open=""><summary>代码 3<span>Python · 2 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="n">mine</span> <span class="o">=</span> <span class="n">play</span><span class="p">(</span><span class="n">team</span><span class="p">,</span><span class="s2">"01"</span><span class="p">,</span><span class="s2">"10"</span><span class="p">)</span>
+<span class="n">replay</span><span class="p">(</span><span class="n">team</span><span class="p">,</span><span class="n">mine</span><span class="p">)</span>
+</code></pre></details>
+<pre class="result" tabindex="0">起点 甲准备传球
+示范 10 传到空位 → 进球
+0 甲准备传球
+1 你已接球，0 射门，1 护球
+2 传到空位 → 进球</pre>
+</section>
+<h2 id="42-为什么两个人都追球反而不好">4.2 为什么两个人都追球反而不好</h2>
+<p>现在把两人的联合动作列成六列。持球者有等待、传球和射门三种动作，同伴有追球和跑位两种动作。只有进球时奖励 1，每拍花费 0.02。用一张联合动作价值表训练，再分别执行选中的两个分量。两人共享状态和约定，这个小实验不要求独立通信。</p>
+<section class="example"><details class="code"><summary>代码 4<span>Python · 33 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="n">bonus</span><span class="p">):</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+    <span class="n">saved</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4000</span><span class="p">):</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">2</span><span class="p">)),</span><span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">2</span><span class="p">)),</span><span class="mi">4</span><span class="p">)</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span><span class="o">&lt;</span><span class="mf">.35</span> <span class="k">else</span> <span class="n">q</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span>
+            <span class="n">ns</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">end</span> <span class="o">=</span> <span class="n">move</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">a</span><span class="p">)</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">g</span><span class="o">-</span><span class="mf">.02</span><span class="o">+</span><span class="n">bonus</span><span class="o">*</span><span class="p">(</span><span class="n">a</span><span class="o">//</span><span class="mi">2</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="n">r</span> <span class="k">if</span> <span class="n">end</span> <span class="k">else</span> <span class="n">r</span><span class="o">+</span><span class="mf">.95</span><span class="o">*</span><span class="n">q</span><span class="p">[</span><span class="n">ns</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+            <span class="n">q</span><span class="p">[</span><span class="n">s</span><span class="p">][</span><span class="n">a</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">.3</span><span class="o">*</span><span class="p">(</span><span class="n">target</span><span class="o">-</span><span class="n">q</span><span class="p">[</span><span class="n">s</span><span class="p">][</span><span class="n">a</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">end</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">ns</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">79</span><span class="p">,</span><span class="mi">3999</span><span class="p">):</span>
+            <span class="n">saved</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">saved</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">match</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">owner</span><span class="p">,</span><span class="n">guard</span><span class="p">,</span><span class="n">bonus</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+    <span class="n">s</span><span class="p">,</span><span class="n">total</span><span class="p">,</span><span class="n">passes</span><span class="p">,</span><span class="n">events</span> <span class="o">=</span> <span class="p">(</span><span class="n">owner</span><span class="p">,</span><span class="n">guard</span><span class="p">,</span><span class="mi">4</span><span class="p">),</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,[]</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">==</span><span class="n">guard</span> <span class="k">else</span> <span class="mi">4</span><span class="p">)</span> <span class="k">if</span> <span class="n">q</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">q</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span>
+        <span class="n">ns</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">end</span> <span class="o">=</span> <span class="n">move</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">a</span><span class="p">)</span>
+        <span class="n">events</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="s2">"等"</span><span class="p">,</span><span class="s2">"传"</span><span class="p">,</span><span class="s2">"射"</span><span class="p">][</span><span class="n">a</span><span class="o">//</span><span class="mi">2</span><span class="p">]</span><span class="o">+</span><span class="p">[</span><span class="s2">"+追"</span><span class="p">,</span><span class="s2">"+跑"</span><span class="p">][</span><span class="n">a</span><span class="o">%</span><span class="mi">2</span><span class="p">])</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">g</span><span class="o">-</span><span class="mf">.02</span><span class="o">+</span><span class="n">bonus</span><span class="o">*</span><span class="p">(</span><span class="n">a</span><span class="o">//</span><span class="mi">2</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">passes</span> <span class="o">+=</span> <span class="n">p</span>
+        <span class="k">if</span> <span class="n">end</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">g</span><span class="p">,</span><span class="n">passes</span><span class="p">,</span><span class="n">total</span><span class="p">,</span><span class="n">events</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">ns</span>
+<span class="n">stages</span> <span class="o">=</span> <span class="n">train</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span><span class="o">*</span><span class="n">stages</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"进球、成功传球、得分、动作"</span><span class="p">,</span><span class="n">match</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+</code></pre></details>
+<pre class="result" tabindex="0">进球、成功传球、得分、动作 (0, 0, -0.02, ['传+追'])
+进球、成功传球、得分、动作 (0, 0, -0.08, ['等+追', '等+追', '等+追', '等+追'])
+进球、成功传球、得分、动作 (1, 1, 0.96, ['传+跑', '射+追'])
+进球、成功传球、得分、动作 (1, 1, 0.96, ['传+跑', '射+追'])</pre>
+</section>
+<h2 id="43-给控球时间加分">4.3 给控球时间加分</h2>
+<p>每原地护球一拍额外得分，其他规则都不变。先冻结旧策略看它会怎么做，再重新训练。若只改计分器，原来的决策程序并不会自动知道规则变了。</p>
+<section class="example"><details class="code"><summary>代码 5<span>Python · 27 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">IPython.core.error</span><span class="w"> </span><span class="kn">import</span> <span class="n">StdinNotImplementedError</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">choose</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">default</span><span class="p">,</span> <span class="n">options</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s1">（回车取 </span><span class="si">{</span><span class="n">default</span><span class="si">}</span><span class="s1">）'</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">options</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">value</span>
+        <span class="k">if</span> <span class="n">value</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'超出选项，采用默认值'</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">EOFError</span><span class="p">,</span> <span class="n">StdinNotImplementedError</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">default</span>
+
+<span class="n">bonus</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">choose</span><span class="p">(</span><span class="s2">"每拍护球加分选 0.03、0.35 或 1.2"</span><span class="p">,</span><span class="s2">"1.2"</span><span class="p">,[</span><span class="s2">"0.03"</span><span class="p">,</span><span class="s2">"0.35"</span><span class="p">,</span><span class="s2">"1.2"</span><span class="p">]))</span>
+<span class="n">policies</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span><span class="n">stages</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="n">train</span><span class="p">(</span><span class="n">bonus</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+<span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">policies</span><span class="p">:</span>
+    <span class="n">games</span> <span class="o">=</span> <span class="p">[</span><span class="n">match</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">bonus</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">x</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">games</span><span class="p">],</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"平均进球、传球、未折扣得分"</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="mi">3</span><span class="p">),</span><span class="s2">"被防时"</span><span class="p">,</span><span class="n">games</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="mf">.18</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">result</span><span class="p">)[:,</span><span class="mi">0</span><span class="p">],</span><span class="mf">.36</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s2">"Goals"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="mf">.18</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">result</span><span class="p">)[:,</span><span class="mi">1</span><span class="p">],</span><span class="mf">.36</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s2">"Passes"</span><span class="p">,</span><span class="n">hatch</span><span class="o">=</span><span class="s2">"//"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">x</span><span class="p">,[</span><span class="s2">"Chase"</span><span class="p">,</span><span class="s2">"Frozen"</span><span class="p">,</span><span class="s2">"Retrained"</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Per possession"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></details>
+<pre class="result" tabindex="0">平均进球、传球、未折扣得分 [0.5  0.   0.48] 被防时 ['传+追']
+平均进球、传球、未折扣得分 [1.   0.5  0.97] 被防时 ['传+跑', '射+追']
+平均进球、传球、未折扣得分 [0.   0.   4.72] 被防时 ['等+追', '等+追', '等+追', '等+追']</pre>
+<button aria-label="放大图像" class="picture" type="button"><img alt="项目篇 · 4 双人传球，第 5 个代码单元的运行图" loading="lazy" src="../assets/figures/c1066446c79cf40ac754.png"/></button>
+</section>
+<h2 id="44-加赛三支队伍的足球联赛">4.4 加赛　三支队伍的足球联赛</h2>
+<p>接管进攻方。每次从甲带球开始，四拍内进球。你有三种战术，0 护球等一拍，1 让同伴跑出空位并传球，2 射门。对方每拍结束才调整盯人位置，射门时仍按本拍开始的防守判断。</p>
+<p>第一队紧追拍初的持球人，第二队只盯甲，第三队每拍换人盯。先打第一队。能不能只用两拍就进球？若你一次传球也没做，可以回退试试。</p>
+<section class="example"><details class="code" open=""><summary>代码 6<span>Python · 16 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">league_step</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">action</span><span class="p">,</span><span class="n">club</span><span class="p">):</span>
+    <span class="n">owner</span><span class="p">,</span><span class="n">guard</span><span class="p">,</span><span class="n">t</span> <span class="o">=</span> <span class="n">s</span>
+    <span class="n">ns</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="n">passed</span><span class="p">,</span><span class="n">over</span> <span class="o">=</span> <span class="n">move</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">action</span><span class="o">+</span><span class="nb">int</span><span class="p">(</span><span class="n">action</span><span class="o">==</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">next_guard</span> <span class="o">=</span> <span class="p">(</span><span class="n">owner</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="o">-</span><span class="n">guard</span><span class="p">)[</span><span class="n">club</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">ns</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">next_guard</span><span class="p">,</span><span class="n">ns</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span><span class="n">g</span><span class="p">,</span><span class="n">over</span>
+
+<span class="n">club</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">choose</span><span class="p">(</span><span class="s2">"选对手，0 追球，1 盯甲，2 轮换"</span><span class="p">,</span><span class="s2">"0"</span><span class="p">,[</span><span class="s2">"0"</span><span class="p">,</span><span class="s2">"1"</span><span class="p">,</span><span class="s2">"2"</span><span class="p">]))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cup</span><span class="p">(</span><span class="n">tape</span><span class="p">):</span>
+    <span class="n">state</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="n">over</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">4</span><span class="p">),</span><span class="mi">0</span><span class="p">,</span><span class="kc">False</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span><span class="n">tape</span><span class="p">):</span>
+        <span class="n">state</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="n">over</span> <span class="o">=</span> <span class="n">league_step</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">club</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">over</span><span class="p">:</span>
+            <span class="k">break</span>
+    <span class="k">if</span> <span class="n">over</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">"进球"</span> <span class="k">if</span> <span class="n">g</span> <span class="k">else</span> <span class="s2">"本次没有得分"</span><span class="p">),</span><span class="kc">True</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"持球 </span><span class="si">{</span><span class="s1">'甲乙'</span><span class="p">[</span><span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="si">}</span><span class="s2">，被防 </span><span class="si">{</span><span class="s1">'甲乙'</span><span class="p">[</span><span class="n">state</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span><span class="si">}</span><span class="s2">，剩余 </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> 拍"</span><span class="p">,</span><span class="kc">False</span>
+</code></pre></details>
+</section>
+<section class="example"><details class="code" open=""><summary>代码 7<span>Python · 2 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="n">cup_moves</span> <span class="o">=</span> <span class="n">play</span><span class="p">(</span><span class="n">cup</span><span class="p">,</span><span class="s2">"012"</span><span class="p">,</span><span class="s2">"12"</span><span class="p">)</span>
+<span class="n">replay</span><span class="p">(</span><span class="n">cup</span><span class="p">,</span><span class="n">cup_moves</span><span class="p">)</span>
+</code></pre></details>
+<pre class="result" tabindex="0">起点 持球 甲，被防 甲，剩余 4 拍
+示范 12 进球
+0 持球 甲，被防 甲，剩余 4 拍
+1 持球 乙，被防 甲，剩余 3 拍
+2 进球</pre>
+</section>
+<p>这次我们把对手也换进训练场。每局均匀抽一队，每次随机决定哪位球员持球和被防。传球时默认同伴听从跑位指令。训练时给队员的视野有两种，能看见防守人，或只能看见持球人和倒计时。两组共用训练局面的序列及每拍的探索随机数，评估时关闭探索。</p>
+<section class="example"><details class="code"><summary>代码 8<span>Python · 38 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">field</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">visible</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">visible</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span><span class="n">s</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">practice</span><span class="p">(</span><span class="n">visible</span><span class="p">):</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">413</span><span class="p">)</span>
+    <span class="n">Q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3000</span><span class="p">):</span>
+        <span class="n">opp</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span><span class="mi">4</span><span class="p">)</span>
+        <span class="n">coins</span><span class="p">,</span><span class="n">explore</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">coin</span><span class="p">,</span><span class="n">random_action</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">coins</span><span class="p">,</span><span class="n">explore</span><span class="p">):</span>
+            <span class="n">obs</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">visible</span><span class="p">)</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">random_action</span> <span class="k">if</span> <span class="n">coin</span><span class="o">&lt;</span><span class="mf">.25</span> <span class="k">else</span> <span class="n">Q</span><span class="p">[</span><span class="n">obs</span><span class="p">]</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span>
+            <span class="n">ns</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="n">over</span> <span class="o">=</span> <span class="n">league_step</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">opp</span><span class="p">)</span>
+            <span class="n">future</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">over</span> <span class="k">else</span> <span class="n">Q</span><span class="p">[</span><span class="n">field</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span><span class="n">visible</span><span class="p">)]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+            <span class="n">Q</span><span class="p">[</span><span class="n">obs</span><span class="p">][</span><span class="n">a</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">.15</span><span class="o">*</span><span class="p">(</span><span class="n">g</span><span class="o">-</span><span class="mf">.02</span><span class="o">+</span><span class="mf">.95</span><span class="o">*</span><span class="n">future</span><span class="o">-</span><span class="n">Q</span><span class="p">[</span><span class="n">obs</span><span class="p">][</span><span class="n">a</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">over</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">ns</span>
+    <span class="k">return</span> <span class="n">Q</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">season</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span><span class="n">visible</span><span class="p">):</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">opp</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="n">goals</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">owner</span><span class="p">,</span><span class="n">guard</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">),(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)]:</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">owner</span><span class="p">,</span><span class="n">guard</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">a</span> <span class="o">=</span> <span class="n">Q</span><span class="p">[</span><span class="n">field</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">visible</span><span class="p">)]</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span>
+                <span class="n">s</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="n">over</span> <span class="o">=</span> <span class="n">league_step</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">opp</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">over</span><span class="p">:</span>
+                    <span class="n">goals</span> <span class="o">+=</span> <span class="n">g</span>
+                    <span class="k">break</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">goals</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">table</span>
+
+<span class="k">for</span> <span class="n">visible</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span><span class="kc">True</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"能看见防守"</span><span class="p">,</span><span class="n">visible</span><span class="p">,</span><span class="s2">"对追球、盯甲、轮换的进球数（各四次）"</span><span class="p">,</span><span class="n">season</span><span class="p">(</span><span class="n">practice</span><span class="p">(</span><span class="n">visible</span><span class="p">),</span><span class="n">visible</span><span class="p">))</span>
+</code></pre></details>
+<pre class="result" tabindex="0">能看见防守 False 对追球、盯甲、轮换的进球数（各四次） [4, 4, 2]
+能看见防守 True 对追球、盯甲、轮换的进球数（各四次） [4, 4, 4]</pre>
+</section>
+<p>能看见防守人的队伍在轮换队面前四次全进。遮去这条信息，只进两球。上场时从“甲被盯住”这一种开局出发。联赛把四种开局都算在内。若两局都是甲持球，一次被盯而另一次无人盯防，看不见对手的队员第一脚必须做出相同选择。固定观察带来的限制，在球队赢下一场比赛时很容易被忽略。这里的对手是固定规则，若它们也根据失球调整战术，哪些旧经验会先失效？</p>
+<p><strong><a href="实验场.html#p4">再回实验场</a></strong>　把队员专长和对手记忆固定，比较自博弈训练 1、6、60 轮的阵容。若某一轮总得分上升却输给了原来能赢的队，应看分队成绩还是总分？到<a href="../course/18.html">进阶 §18.6</a>核对“新版本能赢旧版本”能否推出整体进步。</p>
+<h3 id="再试一题两张满分的配合表">再试一题　两张满分的配合表</h3>
+<p>红队的约定是看到白旗由左翼接球，蓝队看到白旗由右翼接球。两队都能百分之百完成传球。只允许换一次队员，怎样检验成绩是否依赖约定？</p>
+<details>
+<summary>想好以后再核对</summary>
+<p>先固定白旗和站位，把红队的接球员换成蓝队同位置的接球员，重放原传球队员的决定。若一方按左翼传而另一方按右翼跑，队内满分不能说明换搭档仍能配合。再允许交换一次约定，比较失误能否消失。一次失误能揭示依赖，估计一般比例还需更多组合。</p>
+</details>
+<h2 id="45-小结">4.5 小结</h2>
+<p>被防时，追球规则会让传球落空。只按团队进球训练，四个开局都能得分。默认每次护球加 1.2 分时，重新训练的策略连续等四拍，未折扣总分升到 4.72，进球数却降为零。 看见高分时，先把记录拆成传球、进球和等待。若个人得分只发给持球者，两人的目标还会进一步分离。本章把个人控球奖励并入团队总分，只检验指标诱导的行为。若执行时只看得到局部信息，联合表怎样拆开？可以对照<a href="../math/08.html">数学第 8 章</a>。</p>
+<p>能传会射是一回事，知道什么时候该传又是另一回事。比较球队时，还要说清对手、开局与可见的信息。</p>
+</article>
+    <nav class="pager" aria-label="翻页"><a href="../projects/03.html"><span>上一章</span>会变化的迷宫</a><a href="../projects/05.html"><span>下一章</span>工具寻宝</a></nav></main>
+    <aside class="toc"><nav aria-label="本页内容"><strong>本页内容</strong><a href="#41-跑到空位去">4.1 跑到空位去</a><a href="#42-为什么两个人都追球反而不好">4.2 为什么两个人都追球反而不好</a><a href="#43-给控球时间加分">4.3 给控球时间加分</a><a href="#44-加赛三支队伍的足球联赛">4.4 加赛　三支队伍的足球联赛</a><a href="#45-小结">4.5 小结</a></nav><div class="tools"><a href="实验场.html#p4">进入实验场 →</a><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/projects/%E7%AC%AC4%E7%AB%A0-%E5%8F%8C%E4%BA%BA%E4%BC%A0%E7%90%83.ipynb">查看 Notebook ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a><a href="#main">回页首 ↑</a></div></aside></div>
+<footer><div><span>强化学习决策实验室　v0.2.0</span>
+<nav aria-label="更多资料"><a href="../basics.html">前置知识</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版</a>
+<a href="../sources.html">资料来源</a><a href="../license.html">许可</a>
+<a href="../LICENSES/KaTeX-MIT.txt">KaTeX</a><a href="../contribute.html">勘误</a></nav></div></footer>
+<dialog id="search" aria-label="查找章节"><form method="dialog"><input type="search" placeholder="搜索标题、问题或算法名" autocomplete="off" aria-label="查找章节" id="query"><button>关闭</button></form>
+<div class="match" aria-live="polite"></div><div class="matches"></div></dialog>
+<dialog id="zoom" aria-label="放大图像"><form method="dialog"><button>关闭</button></form><img alt=""></dialog>
+</body></html>

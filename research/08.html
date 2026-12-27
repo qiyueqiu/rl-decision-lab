@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-Hans" data-base="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科研篇 · 第 8 章　从算法到系统证据 · 强化学习决策实验室</title><meta name="theme-color" content="#fbfcfa">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/index.js"></script><script defer src="../assets/reader.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitebar"><div>
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="35" height="35" alt="">强化学习决策实验室</a>
+<nav aria-label="主导航"><a href="../index.html#book">四篇目录</a><a href="../plan.html">学习计划</a>
+<a href="../trial.html">试读题</a><a href="../projects/实验场.html">实验场</a></nav>
+<button type="button" class="find" id="find" aria-label="查找章节"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>查找章节</span><kbd>Ctrl K</kbd></button>
+<a class="source" href="https://github.com/qiyueqiu/rl-decision-lab">GitHub ↗</a>
+</div><div id="progress"></div></header>
+<div class="reading"><button id="veil" type="button" aria-label="关闭章节目录" hidden></button><aside class="panel" id="panel"><div class="handle">篇章目录<button type="button" id="shut">收起</button></div><nav class="tree" aria-label="篇章目录"><details ><summary>项目篇</summary><a class="group" href="../projects/index.html">项目篇导读 ↗</a><ol><li><a href="../projects/01.html"><b>01</b><span>火箭着陆</span></a></li><li><a href="../projects/02.html"><b>02</b><span>弯道赛车</span></a></li><li><a href="../projects/03.html"><b>03</b><span>会变化的迷宫</span></a></li><li><a href="../projects/04.html"><b>04</b><span>双人传球</span></a></li><li><a href="../projects/05.html"><b>05</b><span>工具寻宝</span></a></li><li><a href="../projects/06.html"><b>06</b><span>桌面绕障</span></a></li><li><a href="../projects/07.html"><b>07</b><span>共享单车调度</span></a></li><li><a href="../projects/08.html"><b>08</b><span>修复小程序</span></a></li><li><a href="../projects/09.html"><b>09</b><span>微型交通城</span></a></li><li><a href="../projects/10.html"><b>10</b><span>多机器人探险</span></a></li></ol></details><details ><summary>进阶篇</summary><a class="group" href="../course/index.html">进阶篇导读 ↗</a><ol><li><a href="../course/01.html"><b>01</b><span>优先经验回放</span></a></li><li><a href="../course/02.html"><b>02</b><span>回报分布与C51算法</span></a></li><li><a href="../course/03.html"><b>03</b><span>分位数回归与QR-DQN算法</span></a></li><li><a href="../course/04.html"><b>04</b><span>噪声网络与Rainbow算法</span></a></li><li><a href="../course/05.html"><b>05</b><span>TD3算法</span></a></li><li><a href="../course/06.html"><b>06</b><span>截断分位数评论家TQC</span></a></li><li><a href="../course/07.html"><b>07</b><span>随机集成双重Q学习REDQ</span></a></li><li><a href="../course/08.html"><b>08</b><span>隐式Q学习IQL</span></a></li><li><a href="../course/09.html"><b>09</b><span>决策Transformer</span></a></li><li><a href="../course/10.html"><b>10</b><span>扩散策略</span></a></li><li><a href="../course/11.html"><b>11</b><span>流匹配与Flow-Q学习</span></a></li><li><a href="../course/12.html"><b>12</b><span>部分可观测决策与DRQN</span></a></li><li><a href="../course/13.html"><b>13</b><span>循环状态空间模型与DreamerV3</span></a></li><li><a href="../course/14.html"><b>14</b><span>潜在空间规划与TD-MPC2</span></a></li><li><a href="../course/15.html"><b>15</b><span>随机网络蒸馏RND</span></a></li><li><a href="../course/16.html"><b>16</b><span>无监督技能发现DIAYN</span></a></li><li><a href="../course/17.html"><b>17</b><span>时间抽象与分层强化学习</span></a></li><li><a href="../course/18.html"><b>18</b><span>价值分解与QMIX</span></a></li><li><a href="../course/19.html"><b>19</b><span>MAPPO与集中式价值函数</span></a></li><li><a href="../course/20.html"><b>20</b><span>偏好学习与RLHF</span></a></li><li><a href="../course/21.html"><b>21</b><span>直接偏好优化DPO</span></a></li><li><a href="../course/22.html"><b>22</b><span>可验证奖励与GRPO</span></a></li><li><a href="../course/23.html"><b>23</b><span>多轮工具调用与信用分配</span></a></li></ol></details><details ><summary>数学伴学篇</summary><a class="group" href="../math/index.html">数学伴学篇导读 ↗</a><ol><li><a href="../math/01.html"><b>01</b><span>函数与变化</span></a></li><li><a href="../math/02.html"><b>02</b><span>概率与决策</span></a></li><li><a href="../math/03.html"><b>03</b><span>向量与矩阵</span></a></li><li><a href="../math/04.html"><b>04</b><span>优化</span></a></li><li><a href="../math/05.html"><b>05</b><span>信息与推断</span></a></li><li><a href="../math/06.html"><b>06</b><span>动态系统</span></a></li><li><a href="../math/07.html"><b>07</b><span>统计与证据</span></a></li><li><a href="../math/08.html"><b>08</b><span>协调与博弈</span></a></li></ol></details><details open><summary>科研篇</summary><a class="group" href="../research/index.html">科研篇导读 ↗</a><ol><li><a href="../research/01.html"><b>01</b><span>从现象到可检验的假设</span></a></li><li><a href="../research/02.html"><b>02</b><span>文献与问题定位</span></a></li><li><a href="../research/03.html"><b>03</b><span>建模与可识别性</span></a></li><li><a href="../research/04.html"><b>04</b><span>复现与基线选择</span></a></li><li><a href="../research/05.html"><b>05</b><span>机制与消融</span></a></li><li><a href="../research/06.html"><b>06</b><span>不确定性与泛化</span></a></li><li><a href="../research/07.html"><b>07</b><span>从现象到算法</span></a></li><li><a href="../research/08.html" aria-current="page"><b>08</b><span>从算法到系统证据</span></a></li><li><a href="../research/09.html"><b>09</b><span>独立复核与写作</span></a></li></ol></details></nav></aside>
+    <main id="main" class="chapter" data-page="research/08.html" data-label="科研篇 · 第 8 章　从算法到系统证据"><div class="crumb"><button type="button" id="open" aria-controls="panel" aria-expanded="false">☰ 目录</button><a href="index.html">科研篇</a>　/　第 08 章</div>
+    <h1>从算法到系统证据</h1><p class="question">迟到的回执，能不能证明任务没执行？</p><div class="quick"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/research/%E7%AC%AC8%E7%AB%A0-%E4%BB%8E%E7%AE%97%E6%B3%95%E5%88%B0%E7%B3%BB%E7%BB%9F%E8%AF%81%E6%8D%AE.ipynb">查看 Notebook ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a></div>
+    <article>
+<h2 id="81-三个绿色的对勾">8.1 三个绿色的对勾</h2>
+<p>一个服务收到了请求，返回了结果，任务就完成了吗？考虑一台按顺序处理请求的机器。它还剩 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span> 个单位的工作，新请求要花 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> 个单位。系统只允许总工作量不超过 6 的请求进入。调用者要求 3 个单位内拿到正确结果。排队 3、运行 2 的请求会经历哪几个阶段？</p>
+<p>先给“调用被接受”“执行没有报错”“达成目标”分别定一个判据。若三项中只能先画一条曲线，你会选哪一条？把你认为可以合并的两项说出来，再看后面的轨迹有没有反例。</p>
+<h2 id="82-同一批到达不同的排队">8.2 同一批到达，不同的排队</h2>
+<p>每个时隙先处理上一步剩下的一个工作单位，再尝试提交新任务。普通版 v1 总是选两单位的快速服务。v2 在发现该服务积压时改用独立的慢通道，慢通道有充足并发，每次固定用时 3。慢通道占用外部资源，不能免费称为改进。每第 7 个请求的快速执行会报错，不退还耗时。我们跟踪每个任务直至返回，允许最后一个时隙以后继续处理。</p>
+<section class="example"><details class="code"><summary>代码 1<span>Python · 44 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'figure.figsize'</span><span class="p">:</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">),</span> <span class="s1">'axes.grid'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                     <span class="s1">'grid.alpha'</span><span class="p">:</span> <span class="mf">.22</span><span class="p">,</span> <span class="s1">'figure.constrained_layout.use'</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.core.error</span><span class="w"> </span><span class="kn">import</span> <span class="n">StdinNotImplementedError</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">choose</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">default</span><span class="p">,</span> <span class="n">options</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s1">（回车取 </span><span class="si">{</span><span class="n">default</span><span class="si">}</span><span class="s1">）'</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">options</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">value</span>
+        <span class="k">if</span> <span class="n">value</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'超出选项，采用默认值'</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">EOFError</span><span class="p">,</span> <span class="n">StdinNotImplementedError</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">default</span>
+
+<span class="n">delay</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">choose</span><span class="p">(</span><span class="s2">"队列观测滞后 0、1 或 2 拍"</span><span class="p">,</span><span class="s2">"1"</span><span class="p">,[</span><span class="s2">"0"</span><span class="p">,</span><span class="s2">"1"</span><span class="p">,</span><span class="s2">"2"</span><span class="p">]))</span>
+<span class="n">arrivals</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">trace</span><span class="p">(</span><span class="n">version</span><span class="p">,</span><span class="n">lag</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+    <span class="n">backlog</span><span class="p">,</span> <span class="n">snapshots</span><span class="p">,</span> <span class="n">events</span><span class="p">,</span> <span class="n">job</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,[],[],</span><span class="mi">0</span>
+    <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">new</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">arrivals</span><span class="p">):</span>
+        <span class="n">backlog</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">backlog</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">snapshots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">backlog</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">new</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">job</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">visible</span> <span class="o">=</span> <span class="n">snapshots</span><span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">t</span><span class="o">-</span><span class="n">lag</span><span class="p">)]</span>
+        <span class="n">slow</span> <span class="o">=</span> <span class="n">version</span><span class="o">==</span><span class="s2">"v2"</span> <span class="ow">and</span> <span class="n">visible</span><span class="o">&gt;</span><span class="mi">1</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">backlog</span>
+        <span class="n">elapsed</span> <span class="o">=</span> <span class="mi">3</span> <span class="k">if</span> <span class="n">slow</span> <span class="k">else</span> <span class="n">q</span><span class="o">+</span><span class="mi">2</span>
+        <span class="n">accepted</span> <span class="o">=</span> <span class="n">elapsed</span><span class="o">&lt;=</span><span class="mi">6</span>
+        <span class="n">executed</span> <span class="o">=</span> <span class="n">accepted</span> <span class="ow">and</span> <span class="p">(</span><span class="n">slow</span> <span class="ow">or</span> <span class="n">job</span><span class="o">%</span><span class="mi">7</span><span class="o">!=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">completed</span> <span class="o">=</span> <span class="n">executed</span> <span class="ow">and</span> <span class="n">elapsed</span><span class="o">&lt;=</span><span class="mi">3</span>
+        <span class="k">if</span> <span class="n">accepted</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">slow</span><span class="p">:</span>
+            <span class="n">backlog</span> <span class="o">+=</span> <span class="mi">2</span>
+        <span class="n">events</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">t</span><span class="p">,</span><span class="n">q</span><span class="p">,</span><span class="n">visible</span><span class="p">,</span><span class="n">slow</span><span class="p">,</span><span class="n">accepted</span><span class="p">,</span><span class="n">executed</span><span class="p">,</span><span class="n">completed</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">events</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span><span class="n">snapshots</span>
+
+<span class="n">old</span><span class="p">,</span><span class="n">record</span> <span class="o">=</span> <span class="n">trace</span><span class="p">(</span><span class="s2">"v1"</span><span class="p">)</span>
+<span class="n">new</span><span class="p">,</span><span class="n">_</span> <span class="o">=</span> <span class="n">trace</span><span class="p">(</span><span class="s2">"v2"</span><span class="p">,</span><span class="n">delay</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"时刻、实际积压、可见积压、走慢通道、准入、执行成功、按期完成"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">new</span><span class="p">[:</span><span class="mi">8</span><span class="p">])</span>
+</code></pre></details>
+<pre class="result" tabindex="0">时刻、实际积压、可见积压、走慢通道、准入、执行成功、按期完成
+[[0 0 0 0 1 1 1]
+ [1 1 0 0 1 1 1]
+ [2 2 1 0 1 1 0]
+ [3 3 2 1 1 1 1]
+ [5 1 2 1 1 1 1]
+ [6 0 1 0 1 1 1]
+ [8 0 1 0 1 0 0]
+ [9 1 0 0 1 1 1]]</pre>
+</section>
+<h2 id="83-只在旧轨迹上改动作">8.3 只在旧轨迹上改动作</h2>
+<p>若沿用 v1 记录的队列来做 v2 决策，后续状态不会响应改道。下面逐步重放旧队列。注意旧观察和旧的计时都应冻结，不能一半用新状态、一半用旧状态。</p>
+<section class="example"><details class="code"><summary>代码 2<span>Python · 22 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">replay</span><span class="p">(</span><span class="n">old_trace</span><span class="p">,</span><span class="n">record</span><span class="p">,</span><span class="n">lag</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">job</span><span class="p">,</span><span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">old_trace</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">record</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+        <span class="n">seen</span> <span class="o">=</span> <span class="n">record</span><span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">t</span><span class="o">-</span><span class="n">lag</span><span class="p">)]</span>
+        <span class="n">slow</span> <span class="o">=</span> <span class="n">seen</span><span class="o">&gt;</span><span class="mi">1</span>
+        <span class="n">time</span> <span class="o">=</span> <span class="mi">3</span> <span class="k">if</span> <span class="n">slow</span> <span class="k">else</span> <span class="n">q</span><span class="o">+</span><span class="mi">2</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="n">time</span><span class="o">&lt;=</span><span class="mi">6</span>
+        <span class="n">run</span> <span class="o">=</span> <span class="n">ok</span> <span class="ow">and</span> <span class="p">(</span><span class="n">slow</span> <span class="ow">or</span> <span class="n">job</span><span class="o">%</span><span class="mi">7</span><span class="o">!=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">t</span><span class="p">,</span><span class="n">q</span><span class="p">,</span><span class="n">seen</span><span class="p">,</span><span class="n">slow</span><span class="p">,</span><span class="n">ok</span><span class="p">,</span><span class="n">run</span><span class="p">,</span><span class="n">run</span> <span class="ow">and</span> <span class="n">time</span><span class="o">&lt;=</span><span class="mi">3</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="n">replayed</span> <span class="o">=</span> <span class="n">replay</span><span class="p">(</span><span class="n">old</span><span class="p">,</span><span class="n">record</span><span class="p">,</span><span class="n">delay</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">title</span><span class="p">,</span><span class="n">e</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"v1"</span><span class="p">,</span><span class="n">old</span><span class="p">),(</span><span class="s2">"v2 replay"</span><span class="p">,</span><span class="n">replayed</span><span class="p">),(</span><span class="s2">"v2 loop"</span><span class="p">,</span><span class="n">new</span><span class="p">)]:</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">e</span><span class="p">[:,</span><span class="mi">4</span><span class="p">:]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">&gt;=</span><span class="n">counts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">&gt;=</span><span class="n">counts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">&gt;=</span><span class="n">counts</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">title</span><span class="p">,</span><span class="s2">"到达"</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">e</span><span class="p">),</span><span class="s2">"三阶段计数"</span><span class="p">,</span><span class="n">counts</span><span class="p">,</span><span class="s2">"慢通道次数"</span><span class="p">,</span><span class="nb">sum</span><span class="p">(</span><span class="n">e</span><span class="p">[:,</span><span class="mi">3</span><span class="p">]))</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">e</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span><span class="n">e</span><span class="p">[:,</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(),</span><span class="n">where</span><span class="o">=</span><span class="s2">"post"</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="n">title</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Arrival slot"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Timely jobs (cumulative)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></details>
+<pre class="result" tabindex="0">v1 到达 13 三阶段计数 [10  9  2] 慢通道次数 0
+v2 replay 到达 13 三阶段计数 [13 13 12] 慢通道次数 10
+v2 loop 到达 13 三阶段计数 [13 12 10] 慢通道次数 4</pre>
+<button aria-label="放大图像" class="picture" type="button"><img alt="科研篇 · 8 从算法到系统证据，第 2 个代码单元的运行图" loading="lazy" src="../assets/figures/d63c93edf49621723222.png"/></button>
+</section>
+<h2 id="84-在本机执行一个最小接口">8.4 在本机执行一个最小接口</h2>
+<p>默认滞后一拍时，回放报出 12 次按期完成，重新运行只有 10 次。前者调用慢通道 10 次，后者只有 4 次。沿用旧队列会夸大改道需求。</p>
+<p>仿真中的“执行成功”由规则决定。现在真正调用一个本地函数，分别制造异常和错误输出。所有请求都已通过参数准入。观察只检查是否抛出异常会漏掉什么。这里没有测网络延迟。</p>
+<section class="example"><details class="code" open=""><summary>代码 3<span>Python · 11 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">local_service</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">==</span><span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"计算中断"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">x</span><span class="o">+</span><span class="n">x</span> <span class="k">if</span> <span class="n">x</span><span class="o">==</span><span class="mi">3</span> <span class="k">else</span> <span class="n">x</span><span class="o">*</span><span class="n">x</span>
+
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">local_service</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="s2">"已返回"</span><span class="p">,</span><span class="s2">"验收"</span><span class="p">,</span><span class="n">result</span><span class="o">==</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">RuntimeError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">err</span><span class="p">,</span><span class="s2">"验收失败"</span><span class="p">)</span>
+</code></pre></details>
+<pre class="result" tabindex="0">1 已返回 验收 True
+2 计算中断 验收失败
+3 已返回 验收 False
+4 已返回 验收 True</pre>
+</section>
+<h2 id="85-没有收到回执下一步做什么">8.5 没有收到回执，下一步做什么</h2>
+<p>在一次查询和一次预约中，调用方看到相同的超时。第一种世界里，请求没送到。第二种世界里，服务已执行，回执丢失。第三种世界里，同一条消息在路上被重复交付。调用方只能选择是否重试，看不到属于哪种世界。</p>
+<p>先猜哪种情况下重试会留下两份预约。再试着给重试附上和第一次相同的请求编号，让服务端在执行前识别重复。下面只在内存里计数，没有向任何人或外部系统发送请求。</p>
+<section class="example"><details class="code"><summary>代码 4<span>Python · 22 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">deliver_once</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span><span class="n">first_deliveries</span><span class="p">,</span><span class="n">retry</span><span class="p">,</span><span class="n">dedup</span><span class="p">):</span>
+    <span class="n">finished</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">executions</span><span class="p">,</span><span class="n">bookings</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span><span class="mi">0</span>
+    <span class="n">receipt</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="c1"># 第一次交付的结果对调用者不可见，重试时回执一定送达</span>
+    <span class="k">for</span> <span class="n">attempt</span><span class="p">,</span><span class="n">times</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="n">first_deliveries</span><span class="p">,</span><span class="nb">int</span><span class="p">(</span><span class="n">retry</span><span class="p">))):</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">times</span><span class="p">):</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="s2">"request-17"</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">dedup</span> <span class="ow">and</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">finished</span><span class="p">):</span>
+                <span class="n">executions</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">bookings</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">kind</span><span class="o">==</span><span class="s2">"预约"</span><span class="p">)</span>
+                <span class="n">finished</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">attempt</span><span class="o">==</span><span class="mi">1</span><span class="p">:</span>
+                <span class="n">receipt</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">executions</span><span class="p">,</span><span class="n">bookings</span><span class="p">,</span><span class="n">receipt</span>
+
+<span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"查询"</span><span class="p">,</span><span class="s2">"预约"</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">):</span>
+        <span class="n">scenarios</span> <span class="o">=</span> <span class="p">[</span><span class="n">deliver_once</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">retry</span><span class="p">,</span><span class="n">dedup</span><span class="p">)</span>
+                     <span class="k">for</span> <span class="n">retry</span><span class="p">,</span><span class="n">dedup</span> <span class="ow">in</span> <span class="p">[(</span><span class="kc">False</span><span class="p">,</span><span class="kc">False</span><span class="p">),(</span><span class="kc">True</span><span class="p">,</span><span class="kc">False</span><span class="p">),(</span><span class="kc">True</span><span class="p">,</span><span class="kc">True</span><span class="p">)]]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span><span class="s2">"首轮到达次数"</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="s2">"不重试、直接重试、按编号去重后重试"</span><span class="p">,</span><span class="n">scenarios</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">scenarios</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">==</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="nb">int</span><span class="p">(</span><span class="n">kind</span><span class="o">==</span><span class="s2">"预约"</span><span class="p">),</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></details>
+<pre class="result" tabindex="0">查询 首轮到达次数 0 不重试、直接重试、按编号去重后重试 [(0, 0, False), (1, 0, True), (1, 0, True)]
+查询 首轮到达次数 1 不重试、直接重试、按编号去重后重试 [(1, 0, False), (2, 0, True), (1, 0, True)]
+查询 首轮到达次数 2 不重试、直接重试、按编号去重后重试 [(2, 0, False), (3, 0, True), (1, 0, True)]
+预约 首轮到达次数 0 不重试、直接重试、按编号去重后重试 [(0, 0, False), (1, 1, True), (1, 1, True)]
+预约 首轮到达次数 1 不重试、直接重试、按编号去重后重试 [(1, 1, False), (2, 2, True), (1, 1, True)]
+预约 首轮到达次数 2 不重试、直接重试、按编号去重后重试 [(2, 2, False), (3, 3, True), (1, 1, True)]</pre>
+</section>
+<p>三元组依次为执行次数、写入的预约数、调用方是否收到回执。查询多做一次可能有计算代价，重复预约还会改变业务状态。未重试时，写入一次但没有回执的记录尤其容易误判。判断哪一种规则更好之前，先问服务端按什么标识同一请求，去重记录能保留多久。</p>
+<p>再把“写入预约”和“记住这个编号”拆成两个动作。若恰好在这两个动作之间重启，下面的故障模型允许写入保留而编号丢失。你会如何修改刚才的结论？</p>
+<section class="example"><details class="code" open=""><summary>代码 5<span>Python · 7 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">restart</span><span class="p">(</span><span class="n">remembered</span><span class="p">):</span>
+    <span class="n">bookings</span> <span class="o">=</span> <span class="mi">1</span>                 <span class="c1"># 写入已完成，第一次回执丢失</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">remembered</span><span class="p">:</span>           <span class="c1"># 重试时按同一编号查询</span>
+        <span class="n">bookings</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">bookings</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"记录保留、记录丢失时的预约数"</span><span class="p">,</span><span class="n">restart</span><span class="p">(</span><span class="kc">True</span><span class="p">),</span><span class="n">restart</span><span class="p">(</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></details>
+<pre class="result" tabindex="0">记录保留、记录丢失时的预约数 1 2</pre>
+</section>
+<p>刚才的断言只对编号与写入在同一原子操作里保存、重试仍使用同一编号、记录在重试时仍然有效的小模型成立。若需要检查真实系统，还需核对持久化、并发、请求参数和失败语义。一个用例通过只能支持对应的路径。</p>
+<h2 id="86-审读练习智能体给出的满分调度器">8.6 审读练习　智能体给出的满分调度器</h2>
+<p>下面是一个完全构造的排队例子。提交请求时，能看到快通道的队列长度。快通道随后可能成功，也可能临时失败。备用通道总能在期限内交付，但用一次花 0.4 分。按期交付得 1 分，逾期或失败得 0 分。</p>
+<p>智能体根据历史表给出了以下待审建议。</p>
+<blockquote>
+<p>如果本次快通道失败就走备用通道，其他时候走快通道。回测里每个请求都准时，而且比总走备用更便宜。可以直接采用。</p>
+</blockquote>
+<p>你能在第一步下达一条有效的命令吗？“失败就换”究竟指事前分流，还是失败后发起第二次请求？先把读数、第一次提交、失败回执和期限排在一条时间线上。</p>
+<section class="example"><details class="code" open=""><summary>代码 6<span>Python · 14 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="c1"># 前后两行有同样的队长，完整的执行结果由模拟器给出</span>
+<span class="n">at_dispatch</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">fast_succeeds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="kc">True</span><span class="p">,</span><span class="kc">False</span><span class="p">,</span><span class="kc">False</span><span class="p">,</span><span class="kc">True</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">total_points</span><span class="p">(</span><span class="n">use_spare</span><span class="p">):</span>
+    <span class="n">on_time</span> <span class="o">=</span> <span class="n">use_spare</span> <span class="o">|</span> <span class="n">fast_succeeds</span>
+    <span class="k">return</span> <span class="n">on_time</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span><span class="n">on_time</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">-</span><span class="mf">.4</span><span class="o">*</span><span class="n">use_spare</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+<span class="n">proposals</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"回测建议"</span><span class="p">:</span><span class="o">~</span><span class="n">fast_succeeds</span><span class="p">,</span>
+             <span class="s2">"全走快通道"</span><span class="p">:</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
+             <span class="s2">"全走备用"</span><span class="p">:</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
+             <span class="s2">"队长达到 1 走备用"</span><span class="p">:</span><span class="n">at_dispatch</span><span class="o">&gt;=</span><span class="mi">1</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">decision</span> <span class="ow">in</span> <span class="n">proposals</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">incompatible</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">decision</span><span class="p">[</span><span class="n">at_dispatch</span><span class="o">==</span><span class="n">i</span><span class="p">]))</span><span class="o">&gt;</span><span class="mi">1</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="s2">"按期数与净分"</span><span class="p">,</span><span class="n">total_points</span><span class="p">(</span><span class="n">decision</span><span class="p">),</span><span class="s2">"同一队长要求不同动作"</span><span class="p">,</span><span class="n">incompatible</span><span class="p">)</span>
+</code></pre></details>
+<pre class="result" tabindex="0">回测建议 按期数与净分 (4, 3.2) 同一队长要求不同动作 [0, 1]
+全走快通道 按期数与净分 (2, 2.0) 同一队长要求不同动作 []
+全走备用 按期数与净分 (4, 2.4) 同一队长要求不同动作 []
+队长达到 1 走备用 按期数与净分 (3, 2.2) 同一队长要求不同动作 []</pre>
+</section>
+<details>
+<summary>怎样检查行动时的信息</summary>
+<p>这里的“回测建议”把本次动作之后才能观察的结果交给了调度器。若未走快通道，真实日志甚至没有该请求走快通道的结果。这四行由仿真器提供了本来不可见的反事实。它们可以用来算知道答案时的成绩上界。不能把该上界当作可执行策略的成绩。</p>
+<p>同样的队长采取不同动作本身不能证明作弊，策略也可能有随机性或其他历史。更有力的检查是冻结可见历史和随机数，只翻转未来的结果，要求第一条指令不变。</p>
+</details>
+<section class="example"><details class="code" open=""><summary>代码 7<span>Python · 11 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">dispatch_only</span><span class="p">(</span><span class="n">queue</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">queue</span><span class="o">&gt;=</span><span class="mi">1</span>
+
+<span class="k">for</span> <span class="n">future</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span><span class="kc">True</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"相同的可见队长 0，未来是否成功"</span><span class="p">,</span><span class="n">future</span><span class="p">,</span>
+          <span class="s2">"回测建议走备用"</span><span class="p">,</span><span class="ow">not</span> <span class="n">future</span><span class="p">,</span><span class="s2">"只看当前队列走备用"</span><span class="p">,</span><span class="n">dispatch_only</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="c1"># 若允许先试后换，换通道也要付出时间</span>
+<span class="k">for</span> <span class="n">deadline</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">):</span>
+    <span class="n">elapsed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">fast_succeeds</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="o">+</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">timely</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">elapsed</span><span class="o">&lt;=</span><span class="n">deadline</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"截止"</span><span class="p">,</span><span class="n">deadline</span><span class="p">,</span><span class="s2">"等 2 拍后才改道，完成时刻"</span><span class="p">,</span><span class="n">elapsed</span><span class="p">,</span><span class="s2">"准时数"</span><span class="p">,</span><span class="n">timely</span><span class="p">)</span>
+</code></pre></details>
+<pre class="result" tabindex="0">相同的可见队长 0，未来是否成功 False 回测建议走备用 True 只看当前队列走备用 False
+相同的可见队长 0，未来是否成功 True 回测建议走备用 False 只看当前队列走备用 False
+截止 3 等 2 拍后才改道，完成时刻 [2 5 5 2] 准时数 2
+截止 5 等 2 拍后才改道，完成时刻 [2 5 5 2] 准时数 4</pre>
+</section>
+<p>修复后的两种办法各有代价。只看当前队列时，要接受失败不可完全预知。先试后换时，必须给第二次请求保留足够时间。若调用会产生副作用，还需回到第 8.5 节核对重复执行和取消是否安全。审读新的调度建议时，先要一份能注明每列最早可读时刻的样例记录。</p>
+<h3 id="再试一题回执丢了">再试一题　回执丢了</h3>
+<p>机器已收到“发一张票”的命令，客户端超时。第一次也许已出票，也许还没处理。两名值班员准备各重试一次。只记录最终成功状态，能证明只出了一张吗？下一次该给日志加什么？</p>
+<details>
+<summary>想好以后再核对</summary>
+<p>三次提交都可能完成，单个“成功”无法还原副作用次数。给同一意图分配同一个编号，记录服务端的接收、提交、出票凭证和回执。需要服务端原子地实施去重并覆盖重试窗口。只在客户端加编号不足以排除重复出票。</p>
+</details>
+<h2 id="87-小结">8.7 小结</h2>
+<p>输入 3 被接收，也正常返回了 6，仍没完成平方任务。真实系统的复验记录至少要能按请求编号找回策略与服务版本、当时观测、准入结果、执行结果、验收和时间。回放能查旧记录下的动作，闭环仿真能查给定动力学下的反馈，本机调用能查接口和验收逻辑。要证明线上满足时限，三者都还缺真实负载和计时证据。</p>
+<p>再试一次零延迟。即便两种评估报告相同的完成数，也要查慢通道用了几次。相同结果可能隐含不同资源消耗。</p>
+</article>
+    <nav class="pager" aria-label="翻页"><a href="../research/07.html"><span>上一章</span>从现象到算法</a><a href="../research/09.html"><span>下一章</span>独立复核与写作</a></nav></main>
+    <aside class="toc"><nav aria-label="本页内容"><strong>本页内容</strong><a href="#81-三个绿色的对勾">8.1 三个绿色的对勾</a><a href="#82-同一批到达不同的排队">8.2 同一批到达，不同的排队</a><a href="#83-只在旧轨迹上改动作">8.3 只在旧轨迹上改动作</a><a href="#84-在本机执行一个最小接口">8.4 在本机执行一个最小接口</a><a href="#85-没有收到回执下一步做什么">8.5 没有收到回执，下一步做什么</a><a href="#86-审读练习智能体给出的满分调度器">8.6 审读练习　智能体给出的满分调度器</a><a href="#87-小结">8.7 小结</a></nav><div class="tools"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/research/%E7%AC%AC8%E7%AB%A0-%E4%BB%8E%E7%AE%97%E6%B3%95%E5%88%B0%E7%B3%BB%E7%BB%9F%E8%AF%81%E6%8D%AE.ipynb">查看 Notebook ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a><a href="#main">回页首 ↑</a></div></aside></div>
+<footer><div><span>强化学习决策实验室　v0.2.0</span>
+<nav aria-label="更多资料"><a href="../basics.html">前置知识</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版</a>
+<a href="../sources.html">资料来源</a><a href="../license.html">许可</a>
+<a href="../LICENSES/KaTeX-MIT.txt">KaTeX</a><a href="../contribute.html">勘误</a></nav></div></footer>
+<dialog id="search" aria-label="查找章节"><form method="dialog"><input type="search" placeholder="搜索标题、问题或算法名" autocomplete="off" aria-label="查找章节" id="query"><button>关闭</button></form>
+<div class="match" aria-live="polite"></div><div class="matches"></div></dialog>
+<dialog id="zoom" aria-label="放大图像"><form method="dialog"><button>关闭</button></form><img alt=""></dialog>
+</body></html>

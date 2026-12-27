@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hans" data-base="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学伴学篇　学完一门数学，拿它解决一个问题 · 强化学习决策实验室</title><meta name="theme-color" content="#fbfcfa">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/index.js"></script><script defer src="../assets/reader.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitebar"><div>
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="35" height="35" alt="">强化学习决策实验室</a>
+<nav aria-label="主导航"><a href="../index.html#book">四篇目录</a><a href="../plan.html">学习计划</a>
+<a href="../trial.html">试读题</a><a href="../projects/实验场.html">实验场</a></nav>
+<button type="button" class="find" id="find" aria-label="查找章节"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>查找章节</span><kbd>Ctrl K</kbd></button>
+<a class="source" href="https://github.com/qiyueqiu/rl-decision-lab">GitHub ↗</a>
+</div><div id="progress"></div></header>
+<div class="reading"><button id="veil" type="button" aria-label="关闭章节目录" hidden></button><aside class="panel" id="panel"><div class="handle">篇章目录<button type="button" id="shut">收起</button></div><nav class="tree" aria-label="篇章目录"><details ><summary>项目篇</summary><a class="group" href="../projects/index.html">项目篇导读 ↗</a><ol><li><a href="../projects/01.html"><b>01</b><span>火箭着陆</span></a></li><li><a href="../projects/02.html"><b>02</b><span>弯道赛车</span></a></li><li><a href="../projects/03.html"><b>03</b><span>会变化的迷宫</span></a></li><li><a href="../projects/04.html"><b>04</b><span>双人传球</span></a></li><li><a href="../projects/05.html"><b>05</b><span>工具寻宝</span></a></li><li><a href="../projects/06.html"><b>06</b><span>桌面绕障</span></a></li><li><a href="../projects/07.html"><b>07</b><span>共享单车调度</span></a></li><li><a href="../projects/08.html"><b>08</b><span>修复小程序</span></a></li><li><a href="../projects/09.html"><b>09</b><span>微型交通城</span></a></li><li><a href="../projects/10.html"><b>10</b><span>多机器人探险</span></a></li></ol></details><details ><summary>进阶篇</summary><a class="group" href="../course/index.html">进阶篇导读 ↗</a><ol><li><a href="../course/01.html"><b>01</b><span>优先经验回放</span></a></li><li><a href="../course/02.html"><b>02</b><span>回报分布与C51算法</span></a></li><li><a href="../course/03.html"><b>03</b><span>分位数回归与QR-DQN算法</span></a></li><li><a href="../course/04.html"><b>04</b><span>噪声网络与Rainbow算法</span></a></li><li><a href="../course/05.html"><b>05</b><span>TD3算法</span></a></li><li><a href="../course/06.html"><b>06</b><span>截断分位数评论家TQC</span></a></li><li><a href="../course/07.html"><b>07</b><span>随机集成双重Q学习REDQ</span></a></li><li><a href="../course/08.html"><b>08</b><span>隐式Q学习IQL</span></a></li><li><a href="../course/09.html"><b>09</b><span>决策Transformer</span></a></li><li><a href="../course/10.html"><b>10</b><span>扩散策略</span></a></li><li><a href="../course/11.html"><b>11</b><span>流匹配与Flow-Q学习</span></a></li><li><a href="../course/12.html"><b>12</b><span>部分可观测决策与DRQN</span></a></li><li><a href="../course/13.html"><b>13</b><span>循环状态空间模型与DreamerV3</span></a></li><li><a href="../course/14.html"><b>14</b><span>潜在空间规划与TD-MPC2</span></a></li><li><a href="../course/15.html"><b>15</b><span>随机网络蒸馏RND</span></a></li><li><a href="../course/16.html"><b>16</b><span>无监督技能发现DIAYN</span></a></li><li><a href="../course/17.html"><b>17</b><span>时间抽象与分层强化学习</span></a></li><li><a href="../course/18.html"><b>18</b><span>价值分解与QMIX</span></a></li><li><a href="../course/19.html"><b>19</b><span>MAPPO与集中式价值函数</span></a></li><li><a href="../course/20.html"><b>20</b><span>偏好学习与RLHF</span></a></li><li><a href="../course/21.html"><b>21</b><span>直接偏好优化DPO</span></a></li><li><a href="../course/22.html"><b>22</b><span>可验证奖励与GRPO</span></a></li><li><a href="../course/23.html"><b>23</b><span>多轮工具调用与信用分配</span></a></li></ol></details><details open><summary>数学伴学篇</summary><a class="group" href="../math/index.html">数学伴学篇导读 ↗</a><ol><li><a href="../math/01.html"><b>01</b><span>函数与变化</span></a></li><li><a href="../math/02.html"><b>02</b><span>概率与决策</span></a></li><li><a href="../math/03.html"><b>03</b><span>向量与矩阵</span></a></li><li><a href="../math/04.html"><b>04</b><span>优化</span></a></li><li><a href="../math/05.html"><b>05</b><span>信息与推断</span></a></li><li><a href="../math/06.html"><b>06</b><span>动态系统</span></a></li><li><a href="../math/07.html"><b>07</b><span>统计与证据</span></a></li><li><a href="../math/08.html"><b>08</b><span>协调与博弈</span></a></li></ol></details><details ><summary>科研篇</summary><a class="group" href="../research/index.html">科研篇导读 ↗</a><ol><li><a href="../research/01.html"><b>01</b><span>从现象到可检验的假设</span></a></li><li><a href="../research/02.html"><b>02</b><span>文献与问题定位</span></a></li><li><a href="../research/03.html"><b>03</b><span>建模与可识别性</span></a></li><li><a href="../research/04.html"><b>04</b><span>复现与基线选择</span></a></li><li><a href="../research/05.html"><b>05</b><span>机制与消融</span></a></li><li><a href="../research/06.html"><b>06</b><span>不确定性与泛化</span></a></li><li><a href="../research/07.html"><b>07</b><span>从现象到算法</span></a></li><li><a href="../research/08.html"><b>08</b><span>从算法到系统证据</span></a></li><li><a href="../research/09.html"><b>09</b><span>独立复核与写作</span></a></li></ol></details></nav></aside>
+    <main id="main" class="chapter" data-page="math/index.html" data-label="数学伴学篇　学完一门数学，拿它解决一个问题"><div class="crumb"><button type="button" id="open" aria-controls="panel" aria-expanded="false">☰ 目录</button><a href="../index.html#book">四篇目录</a>　/　数学伴学篇</div>
+    <h1>数学伴学篇　学完一门数学，拿它解决一个问题</h1><div class="quick"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/math/README.md">查看源文件 ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a></div>
+    <article><p><a href="../index.html">学习总图</a> · <a href="../basics.html">原书官方链接</a> · <a href="../course/index.html">进阶篇</a> · <a href="../projects/index.html">项目篇</a> · <a href="../research/index.html">科研篇</a></p>
+<p>学过导数以后，你能判断火箭的测速误差会让制动距离差多少吗？学过矩阵的秩以后，你会为调度器补采哪条记录？学过条件概率以后，如果一份报告的准确率有八成，你愿意付多少钱？</p>
+<p>本篇供学过相关数学知识后练习使用。每章先用一段<strong>知识回顾</strong>介绍概念、符号和适用条件，带你读一个小例子。后面遇到新方法时，就在对应实验前复习。系统推导和证明可以回到网课或教材中学习。</p>
+<p><a href="#按刚学过的知识选一次实验">按刚学过的知识选实验</a> · <a href="#按用途回查">按用途回查</a> · <a href="#不看章名先选一道题">隔一段时间再试</a></p>
+<h2 id="按刚学过的知识选一次实验">按刚学过的知识选一次实验</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>刚学过什么</th>
+<th>先在熟悉的情境里试</th>
+<th>再换个场景自己选方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01.html">M1 函数与变化</a></td>
+<td>用速度图估算制动距离，再把仪表误差算进去</td>
+<td>赛车离弯道 20 米，还能再滑行多久？</td>
+</tr>
+<tr>
+<td><a href="02.html">M2 概率与决策</a></td>
+<td>比较近道的风险，给天气预报定价，再用旧日志估计新路线的收益</td>
+<td>修补程序之前，一次收费测试值得买吗？</td>
+</tr>
+<tr>
+<td><a href="03.html">M3 向量与矩阵</a></td>
+<td>用转移表预测取车地点，用几条记录拟合站点价值</td>
+<td>哪一条新负载记录能区分两个权重？</td>
+</tr>
+<tr>
+<td><a href="04.html">M4 优化</a></td>
+<td>观察损失持续下降时机械臂为何碰壁，改目标或改动作范围</td>
+<td>电机有输出上限，怎样保证下一条指令可行？</td>
+</tr>
+<tr>
+<td><a href="05.html">M5 信息与推断</a></td>
+<td>改变两条线索的依赖关系，比较信心、信息量与行动收益</td>
+<td>如果只在两票冲突时购买第三票，价格上限变了吗？</td>
+</tr>
+<tr>
+<td><a href="06.html">M6 动态系统</a></td>
+<td>把观测延迟换成指令延迟，比较调车轨迹与闭环稳定性</td>
+<td>只能向前算 20 步，哪种终点估计能满足误差要求？</td>
+</tr>
+<tr>
+<td><a href="07.html">M7 统计与证据</a></td>
+<td>在同一批迷宫数据上比较均值、达标率和胜率，估算追加实验的收益</td>
+<td>总共能评估 200 局，该训练多少个独立策略？</td>
+</tr>
+<tr>
+<td><a href="08.html">M8 协调与博弈</a></td>
+<td>从机器人选门出发，比较独立随机、共同分工和对抗</td>
+<td>两条链路的流量比例相同，为什么冲突率不同？</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="动手时怎样用">动手时怎样用</h2>
+<p>用 <a href="../run.html">准备好的 Python 内核</a>，在 <code>math/</code> 下打开任一章，从头运行。已有输出供核对。想先独立预测时，可以先折叠输出。</p>
+<ol>
+<li><strong>回顾概念。</strong> 先读章首的小例子。试着解释式子中的量分别从哪里来，这个方法依赖哪些假设。熟悉的部分可以略读。</li>
+<li><strong>作出预测。</strong> 读到实验情境时先停一下。说出要比较的量、打算用的方法和对结果的预测。可以口述，无需编写代码。</li>
+<li><strong>改变一个条件。</strong> 每次输入一个选项。从相应的输入格向下重跑，比较两次结果。若预测落空，检查模型假设、计算和评价标准分别发生了什么。</li>
+<li><strong>试试能否迁移。</strong> 先做“换个场景”，输入 1 或 2 查看所选方案的结果。过几天再做“独立练习”，先口述，1 核对本题，2 再看改变条件后的结果。两处都可以直接回车暂不揭晓。保留先前单元格定义的变量。部分阅读器会把代码也展开，想先完全避开提示，可从<a href="#不看章名先选一道题">无章名的题面</a>进入。</li>
+<li><strong>回到强化学习。</strong> 说出现在会改动的动作、估计方法或实验安排。试着再找一个会使判断反转的条件。智能体可以按你的设想补计算、画图或构造反例。</li>
+</ol>
+<p>例如在第 4 章，先用一元函数回顾沿负梯度更新的方向，检查更新后的位置是否仍然可行。再猜增大批量能否使机械臂更少撞杯。看完轨迹后，分别比较动作的标准差和碰撞比例。若两者指向不同的选择，到<a href="../projects/06.html">桌面绕障</a>中试试保留两种绕行方向。这个过程中，数学帮助我们分清什么时候应当调整训练方式，什么时候应当改变对动作的表示。</p>
+<h2 id="按用途回查">按用途回查</h2>
+<p>下表列出本篇实际用到的核心方法。前一栏适合首次练习，后一栏供学过相应内容后再做。要跳读后半章，可先用默认值运行前面的代码格。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>先用一次</th>
+<th>再深入一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>§1.1–1.3 用斜率、面积、积分和量纲估算制动与延迟</td>
+<td>§1.4–1.5 用偏导数、梯度、泰勒近似与雅可比矩阵追踪误差传播</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>§2.1–2.4 用分布、期望、方差、分位数、条件概率和全期望选路</td>
+<td>§2.5–2.6 用二项分布和条件独立分析集中失败，用密度、蒙特卡洛与重要性采样评价新策略</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>§3.1–3.3 用矩阵乘法、特征向量及线性方程组处理访问概率与折扣价值</td>
+<td>§3.4–3.5 用内积、范数、转置、最小二乘、正交投影、秩、零空间及奇异值判断特征是否有用</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>§4.1–4.3 用梯度下降、链式法则、有限差分、乘子和对偶下界检查动作</td>
+<td>§4.4–4.6 比较随机梯度、步长与批量，用曲率、投影和 KKT 条件检查约束，验证策略梯度与基线</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>§5.1–5.2 用似然、贝叶斯更新、条件独立、熵和互信息判断证据</td>
+<td>§5.3–5.5 用对数损失、交叉熵、KL 方向和期望净收益检验预测与查询决策</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>§6.1–6.3 用差分方程、特征值、固定点和压缩性判断稳定与收敛</td>
+<td>§6.4–6.6 用状态空间模型、反馈、谱半径、可控性、可观测性及几何级数选择控制和规划方案</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>§7.1–7.4 用配对差、协方差、自助区间、选择偏差和集中界判断证据</td>
+<td>§7.5–7.7 用标准误、样本量、偏差与方差、单侧符号检验和配对设计决定如何复验</td>
+</tr>
+<tr>
+<td>M8</td>
+<td>§8.1–8.3 用收益矩阵、最佳回应、纯策略均衡与单调性分析协作</td>
+<td>§8.4–8.5 用混合均衡、联合分布、相关信号与最大最小值比较协调和对抗</td>
+</tr>
+</tbody>
+</table></div>
+<p>能算出答案之后，再问自己一句。如果题目没有告诉我要用哪条公式，我还会选择这个方法吗？</p>
+<h2 id="不看章名先选一道题">不看章名先选一道题</h2>
+<p>学完相关内容后，隔几天换一个情境。先只展开题面，试着说出自己的判断和理由。若觉得条件不足，可以构造两种都符合题意的情况，看结论是否相同。确认想法以后，展开下方的核对索引。每道题在原章节里还有一个可选的复习示例，以及一格可运行的核对程序。</p>
+<details>
+<summary>自动分拣线</summary>
+<p>玩具厂的零件中有 5% 不合格。每件可以直接放行，也可以送去人工复检。放过一个不合格零件损失 6 分，放过合格件没有损失。人工复检花 2 分，一定能消除缺陷损失。</p>
+<p>设备商提供一个指示灯。不合格件有 90% 亮红灯，合格件有 10% 也亮红灯，其余亮绿灯。读灯后再决定是否复检，每件先付 0.15 分。你愿不愿意订购？如果供应商免费提供，读灯会改变你的分拣办法吗？</p>
+<p>换一条生产线，零件不合格的比例升为 20%，其他条件保持原样。重新作一次决定。</p>
+<p>最后回到第一条线。设备商把合格件亮红灯的比例降到了 5%。如果已经看见红灯，是否应该复检？如果还没买灯，是否应该签单？两次决定必须一致吗？</p>
+</details>
+<details>
+<summary>云端的最后一份备份</summary>
+<p>把一份 70 MB 的文件传到云端，7 秒后连接关闭。建立连接需要 0.3 秒，期间没有数据传输。传输刚开始时速率为每秒 4 MB，随后均匀增加，每过一秒就增加 2 MB/s，达到每秒 14 MB 后保持不变。忽略其他开销。</p>
+<p>同事建议直接启动，理由是“最后可以每秒传 14 MB”。你会接受这项建议吗？如果能把建立连接的时间缩短，你能接受的最长用时是多少？</p>
+<p>再换一个条件。监视器只记录了传输开始时每秒 4 MB、传输满 5 秒后每秒 14 MB。中间只知道速率连续且不下降。前面的承诺还成立吗？先把两个问题分开回答，再看程序的核对。</p>
+</details>
+<details>
+<summary>展览开幕前的两扇门</summary>
+<p>展馆准备一场桌面演练。北门拥堵会损失 6 分，南门拥堵会损失 3 分。你每轮只能派一支队伍去其中一扇门，能完全消除那一处的损失。另一位同学负责选出一扇拥堵的门，想让你的平均损失尽量大。</p>
+<p>对方知道你长期的安排，但每次要同时提交，不能看到你本轮抽中的结果。各守一半时间是否最好？请给出一条办法，说明最坏情况下每轮平均会损失多少。对方还能找到更糟的安排吗？</p>
+<p>改变一条规则，让对方先看到这轮的队伍去了哪边，再选拥堵的门。需要修改策略吗？假如对方只知道昨天的去向又会怎样？</p>
+</details>
+<details>
+<summary>合唱排练</summary>
+<p>三位乐手甲、乙、丙各有固定的每小时出场费，均非负，合奏没有折扣。甲和乙合奏一小时收费 70，乙和丙合奏一小时收费 90。主办方想让甲、丙各演一小时，乙演两小时。</p>
+<p>经纪人说“没有三份个人报价，预算肯定算不出来”。你会怎样答复？换成甲、丙各一小时，乙不参加，又能报出确定的总价吗？</p>
+<p>再换一个条件。两份合奏记录都精确，但每场都含同一笔未知的固定场地费。三人合演只交一次场地费。原来能够确定的报价是否还可靠？</p>
+</details>
+<details>
+<summary>两个互相转发的工单台</summary>
+<p>关闭新工单入口，两处积压分别从 10 和 0 开始。每小时结束，新一轮甲台的工作量等于本轮甲的 80% 加乙的 60%，乙台的新工作量等于本轮乙的 50% 加甲的 20%。这里用工时衡量，转交时可能产生重复审核，所以总量不必守恒。</p>
+<p>主管说每个台都会消化自己的一部分积压，等下去就会清空。这个判断可靠吗？若只准减少从甲交给乙的重复审核，上面的 20% 应改到什么范围，才能保证任意起始积压最终趋于零？</p>
+<p>再试一项调整。把上面的 20% 降到 10%，但每小时有一份固定的额外工作流入甲台。系统还会清空吗？</p>
+</details>
+<details>
+<summary>两架相机</summary>
+<p>两架相机都对准一只过闸的包裹。过去各自拍清条码的比例都为 90%。把这个比例当作下批包裹各自的准确概率。只要有一架拍清就能自动放行，节省 1 元。第一架已经启用。再开第二架每件多花 0.04 元。</p>
+<p>只凭这些记录，能否决定长期打开第二架？请给出一份别人能核对的理由。若信息不足，说出你最想再保存的一项记录。</p>
+<p>换一个条件。已知在第一架拍不清的那些包裹中，第二架能拍清一半。原来的开关决定需要改变吗？</p>
+</details>
+<details>
+<summary>两块苗圃</summary>
+<p>甲、乙两块苗圃今天分别希望得到 6 升和 4 升水。只有 6 升可用，允许分到小数升。每块地的损失是实际水量与希望水量之差的平方。怎样让两块地的总损失最小？给出一个理由，让别人相信没有更好的分配。</p>
+<p>水车愿意再卖整整 1 升，收费相当于 3.7 个损失单位，只能整升买。你会买吗？若可以按同样单价只买一小部分，你会作同样的决定吗？</p>
+</details>
+<details>
+<summary>两所学校的录音转写</summary>
+<p>两套转写方案用于安静教室和嘈杂操场。每段录音只交给其中一套方案处理。表中是达到准确率要求的段数和处理总数。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>教室</th>
+<th>操场</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td>9 / 10</td>
+<td>54 / 90</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>72 / 90</td>
+<td>5 / 10</td>
+</tr>
+</tbody>
+</table></div>
+<p>只按这张表，能否宣称乙在两类地点都更强？新学校两类录音各占一半，若各组的达标概率保持表中的数值，你会选谁？这里的学校和记录均为教学构造。</p>
+<p>再得知同一地点中，长录音更常交给甲，而且录音长度会影响达标率。你是否还愿意把刚才的数值当成替换系统的预期收益？如何用同一批新录音验证？</p>
+</details>
+<details>
+<summary>核对索引　想好方案后再看</summary>
+<ul>
+<li><a href="05.html">自动分拣线，§5.6</a></li>
+<li><a href="01.html">云端的最后一份备份，§1.6</a></li>
+<li><a href="08.html">展览开幕前的两扇门，§8.6</a></li>
+<li><a href="03.html">合唱排练，§3.6</a></li>
+<li><a href="06.html">两个互相转发的工单台，§6.7</a></li>
+<li><a href="02.html">两架相机，§2.7</a></li>
+<li><a href="04.html">两块苗圃，§4.7</a></li>
+<li><a href="07.html">两所学校的录音转写，§7.8</a></li>
+</ul>
+</details>
+</article>
+    <nav class="pager" aria-label="翻页"></nav></main>
+    <aside class="toc"><nav aria-label="本页内容"><strong>本页内容</strong><a href="#按刚学过的知识选一次实验">按刚学过的知识选一次实验</a><a href="#动手时怎样用">动手时怎样用</a><a href="#按用途回查">按用途回查</a><a href="#不看章名先选一道题">不看章名先选一道题</a></nav><div class="tools"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/math/README.md">查看源文件 ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a><a href="#main">回页首 ↑</a></div></aside></div>
+<footer><div><span>强化学习决策实验室　v0.2.0</span>
+<nav aria-label="更多资料"><a href="../basics.html">前置知识</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版</a>
+<a href="../sources.html">资料来源</a><a href="../license.html">许可</a>
+<a href="../LICENSES/KaTeX-MIT.txt">KaTeX</a><a href="../contribute.html">勘误</a></nav></div></footer>
+<dialog id="search" aria-label="查找章节"><form method="dialog"><input type="search" placeholder="搜索标题、问题或算法名" autocomplete="off" aria-label="查找章节" id="query"><button>关闭</button></form>
+<div class="match" aria-live="polite"></div><div class="matches"></div></dialog>
+<dialog id="zoom" aria-label="放大图像"><form method="dialog"><button>关闭</button></form><img alt=""></dialog>
+</body></html>

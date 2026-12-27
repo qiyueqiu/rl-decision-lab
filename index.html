@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans" data-base="">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>强化学习决策实验室</title><meta name="theme-color" content="#fbfcfa">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/reader.css"><script defer src="assets/index.js"></script><script defer src="assets/reader.js"></script><script defer src="projects/lab/core.js"></script><script defer src="projects/lab/routes.js"></script><script defer src="assets/intro.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitebar"><div>
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="35" height="35" alt="">强化学习决策实验室</a>
+<nav aria-label="主导航"><a href="index.html#book">四篇目录</a><a href="plan.html">学习计划</a>
+<a href="trial.html">试读题</a><a href="projects/实验场.html">实验场</a></nav>
+<button type="button" class="find" id="find" aria-label="查找章节"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>查找章节</span><kbd>Ctrl K</kbd></button>
+<a class="source" href="https://github.com/qiyueqiu/rl-decision-lab">GitHub ↗</a>
+</div><div id="progress"></div></header>
+<main class="front" id="main">
+    <section class="hero">
+    <div class="challenge"><a class="series" href="projects/03.html">项目篇　/　03　会变化的迷宫</a>
+    <h1 id="ask">第 8 拍，<br>向左还是向右？</h1>
+    <p id="lead">两位驾驶员在前七拍走了同一条路。右边是尖刺，左边是来路。每走一格花 1 分，踩到尖刺多花 3 分。你愿意退回去吗？</p></div>
+    <div class="board">
+    <div class="monitor"><span><i></i> 第 1 关 · <span id="tick">第 7 拍</span></span>
+    <label>视野<select id="vision" aria-label="视野"><option value="2">两格</option><option value="16">全图</option></select></label></div>
+    <svg id="maze" viewBox="0 0 800 440" role="img" aria-label="机器人停在上方走廊，出口在右侧"></svg>
+    <div class="scrub"><button type="button" id="play">回看前七拍</button><input type="range" aria-label="回放到第几拍" id="step" min="0" max="7" value="7"><output id="stepout">7 / 7</output></div>
+    <div class="legend"><span><i></i>眼前</span><span><i></i>看过</span><span><i></i>未知</span><span><i></i>尖刺</span></div></div>
+    <div class="answer"><div class="turns">
+    <button id="left" type="button">←　向左</button><button id="right" type="button">向右　→</button></div>
+    <p id="outcome" aria-live="polite">先选方向，再看两位驾驶员分别走到了哪里。</p>
+    <div id="test" hidden><button id="wall" type="button" aria-expanded="false" aria-controls="explain">试一试，只忘一堵墙会怎样？</button><p id="explain" hidden></p></div>
+    <div class="nextlab"><a href="projects/实验场.html#p3">自己开一局 ↗</a><a href="projects/03.html">读这一章 →</a></div></div>
+    <noscript>交互需要 JavaScript。全部章节可直接阅读。</noscript>
+    </section>
+    <section class="book" id="book"><div class="shelf"><h2>四篇目录</h2><a id="resume" hidden>继续阅读</a></div>
+    <p>一套写给学过强化学习基础的读者的中文实验教材。先对一个问题作判断，再看实验。需要补课可以查阅<a href="basics.html">原书的 21 章</a>。<a href="plan.html">安排十二周学习</a>　<a href="trial.html">不看提示，试一道题 →</a></p>
+    <nav class="chapters" aria-label="跳到分篇"><a href="#projects">项目篇 <small>10</small></a><a href="#course">进阶篇 <small>23</small></a><a href="#math">数学伴学篇 <small>08</small></a><a href="#research">科研篇 <small>09</small></a></nav><section class="part" id="projects"><div class="title"><h3>项目篇</h3><span>在规则里找出值得学的决定</span>
+        <a href="projects/index.html">导读与路线 →</a></div><ol><li><a href="projects/01.html"><b>01</b><strong>火箭着陆</strong><span>火箭只剩两格油，现在点火还是等一拍？</span><i>→</i></a></li><li><a href="projects/02.html"><b>02</b><strong>弯道赛车</strong><span>怎样用一次小小的偏移判断纠偏方向？</span><i>→</i></a></li><li><a href="projects/03.html"><b>03</b><strong>会变化的迷宫</strong><span>哪一帧能区分从没看见和见过却忘了？</span><i>→</i></a></li><li><a href="projects/04.html"><b>04</b><strong>双人传球</strong><span>怎样配合一位也会改变打法的队友？</span><i>→</i></a></li><li><a href="projects/05.html"><b>05</b><strong>工具寻宝</strong><span>两个人给出同一条线索，值得再花钱吗？</span><i>→</i></a></li><li><a href="projects/06.html"><b>06</b><strong>桌面绕障</strong><span>让夹爪照着两条好路线的平均值走会怎样？</span><i>→</i></a></li><li><a href="projects/07.html"><b>07</b><strong>共享单车调度</strong><span>货车在路上，下一张调度单还能怎么开？</span><i>→</i></a></li><li><a href="projects/08.html"><b>08</b><strong>修复小程序</strong><span>一次收费测试能排除哪几个候选程序？</span><i>→</i></a></li><li><a href="projects/09.html"><b>09</b><strong>微型交通城</strong><span>多放行一辆车，为什么反而增加了总等待？</span><i>→</i></a></li><li><a href="projects/10.html"><b>10</b><strong>多机器人探险</strong><span>一组局部动作都做对了，任务为什么还会迟到？</span><i>→</i></a></li></ol></section><section class="part" id="course"><div class="title"><h3>进阶篇</h3><span>从算法的失效条件推导改法</span>
+        <a href="course/index.html">导读与路线 →</a></div><ol><li><a href="course/01.html"><b>01</b><strong>优先经验回放</strong><span>走廊尽头才有奖励，先回放哪次经历？</span><i>→</i></a></li><li><a href="course/02.html"><b>02</b><strong>回报分布与C51算法</strong><span>两条路平均得分一样，回报还有哪些差别？</span><i>→</i></a></li><li><a href="course/03.html"><b>03</b><strong>分位数回归与QR-DQN算法</strong><span>固定概率份额，让网络移动回报位置会怎样？</span><i>→</i></a></li><li><a href="course/04.html"><b>04</b><strong>噪声网络与Rainbow算法</strong><span>改变回放顺序，能否改变下一局看到的状态？</span><i>→</i></a></li><li><a href="course/05.html"><b>05</b><strong>TD3算法</strong><span>两个评论家给出不同的高分，你会相信谁？</span><i>→</i></a></li><li><a href="course/06.html"><b>06</b><strong>截断分位数评论家TQC</strong><span>截去最高几个分位点，能控制哪些误差？</span><i>→</i></a></li><li><a href="course/07.html"><b>07</b><strong>随机集成双重Q学习REDQ</strong><span>一条转移反复学很多次，误差会不会一起放大？</span><i>→</i></a></li><li><a href="course/08.html"><b>08</b><strong>隐式Q学习IQL</strong><span>不向日志外的动作询价，怎样改进策略？</span><i>→</i></a></li><li><a href="course/09.html"><b>09</b><strong>决策Transformer</strong><span>把目标回报放进上下文，就能如愿以偿吗？</span><i>→</i></a></li><li><a href="course/10.html"><b>10</b><strong>扩散策略</strong><span>左右都能绕过去，怎样才能不走到中间？</span><i>→</i></a></li><li><a href="course/11.html"><b>11</b><strong>流匹配与Flow-Q学习</strong><span>如何用较少的生成步骤保留多种可行动作？</span><i>→</i></a></li><li><a href="course/12.html"><b>12</b><strong>部分可观测决策与DRQN</strong><span>看起来相同的位置，为什么要向相反方向制动？</span><i>→</i></a></li><li><a href="course/13.html"><b>13</b><strong>循环状态空间模型与DreamerV3</strong><span>没有下一帧画面，怎样继续想象未来？</span><i>→</i></a></li><li><a href="course/14.html"><b>14</b><strong>潜在空间规划与TD-MPC2</strong><span>多算几步，什么时候会选出更差的计划？</span><i>→</i></a></li><li><a href="course/15.html"><b>15</b><strong>随机网络蒸馏RND</strong><span>什么才算新鲜，随机噪声也值得追逐吗？</span><i>→</i></a></li><li><a href="course/16.html"><b>16</b><strong>无监督技能发现DIAYN</strong><span>没人给分，怎样得到彼此不同的技能？</span><i>→</i></a></li><li><a href="course/17.html"><b>17</b><strong>时间抽象与分层强化学习</strong><span>一次行动持续了几分钟，折扣要算几次？</span><i>→</i></a></li><li><a href="course/18.html"><b>18</b><strong>价值分解与QMIX</strong><span>两个队员各找最优，合起来还会最优吗？</span><i>→</i></a></li><li><a href="course/19.html"><b>19</b><strong>MAPPO与集中式价值函数</strong><span>训练时能看全局，执行时能只靠局部信息吗？</span><i>→</i></a></li><li><a href="course/20.html"><b>20</b><strong>偏好学习与RLHF</strong><span>只知道哪个更好，怎样把比较变为奖励？</span><i>→</i></a></li><li><a href="course/21.html"><b>21</b><strong>直接偏好优化DPO</strong><span>两段回答的偏好怎样直接影响策略？</span><i>→</i></a></li><li><a href="course/22.html"><b>22</b><strong>可验证奖励与GRPO</strong><span>同一题的答案全对，还有多少学习信号？</span><i>→</i></a></li><li><a href="course/23.html"><b>23</b><strong>多轮工具调用与信用分配</strong><span>多次调用才答对，第一次调用该分几分？</span><i>→</i></a></li></ol></section><section class="part" id="math"><div class="title"><h3>数学伴学篇</h3><span>用学过的数学解释一次实验</span>
+        <a href="math/index.html">导读与路线 →</a></div><ol><li><a href="math/01.html"><b>01</b><strong>函数与变化</strong><span>测速误差会把点火位置推偏多远？</span><i>→</i></a></li><li><a href="math/02.html"><b>02</b><strong>概率与决策</strong><span>捷径有风险，为一份预报付多少值得？</span><i>→</i></a></li><li><a href="math/03.html"><b>03</b><strong>向量与矩阵</strong><span>两组参数都说得通，下一次该采哪条数据？</span><i>→</i></a></li><li><a href="math/04.html"><b>04</b><strong>优化</strong><span>损失在下降，机械臂为什么还会碰壁？</span><i>→</i></a></li><li><a href="math/05.html"><b>05</b><strong>信息与推断</strong><span>证据变多，下一步真的会改变吗？</span><i>→</i></a></li><li><a href="math/06.html"><b>06</b><strong>动态系统</strong><span>延迟一拍后，为何原来的纠偏反而越调越偏？</span><i>→</i></a></li><li><a href="math/07.html"><b>07</b><strong>统计与证据</strong><span>已有两百局预算，应该多训练几次还是多测几局？</span><i>→</i></a></li><li><a href="math/08.html"><b>08</b><strong>协调与博弈</strong><span>两个人的选择比例相同，冲突次数会一样吗？</span><i>→</i></a></li></ol></section><section class="part" id="research"><div class="title"><h3>科研篇</h3><span>让一条证据支撑恰当的结论</span>
+        <a href="research/index.html">导读与路线 →</a></div><ol><li><a href="research/01.html"><b>01</b><strong>从现象到可检验的假设</strong><span>道路封闭后，是什么帮助驾驶员更快改道？</span><i>→</i></a></li><li><a href="research/02.html"><b>02</b><strong>文献与问题定位</strong><span>一篇论文里的表格能支持多大的主张？</span><i>→</i></a></li><li><a href="research/03.html"><b>03</b><strong>建模与可识别性</strong><span>两个世界给出相同日志，换策略会怎样？</span><i>→</i></a></li><li><a href="research/04.html"><b>04</b><strong>复现与基线选择</strong><span>同一批记录可以用来验证哪条解释？</span><i>→</i></a></li><li><a href="research/05.html"><b>05</b><strong>机制与消融</strong><span>提高成绩的究竟是哪一次改动？</span><i>→</i></a></li><li><a href="research/06.html"><b>06</b><strong>不确定性与泛化</strong><span>换个日期重跑，相当于换了一张地图吗？</span><i>→</i></a></li><li><a href="research/07.html"><b>07</b><strong>从现象到算法</strong><span>同样六次机会，应该把探测安排在哪些时刻？</span><i>→</i></a></li><li><a href="research/08.html"><b>08</b><strong>从算法到系统证据</strong><span>迟到的回执，能不能证明任务没执行？</span><i>→</i></a></li><li><a href="research/09.html"><b>09</b><strong>独立复核与写作</strong><span>同伴只拿到一份短报告，能独立复核吗？</span><i>→</i></a></li></ol></section></section>
+    <section class="credit" id="阅读与运行"><h2>阅读与运行</h2>
+    <p>全书可以<a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">离线阅读</a>。浏览器显示已保存的实验结果，打开<a href="projects/实验场.html">实验场</a>还能操作十个项目。需要改参数、重跑训练或推导一个新猜想时，可以交给智能体，自己决定问题怎样定义、需要什么证据、何时改变判断。<a href="run.html">运行说明 →</a></p></section>
+    </main>
+<footer><div><span>强化学习决策实验室　v0.2.0</span>
+<nav aria-label="更多资料"><a href="basics.html">前置知识</a><a href="run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版</a>
+<a href="sources.html">资料来源</a><a href="license.html">许可</a>
+<a href="LICENSES/KaTeX-MIT.txt">KaTeX</a><a href="contribute.html">勘误</a></nav></div></footer>
+<dialog id="search" aria-label="查找章节"><form method="dialog"><input type="search" placeholder="搜索标题、问题或算法名" autocomplete="off" aria-label="查找章节" id="query"><button>关闭</button></form>
+<div class="match" aria-live="polite"></div><div class="matches"></div></dialog>
+<dialog id="zoom" aria-label="放大图像"><form method="dialog"><button>关闭</button></form><img alt=""></dialog>
+</body></html>

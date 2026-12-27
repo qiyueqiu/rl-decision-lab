@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hans" data-base="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目篇　先玩起来，再学会设计 · 强化学习决策实验室</title><meta name="theme-color" content="#fbfcfa">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/index.js"></script><script defer src="../assets/reader.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitebar"><div>
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="35" height="35" alt="">强化学习决策实验室</a>
+<nav aria-label="主导航"><a href="../index.html#book">四篇目录</a><a href="../plan.html">学习计划</a>
+<a href="../trial.html">试读题</a><a href="../projects/实验场.html">实验场</a></nav>
+<button type="button" class="find" id="find" aria-label="查找章节"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>查找章节</span><kbd>Ctrl K</kbd></button>
+<a class="source" href="https://github.com/qiyueqiu/rl-decision-lab">GitHub ↗</a>
+</div><div id="progress"></div></header>
+<div class="reading"><button id="veil" type="button" aria-label="关闭章节目录" hidden></button><aside class="panel" id="panel"><div class="handle">篇章目录<button type="button" id="shut">收起</button></div><nav class="tree" aria-label="篇章目录"><details open><summary>项目篇</summary><a class="group" href="../projects/index.html">项目篇导读 ↗</a><ol><li><a href="../projects/01.html"><b>01</b><span>火箭着陆</span></a></li><li><a href="../projects/02.html"><b>02</b><span>弯道赛车</span></a></li><li><a href="../projects/03.html"><b>03</b><span>会变化的迷宫</span></a></li><li><a href="../projects/04.html"><b>04</b><span>双人传球</span></a></li><li><a href="../projects/05.html"><b>05</b><span>工具寻宝</span></a></li><li><a href="../projects/06.html"><b>06</b><span>桌面绕障</span></a></li><li><a href="../projects/07.html"><b>07</b><span>共享单车调度</span></a></li><li><a href="../projects/08.html"><b>08</b><span>修复小程序</span></a></li><li><a href="../projects/09.html"><b>09</b><span>微型交通城</span></a></li><li><a href="../projects/10.html"><b>10</b><span>多机器人探险</span></a></li></ol></details><details ><summary>进阶篇</summary><a class="group" href="../course/index.html">进阶篇导读 ↗</a><ol><li><a href="../course/01.html"><b>01</b><span>优先经验回放</span></a></li><li><a href="../course/02.html"><b>02</b><span>回报分布与C51算法</span></a></li><li><a href="../course/03.html"><b>03</b><span>分位数回归与QR-DQN算法</span></a></li><li><a href="../course/04.html"><b>04</b><span>噪声网络与Rainbow算法</span></a></li><li><a href="../course/05.html"><b>05</b><span>TD3算法</span></a></li><li><a href="../course/06.html"><b>06</b><span>截断分位数评论家TQC</span></a></li><li><a href="../course/07.html"><b>07</b><span>随机集成双重Q学习REDQ</span></a></li><li><a href="../course/08.html"><b>08</b><span>隐式Q学习IQL</span></a></li><li><a href="../course/09.html"><b>09</b><span>决策Transformer</span></a></li><li><a href="../course/10.html"><b>10</b><span>扩散策略</span></a></li><li><a href="../course/11.html"><b>11</b><span>流匹配与Flow-Q学习</span></a></li><li><a href="../course/12.html"><b>12</b><span>部分可观测决策与DRQN</span></a></li><li><a href="../course/13.html"><b>13</b><span>循环状态空间模型与DreamerV3</span></a></li><li><a href="../course/14.html"><b>14</b><span>潜在空间规划与TD-MPC2</span></a></li><li><a href="../course/15.html"><b>15</b><span>随机网络蒸馏RND</span></a></li><li><a href="../course/16.html"><b>16</b><span>无监督技能发现DIAYN</span></a></li><li><a href="../course/17.html"><b>17</b><span>时间抽象与分层强化学习</span></a></li><li><a href="../course/18.html"><b>18</b><span>价值分解与QMIX</span></a></li><li><a href="../course/19.html"><b>19</b><span>MAPPO与集中式价值函数</span></a></li><li><a href="../course/20.html"><b>20</b><span>偏好学习与RLHF</span></a></li><li><a href="../course/21.html"><b>21</b><span>直接偏好优化DPO</span></a></li><li><a href="../course/22.html"><b>22</b><span>可验证奖励与GRPO</span></a></li><li><a href="../course/23.html"><b>23</b><span>多轮工具调用与信用分配</span></a></li></ol></details><details ><summary>数学伴学篇</summary><a class="group" href="../math/index.html">数学伴学篇导读 ↗</a><ol><li><a href="../math/01.html"><b>01</b><span>函数与变化</span></a></li><li><a href="../math/02.html"><b>02</b><span>概率与决策</span></a></li><li><a href="../math/03.html"><b>03</b><span>向量与矩阵</span></a></li><li><a href="../math/04.html"><b>04</b><span>优化</span></a></li><li><a href="../math/05.html"><b>05</b><span>信息与推断</span></a></li><li><a href="../math/06.html"><b>06</b><span>动态系统</span></a></li><li><a href="../math/07.html"><b>07</b><span>统计与证据</span></a></li><li><a href="../math/08.html"><b>08</b><span>协调与博弈</span></a></li></ol></details><details ><summary>科研篇</summary><a class="group" href="../research/index.html">科研篇导读 ↗</a><ol><li><a href="../research/01.html"><b>01</b><span>从现象到可检验的假设</span></a></li><li><a href="../research/02.html"><b>02</b><span>文献与问题定位</span></a></li><li><a href="../research/03.html"><b>03</b><span>建模与可识别性</span></a></li><li><a href="../research/04.html"><b>04</b><span>复现与基线选择</span></a></li><li><a href="../research/05.html"><b>05</b><span>机制与消融</span></a></li><li><a href="../research/06.html"><b>06</b><span>不确定性与泛化</span></a></li><li><a href="../research/07.html"><b>07</b><span>从现象到算法</span></a></li><li><a href="../research/08.html"><b>08</b><span>从算法到系统证据</span></a></li><li><a href="../research/09.html"><b>09</b><span>独立复核与写作</span></a></li></ol></details></nav></aside>
+    <main id="main" class="chapter" data-page="projects/index.html" data-label="项目篇　先玩起来，再学会设计"><div class="crumb"><button type="button" id="open" aria-controls="panel" aria-expanded="false">☰ 目录</button><a href="../index.html#book">四篇目录</a>　/　项目篇</div>
+    <h1>项目篇　先玩起来，再学会设计</h1><div class="quick"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/projects/README.md">查看源文件 ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a></div>
+    <article><p><a href="实验场.html">打开离线实验场</a> · <a href="../index.html">学习总图</a> · <a href="../plan.html">首轮日程</a> · <a href="../math/index.html">数学伴学篇</a></p>
+<p>第一轮先找一件想反复玩的事。你亲手操作，看看智能体怎么做，再改一条规则。随着你越来越能预测行为，我逐渐撤掉提示，把目标、信息、动作和评价方式的选择交给你。每个项目保留一种简单规则和一种能学出行为的方案，观察强化学习到底改变了什么。若简单规则已经够用，这个判断也值得保留。</p>
+<h2 id="先玩一局">先玩一局</h2>
+<p>直接在本地浏览器打开<a href="实验场.html">实验场</a>，将同目录的 <code>lab/</code> 文件夹和页面放在一起。无需服务器、账号或网络。读者在 Jupyter 里打开链接时若只看到源文件，可以从文件管理器打开本地 HTML。火箭和赛车另有<a href="驾驶场.html">实时驾驶场</a>。</p>
+<ol>
+<li><strong>自由游玩。</strong> 先点画面下的动作，或按相应数字。每次走一拍。拖回某一拍，点“从此接手”，换个动作，看看两条路线最早在哪里分开。</li>
+<li><strong>挑战智能体。</strong> 选一位操作者，点“单步”。在看到它下一步动作前，先猜一次。点“比较这一关”，可以跳到两种策略第一次分歧之前。比较从起点开始，保留相同的外部随机数。</li>
+<li><strong>改变世界。</strong> 先说出哪条规则会最先失效。只改一个条件，保留当前关卡编号，重跑。改条件会重新开始，换一关则更换外部情形。</li>
+<li><strong>设计策略。</strong> 展开“设计自己的策略”。选择一个能读到的量、一个阈值和两边的动作，或者切换现有策略。点“从起点试跑我的规则”。加入同场比较后，分歧和胜负都与第二位自动操作者比较。想换观测、奖励或动作，可以直接口述新设定，让智能体修改模拟器。</li>
+</ol>
+<p><strong>试试没见过的关卡。</strong> 先在普通关卡里调整，确定一个主指标，再点“另测 20 关”。同一批所有策略共享关卡。打开表现最差的一关，检查一次失败。如果据此修改了规则，就在新的一批上复核。页面刷新后批次从头计数，重复的编号和设置不会提供新的证据。20 次试跑用于找线索，不能单独证明某种方法普遍更强。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>直接开局</th>
+<th>你能改变什么</th>
+<th>自动对照的原理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="实验场.html#p1">火箭着陆</a></td>
+<td>重力、燃料、发动机故障与指令延迟</td>
+<td>固定高度点火，或在已知的有限时域模型上倒推</td>
+</tr>
+<tr>
+<td><a href="实验场.html#p2">弯道赛车</a></td>
+<td>赛道、天气和预看距离</td>
+<td>比较只看脚下与提前限速。转向跟随赛道</td>
+</tr>
+<tr>
+<td><a href="实验场.html#p3">会变化的迷宫</a></td>
+<td>视野、周期闸门，点击画墙或放置尖刺</td>
+<td>逐步规划，比较只看眼前与记住地形</td>
+</tr>
+<tr>
+<td><a href="实验场.html#p4">双人传球</a></td>
+<td>三支门将队伍、射手专长和训练轮数</td>
+<td>固定战术与自博弈学出的历史混合策略</td>
+</tr>
+<tr>
+<td><a href="实验场.html#p5">工具寻宝</a></td>
+<td>工具可靠性、线索是否同源、价格与预算</td>
+<td>按多数票猜测，或枚举消息计算后续期望收益</td>
+</tr>
+<tr>
+<td><a href="实验场.html#p6">桌面绕障</a></td>
+<td>随机障碍、运动误差、抓法与预留距离</td>
+<td>直接对准目标，或检查连续路径后滚动规划</td>
+</tr>
+<tr>
+<td><a href="实验场.html#p7">共享单车调度</a></td>
+<td>站点布局、天气、活动、折返和屏幕价格</td>
+<td>在两种信息条件下分别用需求模型规划</td>
+</tr>
+<tr>
+<td><a href="实验场.html#p8">修复小程序</a></td>
+<td>测试费、训练考核、自动交接是否完整</td>
+<td>固定诊断流程与表格 Q 学习，只用四个封闭候选</td>
+</tr>
+<tr>
+<td><a href="实验场.html#p9">微型交通城</a></td>
+<td>路网接入、容量、事故和公交期限</td>
+<td>两处独立看队列，或按公交位置和下游空间协调</td>
+</tr>
+<tr>
+<td><a href="实验场.html#p10">多机器人探险</a></td>
+<td>未知地形、补给、电量、通信延迟与失联</td>
+<td>顺序执行或穿插侦察、取样、补能和返航</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些是与各章相连的独立变体。自动策略包括规则、搜索、规划和学习，具体方法见上表。每章开头会交代与原实验不同的条件。跨版本比较前应先对齐动作、时钟和得分方式。</p>
+<h2 id="项目怎样展开">项目怎样展开</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>第一次打开时能做什么</th>
+<th>接下来由你决定</th>
+<th>可以换到下一阶段的信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一、先玩</td>
+<td>手动控制，与规则和训练中不同阶段的智能体同场比较</td>
+<td>哪一刻想暂停，想把哪个动作换掉</td>
+<td>能指出一个值得重放的瞬间，愿意再试一次</td>
+</tr>
+<tr>
+<td>二、改规则</td>
+<td>改变一个条件，观察旧策略如何失效</td>
+<td>哪个结果算成功，哪些奖励会诱导投机取巧</td>
+<td>能预测一次改变的后果，并解释预测为什么落空</td>
+</tr>
+<tr>
+<td>三、自己建模</td>
+<td>先看到任务、操作和反馈，暂时隐藏算法名</td>
+<td>状态缺什么、动作能做什么、简单方法是否已足够</td>
+<td>能提出两种模型，并用一个反例排除其中一种</td>
+</tr>
+<tr>
+<td>四、设计系统</td>
+<td>观察多个模块或智能体共同产生的行为</td>
+<td>决策边界、延迟、资源竞争和失败时的回退</td>
+<td>能从一条失败轨迹找到该改的模块，并预测连带影响</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="十个可选项目">十个可选项目</h2>
+<p>P 编号是选题标识，便于和总图相互查找。它不表示制作进度，也没有必修次序。每一阶段选一个喜欢的就能继续。每章保留了示范结果。第 1、2 章可以先在<a href="驾驶场.html">驾驶场</a>玩，第 3–10 章有逐步交互的回合。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>项目</th>
+<th>最先体验的乐趣</th>
+<th>真正让智能体学什么</th>
+<th>换一条规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一</td>
+<td><a href="01.html">P1 火箭着陆</a></td>
+<td>和自己的点火录像比赛，看智能体从硬着陆到软着陆</td>
+<td>根据高度、速度、燃料学习点火时机，与固定高度规则比较</td>
+<td>指令延迟一拍，旧规则还管用吗？</td>
+</tr>
+<tr>
+<td>一</td>
+<td><a href="02.html">P2 弯道赛车</a></td>
+<td>与智能体的最佳圈速影像同场竞速</td>
+<td>连续控制油门与转向，与按曲率限速的规则比较</td>
+<td>降低路面附着力，看入弯前的行为</td>
+</tr>
+<tr>
+<td>二</td>
+<td><a href="03.html">P3 会变化的迷宫</a></td>
+<td>趁智能体熟练后偷偷开一扇门</td>
+<td>在探索与利用之间分配机会，与固定探索率比较</td>
+<td>一次封路，一次开捷径，比较首次察觉时刻</td>
+</tr>
+<tr>
+<td>二</td>
+<td><a href="04.html">P4 双人传球</a></td>
+<td>先当队友，再看两名智能体会不会传球</td>
+<td>让两人从团队得分学习协调，与追球规则比较</td>
+<td>改个人持球奖励，看团队得分是否反而下降</td>
+</tr>
+<tr>
+<td>三</td>
+<td><a href="05.html">P5 工具寻宝</a></td>
+<td>付费查地图、问向导或猜地点</td>
+<td>学习何时查询、选哪件工具、何时停止，与每次都查比较</td>
+<td>两个工具共享同一份错误线索</td>
+</tr>
+<tr>
+<td>三</td>
+<td><a href="06.html">P6 桌面绕障</a></td>
+<td>示范从两侧绕行，看虚拟机械臂学会几种走法</td>
+<td>先模仿动作段，再用成功反馈改进候选选择</td>
+<td>遮住一帧，比较只看现在与保留历史</td>
+</tr>
+<tr>
+<td>三</td>
+<td><a href="07.html">P7 共享单车调度</a></td>
+<td>在早晚潮汐中自己搬车，和调度策略比缺车次数</td>
+<td>用经验估计需求并规划，与均分规则、直接学出的动作表比较</td>
+<td>调车延迟后，何时库存本身已足够？</td>
+</tr>
+<tr>
+<td>四</td>
+<td><a href="08.html">P8 修复小程序</a></td>
+<td>看智能体在有限测试次数内修好一段玩具程序</td>
+<td>在封闭的候选补丁和测试集中学习选择下一项操作</td>
+<td>公开测试能通过，隐藏测试却失败</td>
+</tr>
+<tr>
+<td>四</td>
+<td><a href="09.html">P9 微型交通城</a></td>
+<td>在相邻路口放出一波车流，观察绿灯是否协调</td>
+<td>多路口学习配时，与固定周期比较</td>
+<td>一个路口只奖励自己的通行量，队列会转移到哪里？</td>
+</tr>
+<tr>
+<td>四</td>
+<td><a href="10.html">P10 多机器人探险</a></td>
+<td>让侦察、搬运和补能角色共同完成一张地图</td>
+<td>分开学习高层任务分配与可复用技能，与最近任务优先比较</td>
+<td>通信有延迟，一台机器人中途退出</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="玩过一局以后">玩过一局以后</h2>
+<p>下面的问题可以口头试答。喜欢哪个项目就追问哪一行。先玩一局再看提示，智能体负责实现你提出的变体。想换一个目标，可以直接进入下方的<a href="#七场加赛">加赛关卡</a>。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>在哪里停一下</th>
+<th>换个条件，想想原来的决定还成立吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1 §1.3 和 P2 §2.3</td>
+<td>点火有代价，着陆有速度要求。若改成燃料有硬上限，哪些动作还允许？赛车的圈速应该怎样处理出界？</td>
+</tr>
+<tr>
+<td>P3 §3.4 和 P4 §4.3</td>
+<td>先判断环境是否真的变了。迷宫的一次坏结果可能来自噪声，球场上也可能来自队友改变了行为。什么时候值得再次试探？</td>
+</tr>
+<tr>
+<td>P5 §5.2</td>
+<td>如果知道每件工具的准确率，能否直接比较方案？如果只看得到用过的工具的结果，哪些信息值得付费取得？</td>
+</tr>
+<tr>
+<td>P6 §6.3</td>
+<td>构造当前画面相同却应走不同路线的两段历史。只准保留一条信息，你会记住什么？</td>
+</tr>
+<tr>
+<td>P7 §7.2–7.3</td>
+<td>先排好观察、调度、租用、归还的顺序。若空站只有零订单，预测会怎样影响下次调车？若调度有计算时限，规则、规划和学习各做哪一步？</td>
+</tr>
+<tr>
+<td>P7 §7.4–7.5、§7.7</td>
+<td>调车跨过一次决策时，哪些车辆还能出租？先在纸上选一次方向，再给调度台装上显示目的地的屏幕，核对车辆总数。最后只让调度员记住上一单的方向，屏幕还值原来的价格吗？</td>
+</tr>
+<tr>
+<td>P8 §8.3</td>
+<td>公开样例全过，隐藏测试仍失败。下一次该改变动作、补观测，还是重设验收条件？</td>
+</tr>
+<tr>
+<td>P9 §9.2–9.4、§9.6</td>
+<td>各路口只能看本地队列时，至少要交换什么信息？迟到一拍的消息还值得用吗？若保留隔夜队列，配时还合适吗？</td>
+</tr>
+<tr>
+<td>P10 §10.3–10.6</td>
+<td>把移动合成一项技能后，哪些决定不能再中途更改？任务受理后失联，什么时候核实、取消或回退？</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最后换一个陌生场景。</strong> 请智能体只给出参与者、能做的事、可见的信息和目标。先追问缺失条件，再口述一个简单方案、一个备选模型，以及两者会作出不同决定的情形。智能体画时序图、实现最小模拟器并回放分歧。再改一个条件，看看能否删掉部分状态、改用规则或重新分配任务。</p>
+<h2 id="每个项目的材料">每个项目的材料</h2>
+<ol>
+<li><strong>先体验。</strong> 在驾驶场或交互格中暂停、重置和回放。先给操作与目标，保留发现规则的乐趣。</li>
+<li><strong>看它学。</strong> 对照人的操作、简单规则和不同学习阶段的行为。展示奖励以外的结果，例如着陆速度、传球次数或排队时间。</li>
+<li><strong>换条件。</strong> 每次只改变一件事。先让旧策略直接尝试，再决定是否重新训练，区分泛化与重新适应。</li>
+<li><strong>带走一个直觉。</strong> 你说出最意外的一幕和下一次想试的改动。智能体整理一张图、一条解释和一个能让解释失效的情形。没有必交报告。</li>
+</ol>
+<p>第 3–10 章使用 <a href="../run.html">准备好的 Python 内核</a>。从第一格运行到“轮到你了”，每次输入一个数字，回车看完整示范。<code>b</code> 撤回，<code>r</code> 重开，<code>q</code> 暂停，重新运行同一格续玩。已结束的局可以重新运行互动格再来一次。后面的训练都在本机进行，默认输出已经保存。选择不同设置后，正文给出的数值只对应默认示例。</p>
+<h2 id="驾驶场">驾驶场</h2>
+<p>用浏览器打开本地 <a href="驾驶场.html">驾驶场.html</a>，无需服务器。P1 用空格或屏幕按钮控制点火，P2 用方向键或屏幕按钮控制油门和转向。可以先选训练后策略，暂停后拖动时间条，再按“从此接手”。</p>
+<p>驾驶场中火箭始终对准平台，软着陆只看触地速度。切换油价会更换策略，切换延迟只改变发动机响应。横风实验在 Notebook 中另加落点判据。</p>
+<h2 id="改一条规则再玩">改一条规则再玩</h2>
+<p>想尝试新规则，可以先选下面一项。进入对应章节，从头运行到目标小节。前面不想玩的回合直接回车看示范。第 3–10 章的加赛沿用逐步输入，也可按 <code>b</code> 撤回、<code>r</code> 重开或 <code>q</code> 暂停。默认示范会从起点播放整局。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>想改变什么</th>
+<th>从哪里开始</th>
+<th>做出一次判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接手时间</td>
+<td>P1 §1.6、P2 §2.4</td>
+<td>在相同仪表读数下试两条命令，找到还能挽救的最后一刻</td>
+</tr>
+<tr>
+<td>看得见什么</td>
+<td>P3 §3.5、P4 §4.4</td>
+<td>从整条路线换成逐格移动，或让队员失去防守视野，比较发现变化和最终完成的时刻</td>
+</tr>
+<tr>
+<td>信息值多少钱</td>
+<td>P5 §5.4、P6 §6.4–6.5</td>
+<td>改变查询价格、路径检查密度或潮水，判断还需哪条信息</td>
+</tr>
+<tr>
+<td>行动何时生效</td>
+<td>P7 §7.4–7.5、§7.7</td>
+<td>库存相同、货车目的地相反时选方向。分别核对装车、到货与骑行中的车数</td>
+</tr>
+<tr>
+<td>怎样验收和回退</td>
+<td>P8 §8.4–8.5、P9 §9.4、P10 §10.6</td>
+<td>把一次测试换掉，延迟一条队列消息，或让已完成的任务迟迟没有回执</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>试着自己建模。</strong> 先只读<a href="../plan.html#夜班巡检">夜班巡检的题面</a>，口述两条可执行的规则。想好怎样比较它们之后，再到 <a href="10.html">P10 §10.7–10.8</a> 看一组示范。你可以独立设定调度员估计的风险和房间实际的风险。</p>
+<h2 id="七场加赛">七场加赛</h2>
+<p>这些小关卡使用本章已有的规则和交互方式。你可以先和简单规则较量，再用学到的策略或可枚举的最优解核对。输入一次选择后看反馈，不用自己写代码。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>关卡</th>
+<th>怎么玩</th>
+<th>再改一个条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="03.html">P3 §3.6 会学习的守门员</a></td>
+<td>六次选门，争取连续三次躲开截击</td>
+<td>对手是否记得你上次选哪边</td>
+</tr>
+<tr>
+<td><a href="04.html">P4 §4.4 足球联赛</a></td>
+<td>传球、护球和射门，挑战三种盯人方式</td>
+<td>对照遮挡防守人信息前后的进球数</td>
+</tr>
+<tr>
+<td><a href="05.html">P5 §5.5 果林生态</a></td>
+<td>在六天里给两户分配采摘名额，让两家一起越冬</td>
+<td>降低果林再生速度</td>
+</tr>
+<tr>
+<td><a href="06.html">P6 §6.5 机器人荒岛求生</a></td>
+<td>天黑前带回补给，只有一次查灯的时间</td>
+<td>途中换潮</td>
+</tr>
+<tr>
+<td><a href="07.html">P7 §7.6 两人公司</a></td>
+<td>制作、交接、验收，八拍内交付四件</td>
+<td>开关并行工位</td>
+</tr>
+<tr>
+<td><a href="08.html">P8 §8.4 程序员智能体竞技场</a></td>
+<td>诊断、排除候选、决定何时提交</td>
+<td>改测试价格，比较冻结与重新训练</td>
+</tr>
+<tr>
+<td><a href="09.html">P9 §9.5 模拟城市的末班车</a></td>
+<td>八拍配时，既要让末班车准点，又要减少全城等待</td>
+<td>收紧到站期限，和穷举结果比较</td>
+</tr>
+</tbody>
+</table></div>
+<p>真实上线需要的账号、外部数据、运维和长期质量承诺不放进学习项目。若某个原型值得继续，另建工程项目，重新确认使用者与验收条件。</p>
+</article>
+    <nav class="pager" aria-label="翻页"></nav></main>
+    <aside class="toc"><nav aria-label="本页内容"><strong>本页内容</strong><a href="#先玩一局">先玩一局</a><a href="#项目怎样展开">项目怎样展开</a><a href="#十个可选项目">十个可选项目</a><a href="#玩过一局以后">玩过一局以后</a><a href="#每个项目的材料">每个项目的材料</a><a href="#驾驶场">驾驶场</a><a href="#改一条规则再玩">改一条规则再玩</a><a href="#七场加赛">七场加赛</a></nav><div class="tools"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/projects/README.md">查看源文件 ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a><a href="#main">回页首 ↑</a></div></aside></div>
+<footer><div><span>强化学习决策实验室　v0.2.0</span>
+<nav aria-label="更多资料"><a href="../basics.html">前置知识</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版</a>
+<a href="../sources.html">资料来源</a><a href="../license.html">许可</a>
+<a href="../LICENSES/KaTeX-MIT.txt">KaTeX</a><a href="../contribute.html">勘误</a></nav></div></footer>
+<dialog id="search" aria-label="查找章节"><form method="dialog"><input type="search" placeholder="搜索标题、问题或算法名" autocomplete="off" aria-label="查找章节" id="query"><button>关闭</button></form>
+<div class="match" aria-live="polite"></div><div class="matches"></div></dialog>
+<dialog id="zoom" aria-label="放大图像"><form method="dialog"><button>关闭</button></form><img alt=""></dialog>
+</body></html>

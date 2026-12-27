@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驾驶场 · 强化学习决策实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091422;color:#eaf3fa;font:16px system-ui,sans-serif}main{max-width:1110px;margin:auto;padding:22px}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}h1{font-size:24px;letter-spacing:2px;margin:0}small,label,p{color:#abc1d4}small{font:12px monospace;letter-spacing:2px}section{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px}aside,article{border:1px solid #294056;border-radius:18px;background:#112237;overflow:hidden}aside{padding:18px}canvas{width:100%;display:block}button,select{font:inherit;border:1px solid #3c5267;background:#1b3149;color:#eef7ff;border-radius:9px;padding:10px;cursor:pointer}select{display:block;width:100%;margin:6px 0 14px}button:hover,button.active{background:#274868;border-color:#89e3dd}button:active,.primary,button.pressed{background:#6fe4cc;color:#092b36;font-weight:bold}.primary:hover{background:#a3ffe8}button:disabled{opacity:.4;cursor:default}#status{padding:14px 16px;color:#8ff1d6;font-weight:600;min-height:51px}#keypad{margin-top:10px}#keypad button{flex:1;touch-action:none;user-select:none;padding:15px 7px;color:#fff}#keypad .pressed{color:#08212b}p{line-height:1.65;font-size:14px}article .row{padding:0 15px 15px}input[type=range]{flex:1;min-width:80px;accent-color:#71e6d3}#tick{font:14px monospace}#controls button{flex:1}#desc{margin:10px 0}label{font-size:14px}select{font-size:16px}footer{padding-top:20px;color:#92acc6;font-size:14px}
+@media(max-width:800px){section{grid-template-columns:1fr;gap:10px}main{padding:12px}aside{padding:12px}header{margin-bottom:10px}p{margin:6px 0}button{padding:8px}#keypad{position:sticky;bottom:8px}article .row{padding:0 8px 10px}#status{padding:10px}h1{font-size:20px}}
+</style>
+<main><p id="open-help">如果驾驶画面没有出现，请用本地浏览器打开完整项目中的 <code>projects/驾驶场.html</code>。静态预览不能驾驶。</p><header><div><small>RL &nbsp; / &nbsp; FIELD LAB</small><h1>驾驶场</h1></div><nav><a href="../index.html" style="color:white">阅读站</a><a href="实验场.html" style="color:#8ff1d6">十个项目的实验场</a><button id="rocket">01　火箭着陆</button><button id="car">02　弯道赛车</button></nav></header>
+<section><div><article><canvas width="1380" height="910" aria-label="驾驶画面"></canvas>
+<div id="status" aria-live="polite"></div>
+<div class="row"><span id="tick"></span><input type="range" id="seek" aria-label="回放位置" min="0" value="0" max="0"><button id="replay">回放</button><button id="take">从此接手</button></div></article>
+<div class="row" id="keypad"></div></div>
+<aside><label>驾驶员<select id="who"></select></label>
+<label id="scenario"></label><div id="extra"></div>
+<label>播放速度<select id="rate"><option value="1">正常速度</option><option value=".5">慢放 × 0.5</option><option value=".25">逐拍观察 × 0.25</option><option value="2">快放 × 2</option></select></label>
+<div class="row" id="controls"><button id="go" class="primary">开始</button><button id="step">单步</button><button id="reset">重开</button></div>
+<p id="desc"></p><p id="record"></p></aside></section>
+<footer>拖动回放条检查任何一拍，接手后从当前状态另走一条轨迹。切换驾驶员会保留同一场景下的个人记录。</footer></main>
+<script>
+const $=id=>document.getElementById(id), ctx=document.querySelector('canvas').getContext('2d');
+ctx.scale(2,2);
+const cars=[[5.0, 1.6, 1.0, 0.5], [7.4237928368424075, -0.5156310049465249, 1.245762971290742, -0.48922784514839684], [6.860044060259057, -0.44561109023100604, 1.5407237136860898, -0.7334775749145237], [6.963765169358285, -0.03991508627942797, 1.476798870875093, -0.7364946900897632]];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),curve=s=>.18+.82*Math.sin(2*Math.PI*s/150)**4;
+const index=(h,v,f)=>(h*17+v)*10+f;
+function train(cost){
+ let N=73*17*10,V=new Float64Array(N),out=[];
+ for(let k=1;k<=32;k++){
+  let W=new Float64Array(N),policy=new Uint8Array(N);
+  for(let h=1;h<=72;h++)for(let v=0;v<=16;v++)for(let f=0;f<=9;f++){
+   let i=index(h,v,f);
+   for(let a=0;a<=1;a++){
+    let burn=Math.min(a,f),u=clamp(v+1-3*burn,0,16),y=Math.max(0,h-u);
+    let q=-.1-cost*burn+(y?V[index(y,u,f-burn)]:(u<=2?30:-10-u));
+    if(!a||q>W[i]){W[i]=q;policy[i]=a}
+   }
+  }
+  V=W;if([1,6,32].includes(k))out.push(policy)
+ }
+ return out
+}
+const rockets=[...train(.5),train(20)[2]];
+let racing=false,lag=false,grip=1,initial=5,historyLog=[],cursor=0,ghost=[],personal={},keys=new Set(),running=false,replaying=false,clock=0;
+const config=()=>[racing,initial,lag,grip].join('/');
+const begin=()=>racing?[0,0,2,0,0]:[60,initial,9,0,0];
+function advance(row,who){
+ if(!racing){
+  let [h,v,f,b,p]=row;
+  const cmd=who===0?+keys.has('Space'):who===1?+(h<=24):rockets[who-2][index(h,v,f)];
+  b=Math.min(f,lag?p:cmd);v=clamp(v+1-3*b,0,16);
+  return [Math.max(0,h-v),v,f-b,b,cmd]
+ }
+ let [s,e,v]=row,gas=+keys.has('ArrowUp')-keys.has('ArrowDown'),steer=+keys.has('ArrowRight')-keys.has('ArrowLeft');
+ if(who){
+  let [target,brake,turn,correct]=cars[who-1];
+  gas=clamp(target-brake*curve(s+11)-v,-1,1);
+  steer=clamp(turn*curve(s)*v*v/25-correct*e,-1,1)
+ }
+ e+=.8*(curve(s)*v*v/25-grip*steer);
+ v=clamp(v+.34*gas,1,7);
+ return [s+v,e,v,gas,steer]
+}
+function done(r,i){return racing?(r[0]>=300||Math.abs(r[1])>3||i>=180):r[0]<=0}
+function win(r){return racing?r[0]>=300&&Math.abs(r[1])<=3:r[0]===0&&r[1]<=2}
+function simulate(who){
+ const a=[begin()];while(!done(a.at(-1),a.length-1))a.push(advance(a.at(-1),who));return a
+}
+function stop(){running=false;$('go').textContent='继续'}
+function play(){running=true;clock=performance.now();$('go').textContent='暂停'}
+function reset(){
+ stop();replaying=false;cursor=0;historyLog=[begin()];$('go').textContent='开始';
+ const manual=personal[config()];
+ ghost=+$('who').value===0?simulate(4):(manual||simulate(1));
+ $('record').textContent='半透明影像 · '+(+$('who').value===0?'训练后策略':manual?'上次亲自驾驶':'规则驾驶员')+'　'+(ghost.length-1)+' 拍，'+(win(ghost.at(-1))?'成功':'失败');
+ draw()
+}
+function next(){
+ if(cursor<historyLog.length-1)cursor++;
+ else if(!replaying&&!done(historyLog[cursor],cursor)){historyLog.push(advance(historyLog[cursor],+$('who').value));cursor++}
+ if(replaying&&cursor===historyLog.length-1||done(historyLog[cursor],cursor)){
+  stop();replaying=false;
+  if(+$('who').value===0&&done(historyLog[cursor],cursor))personal[config()]=historyLog.slice()
+ }
+ draw()
+}
+function frame(now){
+ if(running&&now-clock>=(racing?160:600)/+$('rate').value){clock=now;next()}
+ requestAnimationFrame(frame)
+}
+function label(t,x,y,size=15,color='#cae6ee'){
+ ctx.fillStyle=color;ctx.font='600 '+size+'px system-ui';ctx.fillText(t,x,y)
+}
+function poly(points,color){
+ ctx.beginPath();points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill()
+}
+function dot(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+function ship(r,shade){
+ const x=shade?283:358,y=407-r[0]*4.72;
+ ctx.save();ctx.translate(x,y);ctx.globalAlpha=shade?.32:1;
+ if(r[3]){poly([[-8,0],[0,29],[8,0]],'#ff9d48');poly([[-4,0],[0,19],[4,0]],'#fff2a0')}
+ poly([[-18,0],[-13,-21],[0,-28],[13,-21],[18,0],[0,-6]],'#fe8257');
+ poly([[-10,-5],[-10,-34],[0,-52],[10,-34],[10,-5]],'#eef7fa');
+ poly([[-9,-35],[0,-52],[9,-35]],'#ff865d');dot(0,-24,6,'#21465b');dot(-1,-25,3,'#7bdeda');ctx.restore()
+}
+const points=[];let x=0,y=0,theta=0;
+for(let i=0;i<=600;i++){
+ points.push([x,y,theta]);x+=Math.cos(theta);y+=Math.sin(theta);
+ theta+=2*Math.PI/600*curve(i/2)/(.18+.82*3/8)
+}
+const mid=[0,1].map(j=>(Math.max(...points.map(p=>p[j]))+Math.min(...points.map(p=>p[j])))/2);
+function pos(s,e=0){let [a,b,t]=points[clamp(Math.round(s*2),0,600)];return [345+(a-mid[0])*1.62+7*e*Math.sin(t),244+(b-mid[1])*1.46-7*e*Math.cos(t),t]}
+function car(r,shade){
+ let [x,y,t]=pos(r[0],r[1]);ctx.save();ctx.translate(x,y);ctx.rotate(t);ctx.globalAlpha=shade?.43:1;
+ ctx.fillStyle='#0c1621';ctx.fillRect(-10,-8,18,16);ctx.fillStyle=shade?'#fff':'#6ff4d3';ctx.fillRect(-13,-6,26,12);ctx.fillStyle='#185673';ctx.fillRect(-4,-5,9,10);ctx.fillStyle='#ffa574';ctx.fillRect(-13,-6,3,12);ctx.restore()
+}
+function draw(){
+ const r=historyLog[cursor],g=ghost[Math.min(cursor,ghost.length-1)];
+ let bg=ctx.createLinearGradient(0,0,0,455);bg.addColorStop(0,'#09152d');bg.addColorStop(1,racing?'#183e40':'#294871');ctx.fillStyle=bg;ctx.fillRect(0,0,690,455);
+ if(!racing){
+  for(let i=1;i<95;i++)dot((i*219.7)%690,58+i*i%322,i%4===0?1.4:.65,'#b4cae6');
+  dot(521,150,43,'#ffdbb1');dot(508,144,37,'#1a2e50');
+  poly([[0,332],[85,288],[190,371],[289,326],[408,387],[585,293],[690,345],[690,455],[0,455]],'#253454');
+  poly([[0,377],[105,338],[227,400],[470,402],[603,351],[690,379],[690,455],[0,455]],'#14263f');
+  for(let j=0;j<=60;j+=10){let y=407-j*4.72;ctx.fillStyle='#8babcd';ctx.fillRect(49,y,18,1);label(j,19,y+5,13)}
+  ctx.fillStyle='#74ebce';ctx.fillRect(226,408,193,5);label('LANDING  /  02',269,437,13);
+  ship(g,true);ship(r,false);label(r[3]?'正在点火':'滑行',392,393-r[0]*4.72,16,'#ffd7a3')
+ }else{
+  for(let [width,col] of [[51,'#cd8654'],[45,'#28384b'],[1.5,'#aec0ce']]){
+   ctx.beginPath();for(let i=0;i<=600;i++){let [x,y]=pos(i/2);ctx.lineTo(x,y)}
+   ctx.lineWidth=width;ctx.strokeStyle=col;ctx.setLineDash(width<2?[10,12]:[]);ctx.stroke()
+  }
+  ctx.setLineDash([]);let [x,y]=pos(0);ctx.fillStyle='white';ctx.fillRect(x-2,y-22,4,44);
+  label('LAP   01',303,217,18);label(Math.min(100,r[0]/3).toFixed(0)+'%',303,263,39,'#8ef5dc');
+  label('右转抵消向外偏移',283,295,14);car(g,true);car(r,false)
+ }
+ ctx.fillStyle='#091525';ctx.fillRect(0,0,690,55);
+ const info=racing?['速度  '+r[2].toFixed(1),'偏移  '+r[1].toFixed(2),'方向  '+r[4].toFixed(2),'油门  '+r[3].toFixed(2)]:['高度  '+r[0]+' m','下降  '+r[1]+' m/拍','油量  '+r[2]+' / 9',lag?'在途  '+(r[4]?'点火':'滑行'):'推力  '+(r[3]?'开':'关')];
+ info.forEach((v,i)=>label(v,18+i*171,31,19,'#f1f6ff'));
+ $('tick').textContent=cursor+' / '+(historyLog.length-1)+' 拍';$('seek').max=historyLog.length-1;$('seek').value=cursor;
+ const over=done(r,cursor);
+ $('status').textContent=over?(win(r)?(racing?'完赛 · '+cursor+' 拍':'软着陆 · 剩余燃料 '+r[2]):racing?(cursor>=180?'超时':'越界 · 再试一次'):'硬着陆 · 触地速度 '+r[1]):(running?(replaying?'回放中':'进行中'):'准备就绪 · 可单步或连续驾驶');
+ $('take').disabled=over;$('step').disabled=over;$('replay').disabled=historyLog.length<2;
+ if(over)$('go').textContent='再来一次'
+}
+function key(k,on){if(on)keys.add(k);else keys.delete(k);document.querySelectorAll('[data-key]').forEach(b=>b.classList.toggle('pressed',keys.has(b.dataset.key)))}
+function mode(race){
+ racing=race;initial=5;lag=false;grip=1;keys.clear();
+ $('rocket').classList.toggle('active',!race);$('car').classList.toggle('active',race);
+ $('who').innerHTML=(race?['手动驾驶','弯道限速','第 1 代','第 6 代','第 12 代']:['手动驾驶','24 米点火','第 1 轮','第 6 轮','第 32 轮','高油价策略']).map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
+ $('scenario').innerHTML=race?'路面<select id="setting"><option value="1">干燥</option><option value=".8">湿滑</option><option value=".6">结冰</option></select>':'初始下降速度<select id="setting"><option>2</option><option selected>5</option><option>8</option></select>';
+ $('extra').innerHTML=race?'':'<label>发动机<select id="delay"><option>立即响应</option><option>延迟一拍</option></select></label>';
+ $('setting').onchange=()=>{if(race)grip=+$('setting').value;else initial=+$('setting').value;reset()};
+ if(!race)$('delay').onchange=()=>{lag=!!$('delay').selectedIndex;reset()};
+ $('desc').textContent=race?'按住方向键控制油门与转向。顺时针赛道，右转抵消外偏，偏移超过 3 就出界。180 拍内跑完一圈。':'按住空格点火，松开滑行。每次点火消耗一格油，下降速率减 2，滑行加 1。触地速率不超过 2 即成功。';
+ $('keypad').replaceChildren();
+ for(const [k,text] of race?[['ArrowLeft','← 左转'],['ArrowRight','→ 右转'],['ArrowUp','↑ 油门'],['ArrowDown','↓ 刹车']]:[['Space','按住点火　/　SPACE']]){
+  let b=document.createElement('button');b.textContent=text;b.dataset.key=k;
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);key(k,true)};
+  b.onpointerup=b.onlostpointercapture=b.onpointercancel=()=>key(k,false);
+  $('keypad').append(b)
+ }
+ reset()
+}
+$('go').onclick=()=>{if(running)stop();else{if(done(historyLog[cursor],cursor))reset();play()}draw()};
+$('rocket').onclick=()=>mode(false);$('car').onclick=()=>mode(true);$('who').onchange=reset;
+$('step').onclick=()=>{stop();next()};$('reset').onclick=reset;
+$('seek').oninput=()=>{stop();replaying=false;cursor=+$('seek').value;draw()};
+$('take').onclick=()=>{stop();replaying=false;historyLog.length=cursor+1;$('who').value=0;ghost=simulate(4);$('record').textContent='半透明影像 · 训练后策略';draw()};
+$('replay').onclick=()=>{cursor=0;replaying=true;play();draw()};
+for(let ev of ['keydown','keyup'])window.addEventListener(ev,e=>{
+ if(['SELECT','INPUT'].includes(e.target.tagName)&&e.code!=='Space')return;
+ if(['Space','ArrowUp','ArrowDown','ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();key(e.code,ev==='keydown')}
+});
+window.onblur=()=>{for(let k of keys)key(k,false);stop();draw()};
+mode(false);requestAnimationFrame(frame);$("open-help").remove()
+</script></html>

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-Hans" data-base="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科研篇　从现象到证据 · 强化学习决策实验室</title><meta name="theme-color" content="#fbfcfa">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/index.js"></script><script defer src="../assets/reader.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitebar"><div>
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="35" height="35" alt="">强化学习决策实验室</a>
+<nav aria-label="主导航"><a href="../index.html#book">四篇目录</a><a href="../plan.html">学习计划</a>
+<a href="../trial.html">试读题</a><a href="../projects/实验场.html">实验场</a></nav>
+<button type="button" class="find" id="find" aria-label="查找章节"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>查找章节</span><kbd>Ctrl K</kbd></button>
+<a class="source" href="https://github.com/qiyueqiu/rl-decision-lab">GitHub ↗</a>
+</div><div id="progress"></div></header>
+<div class="reading"><button id="veil" type="button" aria-label="关闭章节目录" hidden></button><aside class="panel" id="panel"><div class="handle">篇章目录<button type="button" id="shut">收起</button></div><nav class="tree" aria-label="篇章目录"><details ><summary>项目篇</summary><a class="group" href="../projects/index.html">项目篇导读 ↗</a><ol><li><a href="../projects/01.html"><b>01</b><span>火箭着陆</span></a></li><li><a href="../projects/02.html"><b>02</b><span>弯道赛车</span></a></li><li><a href="../projects/03.html"><b>03</b><span>会变化的迷宫</span></a></li><li><a href="../projects/04.html"><b>04</b><span>双人传球</span></a></li><li><a href="../projects/05.html"><b>05</b><span>工具寻宝</span></a></li><li><a href="../projects/06.html"><b>06</b><span>桌面绕障</span></a></li><li><a href="../projects/07.html"><b>07</b><span>共享单车调度</span></a></li><li><a href="../projects/08.html"><b>08</b><span>修复小程序</span></a></li><li><a href="../projects/09.html"><b>09</b><span>微型交通城</span></a></li><li><a href="../projects/10.html"><b>10</b><span>多机器人探险</span></a></li></ol></details><details ><summary>进阶篇</summary><a class="group" href="../course/index.html">进阶篇导读 ↗</a><ol><li><a href="../course/01.html"><b>01</b><span>优先经验回放</span></a></li><li><a href="../course/02.html"><b>02</b><span>回报分布与C51算法</span></a></li><li><a href="../course/03.html"><b>03</b><span>分位数回归与QR-DQN算法</span></a></li><li><a href="../course/04.html"><b>04</b><span>噪声网络与Rainbow算法</span></a></li><li><a href="../course/05.html"><b>05</b><span>TD3算法</span></a></li><li><a href="../course/06.html"><b>06</b><span>截断分位数评论家TQC</span></a></li><li><a href="../course/07.html"><b>07</b><span>随机集成双重Q学习REDQ</span></a></li><li><a href="../course/08.html"><b>08</b><span>隐式Q学习IQL</span></a></li><li><a href="../course/09.html"><b>09</b><span>决策Transformer</span></a></li><li><a href="../course/10.html"><b>10</b><span>扩散策略</span></a></li><li><a href="../course/11.html"><b>11</b><span>流匹配与Flow-Q学习</span></a></li><li><a href="../course/12.html"><b>12</b><span>部分可观测决策与DRQN</span></a></li><li><a href="../course/13.html"><b>13</b><span>循环状态空间模型与DreamerV3</span></a></li><li><a href="../course/14.html"><b>14</b><span>潜在空间规划与TD-MPC2</span></a></li><li><a href="../course/15.html"><b>15</b><span>随机网络蒸馏RND</span></a></li><li><a href="../course/16.html"><b>16</b><span>无监督技能发现DIAYN</span></a></li><li><a href="../course/17.html"><b>17</b><span>时间抽象与分层强化学习</span></a></li><li><a href="../course/18.html"><b>18</b><span>价值分解与QMIX</span></a></li><li><a href="../course/19.html"><b>19</b><span>MAPPO与集中式价值函数</span></a></li><li><a href="../course/20.html"><b>20</b><span>偏好学习与RLHF</span></a></li><li><a href="../course/21.html"><b>21</b><span>直接偏好优化DPO</span></a></li><li><a href="../course/22.html"><b>22</b><span>可验证奖励与GRPO</span></a></li><li><a href="../course/23.html"><b>23</b><span>多轮工具调用与信用分配</span></a></li></ol></details><details ><summary>数学伴学篇</summary><a class="group" href="../math/index.html">数学伴学篇导读 ↗</a><ol><li><a href="../math/01.html"><b>01</b><span>函数与变化</span></a></li><li><a href="../math/02.html"><b>02</b><span>概率与决策</span></a></li><li><a href="../math/03.html"><b>03</b><span>向量与矩阵</span></a></li><li><a href="../math/04.html"><b>04</b><span>优化</span></a></li><li><a href="../math/05.html"><b>05</b><span>信息与推断</span></a></li><li><a href="../math/06.html"><b>06</b><span>动态系统</span></a></li><li><a href="../math/07.html"><b>07</b><span>统计与证据</span></a></li><li><a href="../math/08.html"><b>08</b><span>协调与博弈</span></a></li></ol></details><details open><summary>科研篇</summary><a class="group" href="../research/index.html">科研篇导读 ↗</a><ol><li><a href="../research/01.html"><b>01</b><span>从现象到可检验的假设</span></a></li><li><a href="../research/02.html"><b>02</b><span>文献与问题定位</span></a></li><li><a href="../research/03.html"><b>03</b><span>建模与可识别性</span></a></li><li><a href="../research/04.html"><b>04</b><span>复现与基线选择</span></a></li><li><a href="../research/05.html"><b>05</b><span>机制与消融</span></a></li><li><a href="../research/06.html"><b>06</b><span>不确定性与泛化</span></a></li><li><a href="../research/07.html"><b>07</b><span>从现象到算法</span></a></li><li><a href="../research/08.html"><b>08</b><span>从算法到系统证据</span></a></li><li><a href="../research/09.html"><b>09</b><span>独立复核与写作</span></a></li></ol></details></nav></aside>
+    <main id="main" class="chapter" data-page="research/index.html" data-label="科研篇　从现象到证据"><div class="crumb"><button type="button" id="open" aria-controls="panel" aria-expanded="false">☰ 目录</button><a href="../index.html#book">四篇目录</a>　/　科研篇</div>
+    <h1>科研篇　从现象到证据</h1><div class="quick"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/research/README.md">查看源文件 ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a></div>
+    <article><p><a href="../index.html">学习总图</a> · <a href="01.html">第 1 章 从现象到可检验的假设</a> · <a href="../math/index.html">数学伴学篇</a></p>
+<p>一条学习曲线上升得更快，可能因为策略学得更好，也可能因为花了更多计算，或者原来就离目标更近。怎样设计一次比较，让这些解释给出不同的预测？这就是本篇从动态迷宫开始的理由。</p>
+<p>本篇按一次研究如何形成可信结论来安排。你负责判断科学问题、替代解释、资源取舍和结论范围，智能体负责文献检索、实现、运行、统计、作图和复验。可以从已有数据开始，也可以带入新的现象。每章的产物要能帮助决定是否值得继续，允许保留负结果和停止选题。</p>
+<h2 id="六个阶段逐渐把判断交给你">六个阶段，逐渐把判断交给你</h2>
+<p>R1 至 R9 是本篇的主题编号。九章均可独立运行。第 1、4、6 章读取随书记录，第 2 章还复算论文表格中的两项对照，其余实验在内存里进行。可以先做一次十分钟的口头讨论，再决定是否值得动用数据或读论文。每一阶段都允许保留负结果。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>主题</th>
+<th>先给你的信息</th>
+<th>由你独立作出的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一、认识科研</td>
+<td>R1</td>
+<td>同一批结果和一句待审查的话</td>
+<td>区分观察、解释和可检验的主张</td>
+</tr>
+<tr>
+<td>二、发现问题</td>
+<td>R1、R3</td>
+<td>一个异常、两个可能产生相同记录的世界</td>
+<td>什么还不知道？什么额外观测有用？</td>
+</tr>
+<tr>
+<td>三、阅读论文</td>
+<td>R2</td>
+<td>旧方法、论文的一幅图与实验前提</td>
+<td>先推测解法，再核对作者真正改变的环节</td>
+</tr>
+<tr>
+<td>四、设计研究</td>
+<td>R4–R6</td>
+<td>一条主张、可复验记录与候选基线</td>
+<td>选比较单位、对照、预算与能改变判断的结果</td>
+</tr>
+<tr>
+<td>五、创造方法</td>
+<td>R7、R8</td>
+<td>一个反复出现的失败与资源限制</td>
+<td>选择一个最小改动，检查额外信息、系统代价和反例</td>
+</tr>
+<tr>
+<td>六、独立研究</td>
+<td>R9</td>
+<td>自选问题、检索与独立质疑</td>
+<td>决定研究路径、可写入报告的结论，以及是否继续</td>
+</tr>
+</tbody>
+</table></div>
+<p>阅读时可以按 R1–R9 顺序逐格进行。开始前折叠后面的输出，遇到判断题先口述想法，再运行对照。回车使用示范，自己的猜想没有填写时会保留空白。需要重新比较时，在对应的输入格更换条件，继续向下运行。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>先停在哪一格</th>
+<th>想清楚什么再往下读</th>
+<th>用什么核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 图 1-1</td>
+<td>只描述观察，提出两个不同的解释</td>
+<td>对照共享训练历史的四个分支，检查哪种解释还成立</td>
+</tr>
+<tr>
+<td>R2 §2.2、§2.5</td>
+<td>若只能改一处，会改哪里？</td>
+<td>对照 CD-UCB 的式 (3)–(5) 和算法 1。换题后分别看 TD3 的图 1 与表 2</td>
+</tr>
+<tr>
+<td>R3 §3.1、§3.5</td>
+<td>构造两种产生相同记录的世界</td>
+<td>比较服务切换和空站补一辆车后的新信息</td>
+</tr>
+<tr>
+<td>R4 §4.3、R5 §5.1、R6 §6.4</td>
+<td>先选比较单位、停止条件和要推广到的任务</td>
+<td>逐起点核算，冻结读取时刻，再换没有参与调参的开门时刻</td>
+</tr>
+<tr>
+<td>R7 §7.1</td>
+<td>给出六个愿意试探的时刻，先猜一个会输的条件</td>
+<td>§7.5 比较最大次数相同的三张日历，查看最不利的恢复时刻</td>
+</tr>
+<tr>
+<td>R8 §8.1、§8.5</td>
+<td>分别为受理、执行、按期完成选判据</td>
+<td>对比历史回放和闭环仿真，再检查查询与预约的超时重试</td>
+</tr>
+<tr>
+<td>R9 §9.1、§9.6</td>
+<td>先说出自己的选题和放弃条件，再独立选择一次主张的范围</td>
+<td>枚举与逐步执行交叉复核。§9.7 只读结果表重算一次，检查反例落在主张范围内还是范围外</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="09.html">R9 §9.7</a> 最后一格可下载示范材料，含短报告、121 行逐项记录和复核说明。程序在内存里打包，不会覆盖实验文件，也不收录自由输入的内容。示范报告只描述当次模拟条件。换自己的题目时，按问题需要另做数据收集和文献核查。</p>
+<h2 id="轮到你审读">轮到你审读</h2>
+<p>各章在小结前安排了一项审读练习。引文框中的待审主张是为教学编写的，表格和图会说明使用了随书记录还是另造的情境。先只读待审主张。试着找出一句需要证据的话，要求智能体交出最小的一段原始记录，或构造一个可区分两种解释的情形。最后说一句仍然可以保留的结论。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>你在审查什么</th>
+<th>先挑一个问题</th>
+<th>现场如何核实</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01.html">R1 §1.6 结论的单位</a></td>
+<td>同样的步数就是同样的时间吗？</td>
+<td>用原始记录分别核对按步计和按秒计的成绩</td>
+</tr>
+<tr>
+<td><a href="02.html">R2 §2.6 方法构思</a></td>
+<td>如果只留一个数，会怎样处理互相冲突的新消息？</td>
+<td>先提规则，再穷举八次观测，对照误报与发现概率</td>
+</tr>
+<tr>
+<td><a href="03.html">R3 §3.6 最小反例</a></td>
+<td>两个动作都试过，能判断换策略的收益吗？</td>
+<td>找到产生同一份记录却要求相反决策的两个模型</td>
+</tr>
+<tr>
+<td><a href="04.html">R4 §4.6 数据选择</a></td>
+<td>两边挑同样多的样本是否公平？</td>
+<td>交换挑选评估起点的依据</td>
+</tr>
+<tr>
+<td><a href="05.html">R5 §5.5 负结果</a></td>
+<td>两组最终相等，足以放弃原解释吗？</td>
+<td>对齐预算与读取时刻，检查中间记录和终点更新</td>
+</tr>
+<tr>
+<td><a href="06.html">R6 §6.5 泛化</a></td>
+<td>新日期能代替新地图吗？</td>
+<td>分别更换布局、开门时刻以及两者</td>
+</tr>
+<tr>
+<td><a href="07.html">R7 §7.6 研究价值</a></td>
+<td>余下的空间够抵消成本吗？</td>
+<td>用知道答案的参照给出毛收益上界</td>
+</tr>
+<tr>
+<td><a href="08.html">R8 §8.6 智能体的调度方案</a></td>
+<td>发出命令时能否看到这份数据？</td>
+<td>固定已有记录，只改变未来，再检查第一条指令</td>
+</tr>
+<tr>
+<td><a href="09.html">R9 §9.8 智能体的证明</a></td>
+<td>证明里用了哪条没有写下来的前提？</td>
+<td>移动一个时刻，查找反例，再修正成立条件</td>
+</tr>
+</tbody>
+</table></div>
+<p>实际合作时，可以口述“请保留原始比较，只改变我指出的一个条件。先交出决定发生前可用的信息、原始记录和可推翻结论的情形。我作出判断后，再展示解释。”若结论经不起反例，可以收窄主张或结束探索。教材练习不自动转入正式课题。</p>
+<h2 id="一次讨论怎样进行">一次讨论怎样进行</h2>
+<p>第一次先只看现象。例如，在两次火箭回放中，成功的那次更早点火。这是观察。“更早点火让它成功”是一种解释。另一个解释是成功那次起始速度更低。接下来由你选择让两种解释给出不同预测的条件。智能体可以先回到同一初始状态，对照两种点火时机，再换不同起始速度复核。若动作改变，后面的轨迹要重新计算。</p>
+<p>不必每次都做到写报告。初期只留一句可以被推翻的预测，复现阶段留一张说明预算和失败样本的图，独立阶段再形成能被其他人审查的短报告。下面按问题在研究中出现的顺序展开九个主题。</p>
+<h2 id="主题一至三发现问题">主题一至三　发现问题</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>核心判断</th>
+<th>使用材料与产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 <a href="01.html">从现象到可检验的假设</a></td>
+<td>多做规划的优势是普遍存在，还是集中在环境改变以后？</td>
+<td>已有四组配对数据、反例与结论边界</td>
+</tr>
+<tr>
+<td><a href="02.html">R2 文献与问题定位</a></td>
+<td>最接近的方法在哪些信息条件下已经解决了问题？</td>
+<td>对照探测、变化检测与服务路由，整理机制、假设、外部基线和待核验差异</td>
+</tr>
+<tr>
+<td><a href="03.html">R3 建模与可识别性</a></td>
+<td>两个环境能产生相同日志，却要求不同决策吗？</td>
+<td>一对可手算的反例，写清额外观测的必要性和代价</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="主题四至六区分解释">主题四至六　区分解释</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>核心判断</th>
+<th>使用材料与产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="04.html">R4 复现与基线选择</a></td>
+<td>算法差异会不会来自实现、调参或预算？</td>
+<td>在固定离线摆杆数据上复核采样范围、概率密度及行为策略，保留复现配置</td>
+</tr>
+<tr>
+<td><a href="05.html">R5 机制与消融</a></td>
+<td>什么现象能把我们提出的解释同最有力的替代解释分开？</td>
+<td>设计单因素干预，冻结预测、主指标、实际意义阈值和停止条件</td>
+</tr>
+<tr>
+<td><a href="06.html">R6 不确定性与泛化</a></td>
+<td>种子、任务、场景和版本各自提供多少独立信息？</td>
+<td>配对分析、多场景汇总、失败轨迹与保留测试集，不用单个最优种子代表总体</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="主题七至九尝试原创与独立复核">主题七至九　尝试原创与独立复核</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>核心判断</th>
+<th>使用材料与产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="07.html">R7 从现象到算法</a></td>
+<td>改变哪一步会产生可证伪的新预测？</td>
+<td>分开计算复杂度、额外信息、性能改变量，先与最强简单方法比较</td>
+</tr>
+<tr>
+<td><a href="08.html">R8 从算法到系统证据</a></td>
+<td>在仿真、轨迹回放和实际运行中，哪些结论保持成立？</td>
+<td>对照策略版本与约束，分别报告调用被接受、执行成功和任务完成</td>
+</tr>
+<tr>
+<td><a href="09.html">R9 独立复核与写作</a></td>
+<td>读者只看正文能复述问题、例子、方法和证据吗？</td>
+<td>研究报告、可复验材料、主张与证据对照、未解决反例及继续或停止的决定</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="怎样持续读论文">怎样持续读论文</h2>
+<p>第一次可以从<a href="../course/05.html">进阶第 5 章</a>的局部高估图出发。先提出一个抑制误差的办法，再读 <a href="https://arxiv.org/abs/1802.09477" rel="noopener noreferrer">TD3 原文</a>，找到双评论家、平滑和延迟更新各自改变的位置。任选一项，说明需要怎样的对照才能支持你的解释。教学图只给出构造例子，原论文的实验证据需单独核对。</p>
+<p>有兴趣时每月选一个未解问题，智能体按下面的顺序更新阅读材料。论文数量由问题决定。</p>
+<ol>
+<li>从一篇直接相关的原始论文出发，向前追基线，向后找独立复验、负结果和更强对照。保留检索日期、查询词、版本及链接。</li>
+<li>第一轮只给背景、失败现象和资源条件。你给出猜想后再展示论文方法，对照信息来源、预算与假设。对作者思路的重建标为教学推测。</li>
+<li>选一条关键主张，定位到原文公式、图表或附录。只读过摘要的材料仅作候选。区分预印本、正式版本、作者实验与独立复验。</li>
+<li>你决定归档、复核一条结果或改写问题。智能体留下一条简短记录，注明什么新证据会改变判断。稳定的知识再纳入教材，时效性材料保留在科研篇。</li>
+</ol>
+<h2 id="怎样选择训练材料">怎样选择训练材料</h2>
+<p>先用游戏中的现象练习，再读一篇能解释它的论文，最后换到陌生场景。以下五个方向提供选题来源，正式立项前还需核对相关工作与可行性。</p>
+<p>学习中的小型研究只以判断是否有充分证据为目标。如果需要新的共同作者、数据授权、正式投稿或持续建设研究系统，另设正式科研项目。是否转入正式研究由你决定。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>研究方向</th>
+<th>可供讨论的问题</th>
+<th>需要防止的误判</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人工智能</td>
+<td>在同一交互预算下，计算分配是否提高了适应速度？</td>
+<td>用更多更新冒充更低计算成本</td>
+</tr>
+<tr>
+<td>Agentic AI</td>
+<td>早期一次工具调用对最终成功贡献多少？</td>
+<td>从工具被调用的次数直接推断贡献</td>
+</tr>
+<tr>
+<td>具身智能</td>
+<td>观测延迟下，记忆更新和重新规划分别解决什么困难？</td>
+<td>把仿真器的真实状态提供给执行策略</td>
+</tr>
+<tr>
+<td>服务计算</td>
+<td>旧服务恢复时，何时值得付费探测？</td>
+<td>忽略路由动作对排队和反馈分布的影响</td>
+</tr>
+<tr>
+<td>软件工程</td>
+<td>策略演化后，哪些失败可以由准入或验收机制拦截？</td>
+<td>以少数通过案例宣称普遍保证</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="已有实验的复验顺序">已有实验的复验顺序</h2>
+<p>第 1 章的图 1-1 使用 240 条原始记录中的一部分，图 1-2 使用另 80 条对照记录。两次使用不同的种子和分组，不能直接合并。</p>
+<p>第 4 章先读取<a href="pendulum/pilot.csv">三组旧版记录</a>，再读取<a href="pendulum/density.csv">两组订正后的对照</a>。两批共用同一份日志。先猜平均回报提高是否意味着多数起点都能获益，再看图 4-2。日常阅读无需重新训练。完整复验时保留<a href="pendulum/reproduce.py">采集脚本</a>、<a href="pendulum/models.py">模型</a>和<a href="../course/rl_pendulum.py">单摆</a>原来的相对位置，从空目录运行采集脚本。下列步骤仅针对迷宫。</p>
+<ol>
+<li>选择 <a href="../run.html">准备好的 Python 内核</a>，在本目录打开第 1 章。它会读取 <a href="maze_results.csv">maze_results.csv</a> 和 <a href="maze_control.csv">maze_control.csv</a>，不改动历史记录。</li>
+<li>阅读<a href="brief.html">研究简报</a>，核对<a href="maze_results.csv">原始 240 条记录</a>和<a href="maze_control.csv">四组对照 80 条记录</a>的区别。</li>
+<li>从头运行<a href="replication.html">动态迷宫实验</a>。它会把同名 CSV 和图放进工作目录下新建的 <code>maze-run-*</code> 子目录，保留随书文件。计时受机器负载影响。比较时先核对种子、条件、学习状态和目标计数。</li>
+</ol>
+</article>
+    <nav class="pager" aria-label="翻页"></nav></main>
+    <aside class="toc"><nav aria-label="本页内容"><strong>本页内容</strong><a href="#六个阶段逐渐把判断交给你">六个阶段，逐渐把判断交给你</a><a href="#轮到你审读">轮到你审读</a><a href="#一次讨论怎样进行">一次讨论怎样进行</a><a href="#主题一至三发现问题">主题一至三　发现问题</a><a href="#主题四至六区分解释">主题四至六　区分解释</a><a href="#主题七至九尝试原创与独立复核">主题七至九　尝试原创与独立复核</a><a href="#怎样持续读论文">怎样持续读论文</a><a href="#怎样选择训练材料">怎样选择训练材料</a><a href="#已有实验的复验顺序">已有实验的复验顺序</a></nav><div class="tools"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/research/README.md">查看源文件 ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a><a href="#main">回页首 ↑</a></div></aside></div>
+<footer><div><span>强化学习决策实验室　v0.2.0</span>
+<nav aria-label="更多资料"><a href="../basics.html">前置知识</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版</a>
+<a href="../sources.html">资料来源</a><a href="../license.html">许可</a>
+<a href="../LICENSES/KaTeX-MIT.txt">KaTeX</a><a href="../contribute.html">勘误</a></nav></div></footer>
+<dialog id="search" aria-label="查找章节"><form method="dialog"><input type="search" placeholder="搜索标题、问题或算法名" autocomplete="off" aria-label="查找章节" id="query"><button>关闭</button></form>
+<div class="match" aria-live="polite"></div><div class="matches"></div></dialog>
+<dialog id="zoom" aria-label="放大图像"><form method="dialog"><button>关闭</button></form><img alt=""></dialog>
+</body></html>

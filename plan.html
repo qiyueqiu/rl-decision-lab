@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="zh-Hans" data-base="">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>强化学习学习计划 · 强化学习决策实验室</title><meta name="theme-color" content="#fbfcfa">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/reader.css"><script defer src="assets/index.js"></script><script defer src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitebar"><div>
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="35" height="35" alt="">强化学习决策实验室</a>
+<nav aria-label="主导航"><a href="index.html#book">四篇目录</a><a href="plan.html">学习计划</a>
+<a href="trial.html">试读题</a><a href="projects/实验场.html">实验场</a></nav>
+<button type="button" class="find" id="find" aria-label="查找章节"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>查找章节</span><kbd>Ctrl K</kbd></button>
+<a class="source" href="https://github.com/qiyueqiu/rl-decision-lab">GitHub ↗</a>
+</div><div id="progress"></div></header>
+<div class="reading"><button id="veil" type="button" aria-label="关闭章节目录" hidden></button><aside class="panel" id="panel"><div class="handle">篇章目录<button type="button" id="shut">收起</button></div><nav class="guide" aria-label="阅读资料"><a href="plan.html">学习计划</a><a href="trial.html">试读题</a><a href="basics.html">前置知识</a><a href="run.html">运行说明</a><a href="sources.html">资料来源</a><a href="versions.html">版本记录</a></nav><nav class="tree" aria-label="篇章目录"><details ><summary>项目篇</summary><a class="group" href="projects/index.html">项目篇导读 ↗</a><ol><li><a href="projects/01.html"><b>01</b><span>火箭着陆</span></a></li><li><a href="projects/02.html"><b>02</b><span>弯道赛车</span></a></li><li><a href="projects/03.html"><b>03</b><span>会变化的迷宫</span></a></li><li><a href="projects/04.html"><b>04</b><span>双人传球</span></a></li><li><a href="projects/05.html"><b>05</b><span>工具寻宝</span></a></li><li><a href="projects/06.html"><b>06</b><span>桌面绕障</span></a></li><li><a href="projects/07.html"><b>07</b><span>共享单车调度</span></a></li><li><a href="projects/08.html"><b>08</b><span>修复小程序</span></a></li><li><a href="projects/09.html"><b>09</b><span>微型交通城</span></a></li><li><a href="projects/10.html"><b>10</b><span>多机器人探险</span></a></li></ol></details><details ><summary>进阶篇</summary><a class="group" href="course/index.html">进阶篇导读 ↗</a><ol><li><a href="course/01.html"><b>01</b><span>优先经验回放</span></a></li><li><a href="course/02.html"><b>02</b><span>回报分布与C51算法</span></a></li><li><a href="course/03.html"><b>03</b><span>分位数回归与QR-DQN算法</span></a></li><li><a href="course/04.html"><b>04</b><span>噪声网络与Rainbow算法</span></a></li><li><a href="course/05.html"><b>05</b><span>TD3算法</span></a></li><li><a href="course/06.html"><b>06</b><span>截断分位数评论家TQC</span></a></li><li><a href="course/07.html"><b>07</b><span>随机集成双重Q学习REDQ</span></a></li><li><a href="course/08.html"><b>08</b><span>隐式Q学习IQL</span></a></li><li><a href="course/09.html"><b>09</b><span>决策Transformer</span></a></li><li><a href="course/10.html"><b>10</b><span>扩散策略</span></a></li><li><a href="course/11.html"><b>11</b><span>流匹配与Flow-Q学习</span></a></li><li><a href="course/12.html"><b>12</b><span>部分可观测决策与DRQN</span></a></li><li><a href="course/13.html"><b>13</b><span>循环状态空间模型与DreamerV3</span></a></li><li><a href="course/14.html"><b>14</b><span>潜在空间规划与TD-MPC2</span></a></li><li><a href="course/15.html"><b>15</b><span>随机网络蒸馏RND</span></a></li><li><a href="course/16.html"><b>16</b><span>无监督技能发现DIAYN</span></a></li><li><a href="course/17.html"><b>17</b><span>时间抽象与分层强化学习</span></a></li><li><a href="course/18.html"><b>18</b><span>价值分解与QMIX</span></a></li><li><a href="course/19.html"><b>19</b><span>MAPPO与集中式价值函数</span></a></li><li><a href="course/20.html"><b>20</b><span>偏好学习与RLHF</span></a></li><li><a href="course/21.html"><b>21</b><span>直接偏好优化DPO</span></a></li><li><a href="course/22.html"><b>22</b><span>可验证奖励与GRPO</span></a></li><li><a href="course/23.html"><b>23</b><span>多轮工具调用与信用分配</span></a></li></ol></details><details ><summary>数学伴学篇</summary><a class="group" href="math/index.html">数学伴学篇导读 ↗</a><ol><li><a href="math/01.html"><b>01</b><span>函数与变化</span></a></li><li><a href="math/02.html"><b>02</b><span>概率与决策</span></a></li><li><a href="math/03.html"><b>03</b><span>向量与矩阵</span></a></li><li><a href="math/04.html"><b>04</b><span>优化</span></a></li><li><a href="math/05.html"><b>05</b><span>信息与推断</span></a></li><li><a href="math/06.html"><b>06</b><span>动态系统</span></a></li><li><a href="math/07.html"><b>07</b><span>统计与证据</span></a></li><li><a href="math/08.html"><b>08</b><span>协调与博弈</span></a></li></ol></details><details ><summary>科研篇</summary><a class="group" href="research/index.html">科研篇导读 ↗</a><ol><li><a href="research/01.html"><b>01</b><span>从现象到可检验的假设</span></a></li><li><a href="research/02.html"><b>02</b><span>文献与问题定位</span></a></li><li><a href="research/03.html"><b>03</b><span>建模与可识别性</span></a></li><li><a href="research/04.html"><b>04</b><span>复现与基线选择</span></a></li><li><a href="research/05.html"><b>05</b><span>机制与消融</span></a></li><li><a href="research/06.html"><b>06</b><span>不确定性与泛化</span></a></li><li><a href="research/07.html"><b>07</b><span>从现象到算法</span></a></li><li><a href="research/08.html"><b>08</b><span>从算法到系统证据</span></a></li><li><a href="research/09.html"><b>09</b><span>独立复核与写作</span></a></li></ol></details></nav></aside>
+    <main id="main" class="chapter" data-page="plan.html" data-label="强化学习学习计划"><div class="crumb"><button type="button" id="open" aria-controls="panel" aria-expanded="false">☰ 目录</button><a href="index.html#book">四篇目录</a>　/　阅读资料</div>
+    <h1>强化学习学习计划</h1><div class="quick"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/LEARNING-PLAN.md">查看源文件 ↗</a><a href="run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a></div>
+    <article><p>第一轮建议用 12 周。前四周从一个愿意反复玩的小游戏中，逐渐看懂智能体为什么这样行动，并主动想到下一个值得试的变化。时间是参考，能否独立解释和迁移比完成多少章更重要。</p>
+<p><a href="index.html">学习总图与跨篇索引</a> · <a href="projects/index.html">项目篇</a> · <a href="course/index.html">进阶篇</a> · <a href="research/index.html">科研篇</a> · <a href="math/index.html">数学伴学篇</a></p>
+<p><a href="#先试一道题">先试一道题</a> · <a href="#遇到陌生问题时">遇到陌生问题时</a> · <a href="#隔一段时间再试">隔一段时间再试</a> · <a href="#陌生场景">不看方法名的七道题</a> · <a href="#何时减少提示">何时减少提示</a> · <a href="#章内实验索引">实验索引</a></p>
+<h2 id="先试一道题">先试一道题</h2>
+<p>任选一道。先别翻目录，只说出你会做什么、依据哪条记录、什么情况会让你改主意。想好以后再展开。隔几天从下方换一道题，先回想上次的判断能不能照搬。</p>
+<h3 id="两段被剪短的录像">两段被剪短的录像</h3>
+<p>一扇门要么在第 2 步前打开后一直开着，要么整局都不开。两辆车各自跑一局，都先走到门边，再返回起点。现在是第 3 步前，两辆车的仪表完全相同。起点看不见门，门边能看到灯，亮表示开，灭表示关。甲转身前见过亮灯，乙见过灭灯。</p>
+<p>你只能按一次按钮。上路穿门还要 4 步，门不开就会卡住。下路还要 8 步，必定通行。要求先保证到达，再尽快到达。你会怎么选？若录像只准保留一个画面，你会留哪一帧？若两车前两步都没到过能看见门的地方呢？</p>
+<details>
+<summary>已选路线，再看回放与下一次挑战</summary>
+<p>甲走上路，乙走下路。转身前的那一帧足以把两种情况分开。若前两步从未到过能看见灯的地方，保存全部录像也无法区分这两局。要求保证到达时，两车只好都走下路。</p>
+<p>在<a href="projects/03.html">会变化的迷宫 §3.5</a>核对两段录像。过几天只读<a href="#夜班巡检">夜班巡检</a>。如果你提出了一个一定要保留的量，试着再举一个即使保留全部日志也得不到的量。</p>
+</details>
+<h3 id="免费的红灯">免费的红灯</h3>
+<p>每千件零件中约 50 件不合格。放过一个不合格件损失 6 分，复检一件花 2 分，可以消除这笔损失。不合格件中九成亮红灯，合格件中一成亮红灯，其余都亮绿灯。读灯要预先按每件 0.15 分付费。</p>
+<p>你会签单吗？设备商先让你免费试用。第一件恰好亮红灯，要不要把它送去复检？如果你还想向设备商索取一个数，请先说出这个数的分母。</p>
+<details>
+<summary>已有判断，再看按整批算的账</summary>
+<p>预计 45 个不合格件和 95 个合格件亮红灯。140 个红灯件中只有 45 个不合格。直接放行每件平均损失约 1.93 分，低于复检的 2 分。绿灯件的风险更低。如果只看本次损失，免费试用也不会改变放行决定，付费更没有收益。</p>
+<p>过几天只改一件事。合格件亮红灯的比例减半，报价不变。把“灯已经亮了怎么办”和“事先要不要买灯”分开回答。再打开<a href="math/05.html">自动分拣线 §5.6</a>，在核对格输入 2，查看两条生产线的结果。</p>
+</details>
+<h3 id="两份评估单">两份评估单</h3>
+<p>同一批摆杆日志交给 D 和 E 两种训练方法。每次训练完，把两种策略放在相同的 20 个起点上比较。正差表示 E 得分更高。下面是随书实验的汇总。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>训练种子</th>
+<th>起点数</th>
+<th>E 减 D 的平均分</th>
+<th>中位差</th>
+<th>E 胜出的起点数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>71</td>
+<td>20</td>
+<td>179.3</td>
+<td>38.5</td>
+<td>17</td>
+</tr>
+<tr>
+<td>72</td>
+<td>20</td>
+<td>123.7</td>
+<td>−3.9</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<p>同伴写道“40 次独立训练表明，E 在每批起点上都赢了多数局，原因是价值高估减轻了”。你能留下其中哪几个字？如果只能再做一次测量，你最想记录什么？</p>
+<details>
+<summary>先改写同伴的结论，再核对证据</summary>
+<p>可以写成“两个训练种子下，E 在这 20 个起点上的平均回报都较高”。每种方法只用了两个训练种子。种子 72 的 E 只赢了 9 局。表里没有价值预测，也没有用来判定预测误差的参照。想核对均值为何上升，可在<a href="research/pendulum/density.csv">逐局记录</a>中对照种子 72 的起点 8、10、17，再回看<a href="research/04.html">图 4-2</a>。</p>
+<p>过几天换一份<a href="research/09.html">维护窗口短报告</a>，先停在 §9.2 的两张工单。什么证据能推翻“每次都省时”？同一条证据能不能推翻“平均省时”？</p>
+</details>
+<h2 id="全年怎样推进">全年怎样推进</h2>
+<p>全年按能力安排，进阶篇仍按算法原理独立成书。下面的月份只是建议。P、R、M 分别表示项目篇、科研篇和数学伴学篇的章号。表中的 M 是学过对应数学知识后可以尝试的实验。<a href="#何时减少提示">L1–L5</a> 帮助判断什么时候可以少给一点提示。首轮所需的材料都已具备。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>先解决一个问题</th>
+<th>可直接使用的材料</th>
+<th>可以减少提示的信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1–2 月</td>
+<td>怎样从行为预测下一步？</td>
+<td>P1、P3，原书 2、4、6，进阶 1–3 选读，M1–M2，R1</td>
+<td>从 L1 到 L2，运行前能说出结果方向和原因</td>
+</tr>
+<tr>
+<td>第 3–4 月</td>
+<td>已有算法解决了哪个困难？</td>
+<td>夜班巡检、P7，进阶 5–7 或 8–11，按需读 12，M3–M5</td>
+<td>能复述改动前后的差别，举出改动会失效的场景</td>
+</tr>
+<tr>
+<td>第 5–6 月</td>
+<td>怎样独立选择问题模型和系统边界？</td>
+<td>P6 或 P7，P9 或 P10，R3、R8，M5–M6</td>
+<td>L3，在陌生题中提出简单基线，用反例区分模型</td>
+</tr>
+<tr>
+<td>第 7–9 月</td>
+<td>能否提出自己的改法并检验？</td>
+<td>选下方一条路线，R4–R7，M4、M7、M8 按需</td>
+<td>L4，能预判代价、区分机制、决定保留或放弃</td>
+</tr>
+<tr>
+<td>第 10–12 月</td>
+<td>怎样发现值得继续研究的问题？</td>
+<td>R1–R3、R9，回用 R4–R8，独立阅读一篇论文</td>
+<td>尝试 L5，提出自己的问题，核查已有答案并判断证据边界</td>
+</tr>
+<tr>
+<td>第二年起</td>
+<td>哪些想法值得长期追究？</td>
+<td>任选一个跨场景问题，按需深入理论、数学和论文</td>
+<td>能主动更换模型、推翻解释或结束一项探索</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书随时回查。喜欢玩可以先留在项目篇，想系统读算法可以按<a href="course/index.html">进阶篇目录</a>顺读。每次只推进一个主要问题。出现两种合理解释时再展开科研讨论。真实应用和正式科研分别立项，另定资源与完成标准。</p>
+<p><strong>数学伴学篇怎么用？</strong> 学完网课或教材里的一个主题，就从<a href="math/index.html#按用途回查">按用途回查</a>选一个实验。先用章首的知识回顾和实验前的简例复习相关概念，预测结果后再运行，最后用章末的新场景检验自己能否独立选择数学工具。尚未学过的部分可以留到以后，照常推进其他篇目。</p>
+<h2 id="遇到陌生问题时">遇到陌生问题时</h2>
+<p>如果只是想玩，直接进入<a href="projects/实验场.html">实验场</a>。当你想解释某一次失败，或提出自己的改法时，再用下面的问题。先挑一两句最难回答的。等到自己能发现该问什么，就把表收起来。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>从哪里想起</th>
+<th>你可以问自己</th>
+<th>用哪次观察检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>如果今天只改善一个结果，希望谁得到什么好处？</td>
+<td>火箭得分变高之后，软着陆次数也增加了吗？</td>
+</tr>
+<tr>
+<td>决策</td>
+<td>谁能在什么时刻采取哪些行动？</td>
+<td>单车先发新单还是先等旧单？</td>
+</tr>
+<tr>
+<td>信息</td>
+<td>此刻能看到什么，哪些历史会让我改主意？</td>
+<td>两段录像的最后一帧相同，能否要求相反的动作？</td>
+</tr>
+<tr>
+<td>动力学</td>
+<td>这次行动怎样改变下一次的局面和记录？</td>
+<td>一次改道会改变下一辆车面前的队列吗？</td>
+</tr>
+<tr>
+<td>目标</td>
+<td>哪些代价能相互抵偿，哪些限制每一步都要满足？</td>
+<td>末班车早到能否抵偿另一条街一直红灯？</td>
+</tr>
+<tr>
+<td>方法</td>
+<td>先用一条简单规则能做到什么？什么时候需要规划或学习？</td>
+<td>两种已知路线可直接算清时，让网络来学还想解决什么？</td>
+</tr>
+<tr>
+<td>学习</td>
+<td>从哪里获得新信息，哪一步应为成败负责？</td>
+<td>从不访问的捷径打开以后，原来的数据会告诉我吗？</td>
+</tr>
+<tr>
+<td>验证</td>
+<td>哪个结果能推翻我的解释？比较双方用了同样的信息和预算吗？</td>
+<td>把更新次数、真实交互和用时分别固定一次</td>
+</tr>
+<tr>
+<td>迁移</td>
+<td>换个场景后，保留下来的假设是什么？</td>
+<td>让昨日有效的指令偶尔失效，看昨天的记忆还够不够</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>试着设计一次。</strong> 在<a href="projects/实验场.html">实验场</a>保留同一关，先提出想要的行为，再只改一处。用“设计自己的策略”选择读数、阈值和两边的动作。例如在赛车里，先设“速度达到 3 就刹车，否则加速”。如果它在长直道上太慢，你会追加什么读数？提出理由后再对照能提前看路的驾驶员。若已有按钮表达不了你的设想，口述给智能体即可。遇到预算、观测或物理条件使目标无法实现时，给出一对冲突的局面也算完成。</p>
+<p><strong>初次构思时怎样请智能体配合。</strong> 可以直接说“只给我一个失败场景和行动前能看见的记录，先别说方法名。我选好目标和规则后，再替我运行，保留最简单的对照和一条让我吃亏的轨迹。”智能体先把你原来的想法记下来。若它随后提出了更好的答案，隔一段时间再用新问题检验你能否自己想出来。</p>
+<h2 id="第一个月让火箭落在平台上">第一个月　让火箭落在平台上</h2>
+<p>在浏览器打开<a href="projects/驾驶场.html">离线驾驶场</a>，配合<a href="projects/01.html">火箭着陆</a>体验。驾驶场采用竖直模式，横风单独放在本章的扩展实验中。人和智能体获得相同的高度、下降速度和剩余燃料，做同样的点火或滑行选择。先看飞行回放，再看数字。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>周</th>
+<th>先体验什么</th>
+<th>你负责的一个判断</th>
+<th>我准备的材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>手动驾驶几局，再尝试过早点火和过晚点火</td>
+<td>哪一刻开始，继续滑行就来不及了？</td>
+<td>可暂停、慢放、重开的场景，同一初始条件的两条轨迹</td>
+</tr>
+<tr>
+<td>2</td>
+<td>比较自己的规则、固定高度点火和学到的策略</td>
+<td>换一个初速度，原有规则还适用吗？</td>
+<td>同场景回放，第 1、6、32 轮整批更新保存的策略，单独记录着陆速度和耗油量</td>
+</tr>
+<tr>
+<td>3</td>
+<td>保持物理规则不变，只改变耗油代价</td>
+<td>哪个行为看似高分，却违背了你想要的着陆方式？</td>
+<td>两个奖励版本，同一起点的对照，以及与训练分数分开的成功判据</td>
+</tr>
+<tr>
+<td>4</td>
+<td>在 §1.6 找到还能救回的一刻，再到驾驶场打开点火延迟</td>
+<td>上一拍发出的指令会改变这次判断吗？</td>
+<td>§1.6 枚举两种首动作的后果，§1.4 对照同样高度和速度下的两条在途指令</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>再试一次逆向设计。</strong> 在<a href="projects/实验场.html#p1">实验场的星球关</a>中，先说一个你希望火箭做出的动作，例如“停机开始前就减速”。试着设计能产生这种行为的阈值规则。同一关中，先固定重力只换发动机状态，再固定发动机只换重力。实验场与实时驾驶场采用不同的推力和计分，不跨版本比较分数。</p>
+<p><strong><a href="math/01.html">第一次用数学选点火时刻</a></strong>　先在回放中找出你觉得最迟还能点火的那一拍。打开速度图，猜一猜下降速度翻倍以后需要多高才能刹住。回到驾驶场，从原先的位置接手，试着提前一拍。数学例子按连续时间刹到零速，游戏按拍更新，触地速度不超过每拍 2 米就算成功。比较时先核对单位、减速度和着陆判据。</p>
+<p><strong>第一回科研讨论</strong>　如果智能体总比你更早点火，先列出两种解释，例如它在补偿延迟，或它学到的策略偏爱低速。让两种解释对同一项改动给出不同预测，再看回放。一次回放能提示机制，比较成功率还需要多组未见过的起点。</p>
+<p><strong>回查原理。</strong> P1 对已知的确定性转移做全状态同步更新。先看原书第 3、4 章，追问为什么多更新几轮能看到更远。若想知道一次只能抽几条经验时怎样选，另开<a href="course/01.html">进阶第 1 章的走廊</a>，固定更新次数比较抽样顺序。回到火箭时先判断这里有没有抽样环节。</p>
+<h2 id="第-5-至-12-周逐步撤去提示">第 5 至 12 周　逐步撤去提示</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>周次</th>
+<th>体验与难点</th>
+<th>对应的学习内容</th>
+<th>什么时候进入下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5–6</td>
+<td>试<a href="projects/01.html">火箭横风实验</a>。比较平均偏移相同、失败方式不同的起飞窗口</td>
+<td>进阶第 2、3 章，均值、分布、分位数</td>
+<td>能说出平均分遗漏了什么，以及还应看哪些轨迹</td>
+</tr>
+<tr>
+<td>7–8</td>
+<td>玩<a href="projects/03.html">会变化的迷宫</a>。前四节每趟选一次路线，到 §3.5 逐格走，试着缩小视野</td>
+<td><a href="course/14.html">进阶 §14.6</a> 固定 80 步比较试探和规划。<a href="research/01.html">科研第 1 章</a> 另用一批实验记录检查计算成本</td>
+<td>能把发现变化、利用变化和计算成本分开，并提出一个公平对照</td>
+</tr>
+<tr>
+<td>9–10</td>
+<td>只看<a href="#夜班巡检">夜班巡检</a>的题面，尝试提出两种建模方案</td>
+<td>需要历史时回读<a href="course/12.html">进阶第 12 章</a>。若简单规则已经够好，解释原因</td>
+<td>能指出一种模型遗漏的关键信息，判断什么情况下值得引入学习</td>
+</tr>
+<tr>
+<td>11–12</td>
+<td>试<a href="projects/07.html">共享单车调度</a>。先看潮汐反转的失败日，再讨论调车延迟和降级规则</td>
+<td>先做 §7.4 的纸上实验。到 §7.5 连续派车，再去 §7.7 决定看一眼实际去向值多少钱</td>
+<td>能说明决策模块需要哪些输入、怎样识别失效、何时切换规则</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="夜班巡检">夜班巡检</h3>
+<p>走廊里有三间相邻的实验室。一辆满电的小车从中间出发，每分钟可移动到相邻房间、原地检查，或在中间的充电座充满电。满电有六格，移动和检查各用一格。只有检查时才看得见房间是否漏水，检查结束就会关阀。你知道每次检查的时间、发现的漏水情况和自己的位置、电量。目标是在一小时内尽量缩短三间房的漏水总时长，并确保小车总能回到充电座。</p>
+<p>先想一个固定巡检方案，再想一个利用历史的方案。能否构造两段历史，让小车在同一时刻、同一位置、电量也相同，却想去不同房间？如果巡检记录只有发现时刻，看不见开始漏水的时刻，你准备用什么办法比较两者？先口述自己的假设，再让智能体按你的设定生成反例。</p>
+<details>
+<summary>已有自己的方案，再展开对照实验</summary>
+<p>在<a href="projects/10.html">项目第 10 章</a>用默认值运行前面的单元格。§10.7 把两种策略放进相同的 200 个夜班，再关掉仿真计分器，只从巡检日志推断损失的上下界。§10.8 保留相同的观测，改变选房间的规则。最后故意猜错一次风险最高的房间，看看你会不会改主意。想再找一个记录相同、结论相反的例子，读<a href="research/03.html">科研第 3 章</a>。</p>
+</details>
+<h3 id="怎样复盘">怎样复盘</h3>
+<p>每两周只复盘一次值得记住的误判。你口述原预测、观察和修正后的认识，我整理记录。如果某个项目失去吸引力，可以换题保留同一个知识点。若问题很有意思，可以多留两周继续试。</p>
+<h2 id="隔一段时间再试">隔一段时间再试</h2>
+<p>每章小结前都有一道“再试一题”。想遮住章名，可以在<a href="trial.html">阅读站的试读题</a>里随机抽取，离线版也有同样的页面。每轮 50 题，核对思路后再看对应章节。一次只做一道也可以。</p>
+<p>先在同一份回放里弄懂一个决定，再换一个问题。一天的例题、几天后的尝试和更远的迁移可以散在正常学习里。下表是可调整的节奏，不另加作业。忙的时候只保留一次不看答案的回想。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>何时</th>
+<th>用五到十分钟做什么</th>
+<th>智能体怎样配合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当天</td>
+<td>看一个例子，在计算前预测一个方向，说明原因</td>
+<td>先展示题面，等你判断后再运行或展开参考结果</td>
+</tr>
+<tr>
+<td>约两三天后</td>
+<td>盖住公式，口述原先见到的失败和最小改法</td>
+<td>只给旧轨迹的开头，用你的办法接着算</td>
+</tr>
+<tr>
+<td>约一周后</td>
+<td>改一条规则，先猜最早出现差异的时刻</td>
+<td>从同一起点重算两条轨迹，保留实际分歧处</td>
+</tr>
+<tr>
+<td>约三周后</td>
+<td>换题材且隐去章名，自己判断该用什么工具</td>
+<td>只在需要时给提示。若前提已变化，允许拒绝类比</td>
+</tr>
+<tr>
+<td>约六周后</td>
+<td>试着驳倒原先的解释，或者自己再出一道题</td>
+<td>引入从未用来调参的情形，区分熟悉答案与独立判断</td>
+</tr>
+</tbody>
+</table></div>
+<p>这套安排借鉴了 <a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/1" rel="noopener noreferrer">IES 关于间隔练习、交替使用例题和独立解题的建议</a>。具体天数是本书的一种安排。你能够独立判断时就跳过，尚未学过的数学仍然可以留到以后。</p>
+<h3 id="首轮里怎样交错安排">首轮里怎样交错安排</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>此时的主活动</th>
+<th>顺手回想什么</th>
+<th>之后在哪里换题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1–2 周，火箭</td>
+<td>同一高度下，哪一种初速会让我提前点火？</td>
+<td>第 4 周改发动机延迟，第 7 周回看第一条指令</td>
+</tr>
+<tr>
+<td>第 3–4 周，改目标与规则</td>
+<td>高分和真正成功什么时候分开了？</td>
+<td>第 6 周横风，第 9 周只读“剧院散场”</td>
+</tr>
+<tr>
+<td>第 5–6 周，观察回报分布</td>
+<td>若只给一个平均数，哪些选择无法判断？</td>
+<td>第 8 周试“小店进货”，第 11 周检查缺车记录</td>
+</tr>
+<tr>
+<td>第 7–8 周，开门与封路</td>
+<td>看见变化后，策略什么时候才真正改道？</td>
+<td>第 10 周夜班巡检，第 12 周试“修复通知”</td>
+</tr>
+<tr>
+<td>第 9–10 周，夜班巡检</td>
+<td>什么信息由历史恢复，什么信息始终读不到？</td>
+<td>第 12 周调度屏幕，第 4 个月试“画室借笔”</td>
+</tr>
+<tr>
+<td>第 11–12 周，调车</td>
+<td>如果在途订单突然折返，屏幕能省多少钱？</td>
+<td>第 4 个月换成一条可能迟到的交通消息</td>
+</tr>
+</tbody>
+</table></div>
+<p>每次只选一项。若一眼看出答案，可以让智能体保留相同的题面，改动一个会使答案反转的条件。想插入数学时可从<a href="math/index.html#不看章名先选一道题">不显示章名的八道题</a>挑一道。想检查自己的证据判断时，任选<a href="research/index.html#轮到你审读">科研篇的一项审读练习</a>。</p>
+<h3 id="陌生场景">陌生场景</h3>
+<p>每题先只读题面。回答可以很短，至少说出一个决定及其理由。展开后是供核对的思路，允许提出其他合理方案。</p>
+<p><strong>剧院散场。</strong> 两道门在一小时内共放走 300 人。按出门人数给每道门的工作人员记分。大厅已空，门外却排着更长的队。你会先确定什么算“散场结束”？只准多记录一项，你会加什么？</p>
+<details>
+<summary>有了方案再核对</summary>
+<p>若关心观众离场，先确定计时终点是检票口、街口还是车站。门内的通行量可以变好，整段旅程仍可能更慢。可以给同一批人从起身到离开指定区域计时，单独留出尚未离开的人。若问题只限检票速度，原先的记录也有用。对照<a href="projects/实验场.html#p9">微型交通城</a>，看看哪条队列会被遗漏。</p>
+</details>
+<p><strong>小店进货。</strong> 两家供货商平均每天都能送来十箱货。店里没有仓库，一天至少要收到八箱才能开张。只凭这个数，今天能签约吗？如果星期一可以存货到星期二，原来的比较还需要哪些资料？</p>
+<details>
+<summary>有了方案再核对</summary>
+<p>一家每天十箱，另一家一半时间零箱、一半时间二十箱。第一种条件下两家能开张的天数不同。允许存货后还要知道缺货日是否连在一起、保质期与库存上限。对照<a href="course/02.html">回报分布</a>和<a href="math/02.html">概率与决策</a>。</p>
+</details>
+<p><strong>修复通知。</strong> 市民中心有两台打印机。第一台一直可用但较慢，第二台坏了，修好后速度翻倍。管理员有六次试印机会。第一天没有修复通知，第二天维修员承诺修好就立刻发一条可靠通知。两天还要用同一张试印时间表吗？</p>
+<details>
+<summary>有了方案再核对</summary>
+<p>先问试印能得到什么消息。可靠通知能直接消除“是否修好”的不确定性时，继续定期试印可能只增加成本。若通知只表示维修员已经到场，仍需核实。先选六个时刻，再看<a href="research/07.html">科研 §7.5</a>中的反例。换成你自己的题目时，先给出真实开销再比较。</p>
+</details>
+<p><strong>画室借笔。</strong> 画室有两个工作台和六支画笔，一位助教每次只送一批笔。你能看到每桌的余量并记得上一次派送。有人建议给箱子加定位器。现在又有一位助教也能送笔，两位可能同时在路上。你觉得原先的信息够吗？为你的判断构造两段记录。</p>
+<details>
+<summary>有了方案再核对</summary>
+<p>例如两桌各有两支，自己这次送一支到左桌。另一位助教的一支送往哪边，两桌的余量都相同。若两桌各有三人等笔，另一位也去左桌时，右桌会缺笔。若能读到两张订单且必按单到达，定位器的价值又会改变。回看<a href="projects/07.html">单车 §7.7</a>，指出“只记上次方向就够”的前提。</p>
+</details>
+<p><strong>两位阅卷员。</strong> 两位阅卷员都看过同一份有缺页的参考答案。你能让第三位阅卷员独立做题，也能选择取前两人中较低的分数。希望避免高估时，哪种信息能区分两人恰巧都打高分和两人都没见过同一个边界条件？</p>
+<details>
+<summary>有了方案再核对</summary>
+<p>先留一组已知正确结果的边界题，观察两人是否在同一题上一起错。如果错误由参考答案缺页引起，合并两份分数仍可能漏判。换一份独立的解答并固定题目，再比较两种误差是否仍然同时出现。对照<a href="course/05.html">进阶 §5.5</a>。</p>
+</details>
+<p><strong>积木表演。</strong> 两台机械臂各自都能稳定摆好一半积木。交换两队的一个成员后，表演经常卡住。你能取得两段动作录像和一条通信记录。你最想先看哪个时刻？换成员时怎样排除各队训练场不同的影响？</p>
+<details>
+<summary>有了方案再核对</summary>
+<p>先把同一批积木和初始姿态交给原队与混编队。标出第一个双方都等待或同时伸手的时刻，检查各自最后收到的信号。然后只替换信号含义的约定，再重跑。若原队也在新场地失败，不能把困难都归给默契。对照<a href="course/19.html">进阶 §19.7</a>。</p>
+</details>
+<p><strong>维修助手。</strong> 维修助手只用发起后 3 分钟内返回的记录继续学习。查手册几秒就有结果，启动完整检测需要 5 分钟。日志里查手册占了绝大多数。你能否据此认定助手更愿意查手册？想知道哪条流程值得保留，你会怎样改一次试运行？</p>
+<details>
+<summary>有了方案再核对</summary>
+<p>先核对“3 分钟时已返回”与“全部发起过”的两个集合。如果完整检测从没有机会返回，仅靠已返回记录无法估计它的成功率。可以随机留一部分任务等到结束，记录保留概率，并分别报告实际用时和完成质量。若用户确实只接受 3 分钟内的结果，超时本身又属于任务成败。对照<a href="course/23.html">进阶 §23.6–23.7</a>。</p>
+</details>
+<h2 id="第-4-个月沿一个困难读懂几种算法">第 4 个月　沿一个困难读懂几种算法</h2>
+<p>任选一条。先由智能体给一条旧方法失败的轨迹，自己猜一次改法。读完后比较你的思路与书中方法成立的条件。</p>
+<ul>
+<li><strong>连续控制。</strong> 先做<a href="course/05.html">进阶第 5 章 §5.2 的双评论家手算</a>，再读到第 7 章。按顺序解释取小、截断较高分位数、从集成中抽取子集。若估计误差完全相同，哪一步还可能有帮助？</li>
+<li><strong>从已有轨迹学习。</strong> 先看 P6 两条绕障示范，再读进阶 8–11。只知道动作、知道回报、还能评价候选动作时，你会采用同一种策略表示吗？</li>
+</ul>
+<p>学习第 4 至 12 个月的内容时也可以继续选用<a href="#陌生场景">陌生场景</a>。第 4 个月先试“两位阅卷员”，第 6 个月试“积木表演”，第 9 个月试“维修助手”。若场景已读过，请智能体只给一份新题面。</p>
+<p>最后回到同一个失败场景，换一条假设再决定。若只能复述算法名，先用两个动作的小例子重建关键一步。若已经能比较适用条件，可以提前换题。</p>
+<h2 id="第-56-个月从一个决定到整个系统">第 5–6 个月　从一个决定到整个系统</h2>
+<p><strong>第 5 个月。</strong> 选 P6 或 P7，先只看开头的操作与目标。你说出谁在什么时刻看见什么、可以改变什么。智能体画出动作和反馈的时序，按你的两种设定构造反例。用<a href="projects/index.html#玩过一局以后">项目里的问题</a>检查必要信息、代价与约束。参考 R3 判断旧记录能够回答哪些问题。</p>
+<p><strong>第 6 个月。</strong> 用 P9 或 P10 观察多个环节，找出一个局部表现正常、整体仍失败的时刻。智能体按你的方案回放延迟、故障和备用规则。最后让智能体换一个从未读过的场景，只给出目标和操作条件。你先选最简单的方案，给出何时才需要学习的理由。如果没有明确收益，就保留简单方案。</p>
+<h2 id="第-79-个月选一条深入路线">第 7–9 个月　选一条深入路线</h2>
+<ol>
+<li><strong>定位。</strong> 指出第一次出错的决定。若有机会只多看一个量，想看什么？</li>
+<li><strong>构思。</strong> 先说一个最简单的修补办法。智能体再列出作用在其他环节的候选，例如改观测、改采样或改目标。</li>
+<li><strong>推演。</strong> 你挑一个改法，预测它会改变哪个中间量，在哪个条件下反而吃亏。智能体给出最小算例、更新式或辅助证明。</li>
+<li><strong>验证。</strong> 智能体保留原方法和简单规则，使用可比的信息、数据与预算，重新计算受改动影响的后续轨迹。你判断值不值得保留。</li>
+<li><strong>迁移。</strong> 隔一段时间换个外观完全不同的任务。先让你自己发现共同点，再故意破坏一个前提，观察你是否改变选择。</li>
+</ol>
+<p>以下选项按兴趣挑一条即可。每条路线都保留一个有趣的主场景和一个推理结构相似、外观不同的迁移场景。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>兴趣</th>
+<th>主场景 → 迁移场景</th>
+<th>进阶篇</th>
+<th>逐渐独立完成的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人工智能与控制</td>
+<td>P2 赛车 → P1 火箭</td>
+<td>5–7</td>
+<td>什么变化需要改奖励，什么变化需要改动作表示？</td>
+</tr>
+<tr>
+<td>具身智能</td>
+<td>P6 绕障 → P10 机器人探险</td>
+<td>9–17 选读</td>
+<td>解决失败应增加观测、改善模型，还是变更技能？</td>
+</tr>
+<tr>
+<td>Agentic AI 与软件工程</td>
+<td>P5 工具寻宝 → P8 修复小程序</td>
+<td>8–9、20–23</td>
+<td>是工具选错、观测失真，还是验收目标错了？</td>
+</tr>
+<tr>
+<td>服务计算与系统设计</td>
+<td>P7 单车 → P9 交通或 P4 传球</td>
+<td>12、17–19</td>
+<td>多个局部决策如何改变全局反馈？哪里需要协调或回退？</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一个问题若连续两次只能靠提示解决，就降低场景复杂度，重新比较两个具体反例。若能提前解释并在新场景做出正确取舍，跳过重复练习。若兴趣变淡，换一个玩法继续同一能力。若对公式产生兴趣，可以让智能体画出改变一个参数后的曲线，再看哪一步推导解释了这个变化。</p>
+<p><strong>每月只增加一种难度。</strong> 第 7 个月提出最小改动和相反预测，参照 R7。第 8 个月按 R4–R6 选择有力的简单对照，事先确定主要比较、交互次数和计算预算，由智能体执行。第 9 个月换到迁移场景，先说清能沿用的设计原则和必须改变的假设。若状态和动作接口兼容，再分别比较直接沿用策略与重新训练的结果，记录适应成本。</p>
+<h2 id="第-1012-个月从一次意外到独立研究练习">第 10–12 个月　从一次意外到独立研究练习</h2>
+<ul>
+<li><strong>第 10 个月</strong>从一次意外提出两个解释。先在 <a href="research/02.html">R2 §2.2–2.5</a> 猜解法，再核对原文的公式、图和表。沿<a href="research/index.html#怎样持续读论文">论文阅读安排</a>为自己的问题选一篇原始论文。</li>
+<li><strong>第 11 个月</strong>只挑一项主张复核。先在 <a href="research/04.html">R4</a> 选择比较单位，再到 <a href="research/07.html">R7 §7.5</a> 找出能让自己的提案失败的条件。智能体负责复现、独立核算和失败样本检查。证据不足时可以改问更小的问题。</li>
+<li><strong>第 12 个月</strong>打开 <a href="research/09.html">R9</a>，先在 §9.1 说出自己的问题和停止条件，再看示例。到 §9.6–9.7 选择主张的范围，审读短报告和逐条记录。你决定哪些话能保留、还缺什么证据、下一步继续还是结束。没有新颖性也可以完成这轮练习。</li>
+</ul>
+<h3 id="第二年起保留值得深入的方向">第二年起　保留值得深入的方向</h3>
+<p>你选择一个未见过的目标，先说出最简单的方案和最担心的失败。智能体在你给出初步判断后展示替代方案，负责搭建可回放的原型。你再选择一条最值得怀疑的解释，让智能体用新的条件复验。最后留下一个可以演示的行为、一条有边界的结论和一个尚未解决的问题。这个学习原型和研究练习可以用不同题材。无需论文发表、产品上线或同时转成两个正式项目。</p>
+<h2 id="每周如何投入">每周如何投入</h2>
+<p>先按每周 4–6 小时体验四周。例如每周 5 小时，可以用 3 小时玩项目和改变条件，75 分钟读教材，45 分钟讨论证据。数学小实验穿插在对应问题里，不另设每周课时。忙时只保留一次短体验与一个问题，不累积补课债务。</p>
+<p><strong>你主导</strong>兴趣选择、原始猜想、模型假设、算法思路和结果判断。<strong>我负责</strong>搭建环境、编程、调试、实验和可视化，并按需展开数学推导和证明。第一次预测前，我只提供理解题目所需的信息。讨论后，我会给出反例和另一种可能解释。每个问题最后都回到你能否在另一个场景中独立使用这个想法。</p>
+<h2 id="何时减少提示">何时减少提示</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>在一次对话中能观察到什么</th>
+<th>智能体下一次怎样配合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 理解</td>
+<td>能用自己的例子解释一次更新</td>
+<td>隐去输出，让你预测</td>
+</tr>
+<tr>
+<td>L2 预测</td>
+<td>运行前能说出变化方向和原因</td>
+<td>换题材，隐去算法名</td>
+</tr>
+<tr>
+<td>L3 迁移</td>
+<td>能找到共同结构，并指出类比失效的条件</td>
+<td>只给失败轨迹，留出提出改法的时间</td>
+</tr>
+<tr>
+<td>L4 设计</td>
+<td>能提出改法、代价、简单对照和可推翻自己的结果</td>
+<td>撤掉预设方案，保留实现与质疑支持</td>
+</tr>
+<tr>
+<td>L5 创造</td>
+<td>能自主提出值得追问的问题，查明已有答案，设计证据决定继续或停止</td>
+<td>协助检索、复验和独立审查，单独核验新颖性</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些层次按具体能力分别观察。一次猜对、读完一章或跑赢一个基线都不足以判定掌握。若答案来自提示，下一次换题再试。只有在陌生场景中能说出理由和适用边界时才减少提示。数学推导、编码和记录始终可交给智能体。</p>
+<h2 id="最少记录与调整">最少记录与调整</h2>
+<p>每两周复盘时，智能体把你在讨论中说过的话整理为一条记录，避免要求你另外填表。每四周复盘时，按<a href="#何时减少提示">提示层次</a>标明哪些判断由你独立提出，再根据记录一起决定下一个月保留、换题或深入什么。没有实际回答的地方保留空白。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景与当时预测</th>
+<th>最意外的观察</th>
+<th>原判断漏掉的前提</th>
+<th>换个场景还成立吗</th>
+<th>接下来想试什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>待第一次体验</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="章内实验索引">章内实验索引</h2>
+<p>想从一个问题开始时，任选一行。链接指向整章，节号标出第一次值得停下来预测的地方。跳读时，从章首开始用默认值运行到对应小节即可。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>先作一个判断</th>
+<th>在哪里试</th>
+<th>换个问题再试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改变观测能不能改善行动？</td>
+<td><a href="projects/03.html">迷宫 §3.5</a> 缩小视野，<a href="projects/07.html">调车 §7.5</a> 遮住在途目的地</td>
+<td><a href="projects/09.html">交通 §9.4</a> 延迟消息，<a href="projects/10.html">探险 §10.6</a> 延迟回执</td>
+</tr>
+<tr>
+<td>反复学习同一条经验有用吗？</td>
+<td><a href="course/01.html">进阶 §1.5–1.6</a> 改步长与重放内容</td>
+<td><a href="course/04.html">进阶 §4.5</a> 在相同环境步数和更新量下比较回放策略</td>
+</tr>
+<tr>
+<td>得分相近时愿意承担哪种风险？</td>
+<td><a href="course/03.html">进阶 §3.6</a> 手算最差部分的均值</td>
+<td><a href="course/06.html">进阶 §6.5</a> 截掉偏高的估计，决策目标也变了吗？</td>
+</tr>
+<tr>
+<td>旧记录能评价新策略吗？</td>
+<td><a href="course/08.html">进阶 §8.5–8.6</a> 先枚举真值，再让行为概率或价值模型出错</td>
+<td><a href="research/03.html">科研 §3.5</a> 空站零订单，缺的究竟是哪一条记录？</td>
+</tr>
+<tr>
+<td>换任务时能保留什么？</td>
+<td><a href="course/11.html">进阶 §11.5</a> 恢复在线交互，<a href="course/12.html">§12.6</a> 改用历史适应</td>
+<td><a href="course/16.html">进阶 §16.4</a> 先换奖励，再换通道</td>
+</tr>
+<tr>
+<td>训练快了，究竟省了什么？</td>
+<td><a href="course/07.html">进阶 §7.4</a> 计入等待时间，<a href="course/19.html">§19.5–19.6</a> 检查策略版本</td>
+<td><a href="course/23.html">进阶 §23.6–23.7</a> 限制总时间或调用次数，检查遗漏了哪些任务</td>
+</tr>
+<tr>
+<td>总预算达标能保证每次调用都可行吗？</td>
+<td><a href="course/20.html">进阶 §20.5–20.7</a> 比较罚分、混合策略与动作限制</td>
+<td><a href="research/08.html">科研 §8.5</a> 查询和预约都超时，能用同一条重试规则吗？</td>
+</tr>
+</tbody>
+</table></div>
+<p>想先玩一局，可以从<a href="projects/index.html#七场加赛">七场加赛</a>挑选。想亲手验证推算，按<a href="math/index.html#按用途回查">数学用途</a>找到实验前的简例。想判断一个现象值不值得继续研究，从<a href="research/01.html">科研第 1 章的第一幅图</a>开始，先说自己的解释。</p>
+</article>
+    <nav class="pager" aria-label="翻页"></nav></main>
+    <aside class="toc"><nav aria-label="本页内容"><strong>本页内容</strong><a href="#先试一道题">先试一道题</a><a href="#全年怎样推进">全年怎样推进</a><a href="#遇到陌生问题时">遇到陌生问题时</a><a href="#第一个月让火箭落在平台上">第一个月　让火箭落在平台上</a><a href="#第-5-至-12-周逐步撤去提示">第 5 至 12 周　逐步撤去提示</a><a href="#隔一段时间再试">隔一段时间再试</a><a href="#第-4-个月沿一个困难读懂几种算法">第 4 个月　沿一个困难读懂几种算法</a><a href="#第-56-个月从一个决定到整个系统">第 5–6 个月　从一个决定到整个系统</a><a href="#第-79-个月选一条深入路线">第 7–9 个月　选一条深入路线</a><a href="#第-1012-个月从一次意外到独立研究练习">第 10–12 个月　从一次意外到独立研究练习</a><a href="#每周如何投入">每周如何投入</a><a href="#何时减少提示">何时减少提示</a><a href="#最少记录与调整">最少记录与调整</a><a href="#章内实验索引">章内实验索引</a></nav><div class="tools"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/LEARNING-PLAN.md">查看源文件 ↗</a><a href="run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a><a href="#main">回页首 ↑</a></div></aside></div>
+<footer><div><span>强化学习决策实验室　v0.2.0</span>
+<nav aria-label="更多资料"><a href="basics.html">前置知识</a><a href="run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版</a>
+<a href="sources.html">资料来源</a><a href="license.html">许可</a>
+<a href="LICENSES/KaTeX-MIT.txt">KaTeX</a><a href="contribute.html">勘误</a></nav></div></footer>
+<dialog id="search" aria-label="查找章节"><form method="dialog"><input type="search" placeholder="搜索标题、问题或算法名" autocomplete="off" aria-label="查找章节" id="query"><button>关闭</button></form>
+<div class="match" aria-live="polite"></div><div class="matches"></div></dialog>
+<dialog id="zoom" aria-label="放大图像"><form method="dialog"><button>关闭</button></form><img alt=""></dialog>
+</body></html>

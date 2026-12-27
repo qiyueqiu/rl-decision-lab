@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans" data-base="">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原书阅读入口 · 强化学习决策实验室</title><meta name="theme-color" content="#fbfcfa">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/reader.css"><script defer src="assets/index.js"></script><script defer src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitebar"><div>
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="35" height="35" alt="">强化学习决策实验室</a>
+<nav aria-label="主导航"><a href="index.html#book">四篇目录</a><a href="plan.html">学习计划</a>
+<a href="trial.html">试读题</a><a href="projects/实验场.html">实验场</a></nav>
+<button type="button" class="find" id="find" aria-label="查找章节"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>查找章节</span><kbd>Ctrl K</kbd></button>
+<a class="source" href="https://github.com/qiyueqiu/rl-decision-lab">GitHub ↗</a>
+</div><div id="progress"></div></header>
+<div class="reading"><button id="veil" type="button" aria-label="关闭章节目录" hidden></button><aside class="panel" id="panel"><div class="handle">篇章目录<button type="button" id="shut">收起</button></div><nav class="guide" aria-label="阅读资料"><a href="plan.html">学习计划</a><a href="trial.html">试读题</a><a href="basics.html">前置知识</a><a href="run.html">运行说明</a><a href="sources.html">资料来源</a><a href="versions.html">版本记录</a></nav><nav class="tree" aria-label="篇章目录"><details ><summary>项目篇</summary><a class="group" href="projects/index.html">项目篇导读 ↗</a><ol><li><a href="projects/01.html"><b>01</b><span>火箭着陆</span></a></li><li><a href="projects/02.html"><b>02</b><span>弯道赛车</span></a></li><li><a href="projects/03.html"><b>03</b><span>会变化的迷宫</span></a></li><li><a href="projects/04.html"><b>04</b><span>双人传球</span></a></li><li><a href="projects/05.html"><b>05</b><span>工具寻宝</span></a></li><li><a href="projects/06.html"><b>06</b><span>桌面绕障</span></a></li><li><a href="projects/07.html"><b>07</b><span>共享单车调度</span></a></li><li><a href="projects/08.html"><b>08</b><span>修复小程序</span></a></li><li><a href="projects/09.html"><b>09</b><span>微型交通城</span></a></li><li><a href="projects/10.html"><b>10</b><span>多机器人探险</span></a></li></ol></details><details ><summary>进阶篇</summary><a class="group" href="course/index.html">进阶篇导读 ↗</a><ol><li><a href="course/01.html"><b>01</b><span>优先经验回放</span></a></li><li><a href="course/02.html"><b>02</b><span>回报分布与C51算法</span></a></li><li><a href="course/03.html"><b>03</b><span>分位数回归与QR-DQN算法</span></a></li><li><a href="course/04.html"><b>04</b><span>噪声网络与Rainbow算法</span></a></li><li><a href="course/05.html"><b>05</b><span>TD3算法</span></a></li><li><a href="course/06.html"><b>06</b><span>截断分位数评论家TQC</span></a></li><li><a href="course/07.html"><b>07</b><span>随机集成双重Q学习REDQ</span></a></li><li><a href="course/08.html"><b>08</b><span>隐式Q学习IQL</span></a></li><li><a href="course/09.html"><b>09</b><span>决策Transformer</span></a></li><li><a href="course/10.html"><b>10</b><span>扩散策略</span></a></li><li><a href="course/11.html"><b>11</b><span>流匹配与Flow-Q学习</span></a></li><li><a href="course/12.html"><b>12</b><span>部分可观测决策与DRQN</span></a></li><li><a href="course/13.html"><b>13</b><span>循环状态空间模型与DreamerV3</span></a></li><li><a href="course/14.html"><b>14</b><span>潜在空间规划与TD-MPC2</span></a></li><li><a href="course/15.html"><b>15</b><span>随机网络蒸馏RND</span></a></li><li><a href="course/16.html"><b>16</b><span>无监督技能发现DIAYN</span></a></li><li><a href="course/17.html"><b>17</b><span>时间抽象与分层强化学习</span></a></li><li><a href="course/18.html"><b>18</b><span>价值分解与QMIX</span></a></li><li><a href="course/19.html"><b>19</b><span>MAPPO与集中式价值函数</span></a></li><li><a href="course/20.html"><b>20</b><span>偏好学习与RLHF</span></a></li><li><a href="course/21.html"><b>21</b><span>直接偏好优化DPO</span></a></li><li><a href="course/22.html"><b>22</b><span>可验证奖励与GRPO</span></a></li><li><a href="course/23.html"><b>23</b><span>多轮工具调用与信用分配</span></a></li></ol></details><details ><summary>数学伴学篇</summary><a class="group" href="math/index.html">数学伴学篇导读 ↗</a><ol><li><a href="math/01.html"><b>01</b><span>函数与变化</span></a></li><li><a href="math/02.html"><b>02</b><span>概率与决策</span></a></li><li><a href="math/03.html"><b>03</b><span>向量与矩阵</span></a></li><li><a href="math/04.html"><b>04</b><span>优化</span></a></li><li><a href="math/05.html"><b>05</b><span>信息与推断</span></a></li><li><a href="math/06.html"><b>06</b><span>动态系统</span></a></li><li><a href="math/07.html"><b>07</b><span>统计与证据</span></a></li><li><a href="math/08.html"><b>08</b><span>协调与博弈</span></a></li></ol></details><details ><summary>科研篇</summary><a class="group" href="research/index.html">科研篇导读 ↗</a><ol><li><a href="research/01.html"><b>01</b><span>从现象到可检验的假设</span></a></li><li><a href="research/02.html"><b>02</b><span>文献与问题定位</span></a></li><li><a href="research/03.html"><b>03</b><span>建模与可识别性</span></a></li><li><a href="research/04.html"><b>04</b><span>复现与基线选择</span></a></li><li><a href="research/05.html"><b>05</b><span>机制与消融</span></a></li><li><a href="research/06.html"><b>06</b><span>不确定性与泛化</span></a></li><li><a href="research/07.html"><b>07</b><span>从现象到算法</span></a></li><li><a href="research/08.html"><b>08</b><span>从算法到系统证据</span></a></li><li><a href="research/09.html"><b>09</b><span>独立复核与写作</span></a></li></ol></details></nav></aside>
+    <main id="main" class="chapter" data-page="basics.html" data-label="原书阅读入口"><div class="crumb"><button type="button" id="open" aria-controls="panel" aria-expanded="false">☰ 目录</button><a href="index.html#book">四篇目录</a>　/　阅读资料</div>
+    <h1>原书阅读入口</h1><div class="quick"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/PREREQUISITES.md">查看源文件 ↗</a><a href="run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a></div>
+    <article><p><a href="https://hrl.boyuai.com/" rel="noopener noreferrer">《动手学强化学习》主页</a> · <a href="index.html">返回实验教材</a></p>
+<ul>
+<li><a href="https://hrl.boyuai.com/chapter/1/%E5%88%9D%E6%8E%A2%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" rel="noopener noreferrer">第1章 · 初探强化学习</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/1/%E5%A4%9A%E8%87%82%E8%80%81%E8%99%8E%E6%9C%BA/" rel="noopener noreferrer">第2章 · 多臂老虎机问题</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/1/%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E5%86%B3%E7%AD%96%E8%BF%87%E7%A8%8B/" rel="noopener noreferrer">第3章 · 马尔可夫决策过程</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/1/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E7%AE%97%E6%B3%95/" rel="noopener noreferrer">第4章 · 动态规划算法</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/1/%E6%97%B6%E5%BA%8F%E5%B7%AE%E5%88%86%E7%AE%97%E6%B3%95/" rel="noopener noreferrer">第5章 · 时序差分算法</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/1/dyna-q%E7%AE%97%E6%B3%95/" rel="noopener noreferrer">第6章 · Dyna-Q算法</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/2/dqn%E7%AE%97%E6%B3%95/" rel="noopener noreferrer">第7章 · DQN算法</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/2/dqn%E6%94%B9%E8%BF%9B%E7%AE%97%E6%B3%95/" rel="noopener noreferrer">第8章 · DQN改进算法</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/2/%E7%AD%96%E7%95%A5%E6%A2%AF%E5%BA%A6%E7%AE%97%E6%B3%95/" rel="noopener noreferrer">第9章 · 策略梯度算法</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/2/actor-critic%E7%AE%97%E6%B3%95/" rel="noopener noreferrer">第10章 · Actor-Critic算法</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/2/trpo%E7%AE%97%E6%B3%95/" rel="noopener noreferrer">第11章 · TRPO算法</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/2/ppo%E7%AE%97%E6%B3%95/" rel="noopener noreferrer">第12章 · PPO算法</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/2/ddpg%E7%AE%97%E6%B3%95/" rel="noopener noreferrer">第13章 · DDPG算法</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/2/sac%E7%AE%97%E6%B3%95/" rel="noopener noreferrer">第14章 · SAC算法</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/3/%E6%A8%A1%E4%BB%BF%E5%AD%A6%E4%B9%A0/" rel="noopener noreferrer">第15章 · 模仿学习</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/3/%E6%A8%A1%E5%9E%8B%E9%A2%84%E6%B5%8B%E6%8E%A7%E5%88%B6/" rel="noopener noreferrer">第16章 · 模型预测控制</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/3/%E5%9F%BA%E4%BA%8E%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%AD%96%E7%95%A5%E4%BC%98%E5%8C%96/" rel="noopener noreferrer">第17章 · 基于模型的策略优化</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/3/%E7%A6%BB%E7%BA%BF%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" rel="noopener noreferrer">第18章 · 离线强化学习</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/3/%E7%9B%AE%E6%A0%87%E5%AF%BC%E5%90%91%E7%9A%84%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" rel="noopener noreferrer">第19章 · 目标导向的强化学习</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/3/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%85%A5%E9%97%A8/" rel="noopener noreferrer">第20章 · 多智能体强化学习入门</a></li>
+<li><a href="https://hrl.boyuai.com/chapter/3/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E8%BF%9B%E9%98%B6/" rel="noopener noreferrer">第21章 · 多智能体强化学习进阶</a></li>
+</ul>
+</article>
+    <nav class="pager" aria-label="翻页"></nav></main>
+    <aside class="toc"><nav aria-label="本页内容"></nav><div class="tools"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/PREREQUISITES.md">查看源文件 ↗</a><a href="run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a><a href="#main">回页首 ↑</a></div></aside></div>
+<footer><div><span>强化学习决策实验室　v0.2.0</span>
+<nav aria-label="更多资料"><a href="basics.html">前置知识</a><a href="run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版</a>
+<a href="sources.html">资料来源</a><a href="license.html">许可</a>
+<a href="LICENSES/KaTeX-MIT.txt">KaTeX</a><a href="contribute.html">勘误</a></nav></div></footer>
+<dialog id="search" aria-label="查找章节"><form method="dialog"><input type="search" placeholder="搜索标题、问题或算法名" autocomplete="off" aria-label="查找章节" id="query"><button>关闭</button></form>
+<div class="match" aria-live="polite"></div><div class="matches"></div></dialog>
+<dialog id="zoom" aria-label="放大图像"><form method="dialog"><button>关闭</button></form><img alt=""></dialog>
+</body></html>

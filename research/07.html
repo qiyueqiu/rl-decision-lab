@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hans" data-base="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科研篇 · 第 7 章　从现象到算法 · 强化学习决策实验室</title><meta name="theme-color" content="#fbfcfa">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex.min.css">
+<link rel="stylesheet" href="../assets/reader.css"><script defer src="../assets/index.js"></script><script defer src="../assets/reader.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitebar"><div>
+<a class="brand" href="../index.html"><img src="../assets/mark.svg" width="35" height="35" alt="">强化学习决策实验室</a>
+<nav aria-label="主导航"><a href="../index.html#book">四篇目录</a><a href="../plan.html">学习计划</a>
+<a href="../trial.html">试读题</a><a href="../projects/实验场.html">实验场</a></nav>
+<button type="button" class="find" id="find" aria-label="查找章节"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>查找章节</span><kbd>Ctrl K</kbd></button>
+<a class="source" href="https://github.com/qiyueqiu/rl-decision-lab">GitHub ↗</a>
+</div><div id="progress"></div></header>
+<div class="reading"><button id="veil" type="button" aria-label="关闭章节目录" hidden></button><aside class="panel" id="panel"><div class="handle">篇章目录<button type="button" id="shut">收起</button></div><nav class="tree" aria-label="篇章目录"><details ><summary>项目篇</summary><a class="group" href="../projects/index.html">项目篇导读 ↗</a><ol><li><a href="../projects/01.html"><b>01</b><span>火箭着陆</span></a></li><li><a href="../projects/02.html"><b>02</b><span>弯道赛车</span></a></li><li><a href="../projects/03.html"><b>03</b><span>会变化的迷宫</span></a></li><li><a href="../projects/04.html"><b>04</b><span>双人传球</span></a></li><li><a href="../projects/05.html"><b>05</b><span>工具寻宝</span></a></li><li><a href="../projects/06.html"><b>06</b><span>桌面绕障</span></a></li><li><a href="../projects/07.html"><b>07</b><span>共享单车调度</span></a></li><li><a href="../projects/08.html"><b>08</b><span>修复小程序</span></a></li><li><a href="../projects/09.html"><b>09</b><span>微型交通城</span></a></li><li><a href="../projects/10.html"><b>10</b><span>多机器人探险</span></a></li></ol></details><details ><summary>进阶篇</summary><a class="group" href="../course/index.html">进阶篇导读 ↗</a><ol><li><a href="../course/01.html"><b>01</b><span>优先经验回放</span></a></li><li><a href="../course/02.html"><b>02</b><span>回报分布与C51算法</span></a></li><li><a href="../course/03.html"><b>03</b><span>分位数回归与QR-DQN算法</span></a></li><li><a href="../course/04.html"><b>04</b><span>噪声网络与Rainbow算法</span></a></li><li><a href="../course/05.html"><b>05</b><span>TD3算法</span></a></li><li><a href="../course/06.html"><b>06</b><span>截断分位数评论家TQC</span></a></li><li><a href="../course/07.html"><b>07</b><span>随机集成双重Q学习REDQ</span></a></li><li><a href="../course/08.html"><b>08</b><span>隐式Q学习IQL</span></a></li><li><a href="../course/09.html"><b>09</b><span>决策Transformer</span></a></li><li><a href="../course/10.html"><b>10</b><span>扩散策略</span></a></li><li><a href="../course/11.html"><b>11</b><span>流匹配与Flow-Q学习</span></a></li><li><a href="../course/12.html"><b>12</b><span>部分可观测决策与DRQN</span></a></li><li><a href="../course/13.html"><b>13</b><span>循环状态空间模型与DreamerV3</span></a></li><li><a href="../course/14.html"><b>14</b><span>潜在空间规划与TD-MPC2</span></a></li><li><a href="../course/15.html"><b>15</b><span>随机网络蒸馏RND</span></a></li><li><a href="../course/16.html"><b>16</b><span>无监督技能发现DIAYN</span></a></li><li><a href="../course/17.html"><b>17</b><span>时间抽象与分层强化学习</span></a></li><li><a href="../course/18.html"><b>18</b><span>价值分解与QMIX</span></a></li><li><a href="../course/19.html"><b>19</b><span>MAPPO与集中式价值函数</span></a></li><li><a href="../course/20.html"><b>20</b><span>偏好学习与RLHF</span></a></li><li><a href="../course/21.html"><b>21</b><span>直接偏好优化DPO</span></a></li><li><a href="../course/22.html"><b>22</b><span>可验证奖励与GRPO</span></a></li><li><a href="../course/23.html"><b>23</b><span>多轮工具调用与信用分配</span></a></li></ol></details><details ><summary>数学伴学篇</summary><a class="group" href="../math/index.html">数学伴学篇导读 ↗</a><ol><li><a href="../math/01.html"><b>01</b><span>函数与变化</span></a></li><li><a href="../math/02.html"><b>02</b><span>概率与决策</span></a></li><li><a href="../math/03.html"><b>03</b><span>向量与矩阵</span></a></li><li><a href="../math/04.html"><b>04</b><span>优化</span></a></li><li><a href="../math/05.html"><b>05</b><span>信息与推断</span></a></li><li><a href="../math/06.html"><b>06</b><span>动态系统</span></a></li><li><a href="../math/07.html"><b>07</b><span>统计与证据</span></a></li><li><a href="../math/08.html"><b>08</b><span>协调与博弈</span></a></li></ol></details><details open><summary>科研篇</summary><a class="group" href="../research/index.html">科研篇导读 ↗</a><ol><li><a href="../research/01.html"><b>01</b><span>从现象到可检验的假设</span></a></li><li><a href="../research/02.html"><b>02</b><span>文献与问题定位</span></a></li><li><a href="../research/03.html"><b>03</b><span>建模与可识别性</span></a></li><li><a href="../research/04.html"><b>04</b><span>复现与基线选择</span></a></li><li><a href="../research/05.html"><b>05</b><span>机制与消融</span></a></li><li><a href="../research/06.html"><b>06</b><span>不确定性与泛化</span></a></li><li><a href="../research/07.html" aria-current="page"><b>07</b><span>从现象到算法</span></a></li><li><a href="../research/08.html"><b>08</b><span>从算法到系统证据</span></a></li><li><a href="../research/09.html"><b>09</b><span>独立复核与写作</span></a></li></ol></details></nav></aside>
+    <main id="main" class="chapter" data-page="research/07.html" data-label="科研篇 · 第 7 章　从现象到算法"><div class="crumb"><button type="button" id="open" aria-controls="panel" aria-expanded="false">☰ 目录</button><a href="index.html">科研篇</a>　/　第 07 章</div>
+    <h1>从现象到算法</h1><p class="question">同样六次机会，应该把探测安排在哪些时刻？</p><div class="quick"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/research/%E7%AC%AC7%E7%AB%A0-%E4%BB%8E%E7%8E%B0%E8%B1%A1%E5%88%B0%E7%AE%97%E6%B3%95.ipynb">查看 Notebook ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a></div>
+    <article>
+<h2 id="71-从一串浪费的请求开始">7.1 从一串浪费的请求开始</h2>
+<p>服务 B 恢复前，每次探测都比走 A 多花 5。恢复后，每等一步又多花 3。公开的维护通知预计在第 40 至 69 步恢复，但可能提前、推迟，或到最后仍未修好。怎样安排有限的探测机会？先说出一条规则和它可能吃亏的情形。</p>
+<p>不用先想算法名。假设按固定间隔试探，前 40 步大多没有新消息，哪几次探测最想挪走？每局 120 步，时刻从 0 开始。你可以先给出<strong>六个</strong>愿意尝试的时刻，恢复后就停止探测。行动时拿不到真正的恢复时刻。先说一个你最需要它赢的条件，再说一个足以让你放弃它的反例。</p>
+<section class="example"><details class="code"><summary>代码 1<span>Python · 18 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">IPython.core.error</span><span class="w"> </span><span class="kn">import</span> <span class="n">StdinNotImplementedError</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">proposed_times</span><span class="p">():</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"六个不同时刻，用空格分开，回车使用示范日历 "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">text</span><span class="p">:</span>
+            <span class="n">times</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span><span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"，"</span><span class="p">,</span><span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span><span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())))</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">times</span><span class="p">))</span><span class="o">==</span><span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)</span><span class="o">==</span><span class="mi">6</span> <span class="ow">and</span> <span class="mi">0</span><span class="o">&lt;=</span><span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">and</span> <span class="n">times</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">&lt;</span><span class="mi">120</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">times</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"需要六个不同的整数，范围 0 至 119，先用示范。"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"请输入整数，先用示范。"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">EOFError</span><span class="p">,</span><span class="n">StdinNotImplementedError</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+<span class="n">my_times</span> <span class="o">=</span> <span class="n">proposed_times</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">my_times</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"已在查看结果之前固定本轮日历。"</span><span class="p">)</span>
+</code></pre></details>
+</section>
+<p>你可以保留自己的想法，先看别人怎样从同一个现象出发。第 7.5 节会回到刚才的六次机会。</p>
+<h2 id="72-把直觉变成可运行的规则">7.2 把直觉变成可运行的规则</h2>
+<p>每局 120 次请求，A 耗时 4，B 从 9 变到 1。一次低耗时就能确认恢复。以每一时刻都知道真实快慢的策略作计分参照。先考察一种随时间改变间隔的规则。若本次试探在公开的窗口 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>40</mn><mo separator="true">,</mo><mn>70</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[40,70)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">40</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">70</span><span class="mclose">)</span></span></span></span> 内，下次采用短间隔，否则采用长间隔。进入窗口时额外对齐一次第 40 步，下面单独检查这项先验的贡献。任何方法都看不到真正恢复时刻。</p>
+<section class="example"><details class="code"><summary>代码 2<span>Python · 34 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'figure.figsize'</span><span class="p">:</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">),</span> <span class="s1">'axes.grid'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                     <span class="s1">'grid.alpha'</span><span class="p">:</span> <span class="mf">.22</span><span class="p">,</span> <span class="s1">'figure.constrained_layout.use'</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.core.error</span><span class="w"> </span><span class="kn">import</span> <span class="n">StdinNotImplementedError</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">choose</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">default</span><span class="p">,</span> <span class="n">options</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s1">（回车取 </span><span class="si">{</span><span class="n">default</span><span class="si">}</span><span class="s1">）'</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">options</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">value</span>
+        <span class="k">if</span> <span class="n">value</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'超出选项，采用默认值'</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">EOFError</span><span class="p">,</span> <span class="n">StdinNotImplementedError</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">default</span>
+
+<span class="n">short</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">choose</span><span class="p">(</span><span class="s2">"窗口内的间隔选 2、4、8"</span><span class="p">,</span><span class="s2">"4"</span><span class="p">,[</span><span class="s2">"2"</span><span class="p">,</span><span class="s2">"4"</span><span class="p">,</span><span class="s2">"8"</span><span class="p">]))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">change</span><span class="p">,</span><span class="n">inside</span><span class="p">,</span><span class="n">outside</span><span class="p">):</span>
+    <span class="n">due</span><span class="p">,</span> <span class="n">known</span><span class="p">,</span> <span class="n">waste</span><span class="p">,</span> <span class="n">probes</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span><span class="kc">False</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="mi">120</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">120</span><span class="p">):</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="mi">9</span> <span class="k">if</span> <span class="n">t</span><span class="o">&lt;</span><span class="n">change</span> <span class="k">else</span> <span class="mi">1</span>
+        <span class="n">probe</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">known</span> <span class="ow">and</span> <span class="n">t</span><span class="o">&gt;=</span><span class="n">due</span>
+        <span class="n">use_b</span> <span class="o">=</span> <span class="n">known</span> <span class="ow">or</span> <span class="n">probe</span>
+        <span class="k">if</span> <span class="n">probe</span><span class="p">:</span>
+            <span class="n">probes</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">b</span><span class="o">==</span><span class="mi">1</span><span class="p">:</span>
+                <span class="n">known</span><span class="p">,</span> <span class="n">first</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span><span class="n">t</span>
+            <span class="n">step</span> <span class="o">=</span> <span class="n">inside</span> <span class="k">if</span> <span class="mi">40</span><span class="o">&lt;=</span><span class="n">t</span><span class="o">&lt;</span><span class="mi">70</span> <span class="k">else</span> <span class="n">outside</span>
+            <span class="n">due</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">t</span><span class="o">+</span><span class="n">step</span><span class="p">,</span><span class="mi">40</span><span class="p">)</span> <span class="k">if</span> <span class="n">t</span><span class="o">&lt;</span><span class="mi">40</span> <span class="ow">and</span> <span class="n">inside</span><span class="o">!=</span><span class="n">outside</span> <span class="k">else</span> <span class="n">t</span><span class="o">+</span><span class="n">step</span>
+        <span class="n">waste</span> <span class="o">+=</span> <span class="p">(</span><span class="n">b</span> <span class="k">if</span> <span class="n">use_b</span> <span class="k">else</span> <span class="mi">4</span><span class="p">)</span><span class="o">-</span><span class="nb">min</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">waste</span><span class="p">,</span><span class="n">probes</span><span class="p">,</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">first</span><span class="o">-</span><span class="nb">min</span><span class="p">(</span><span class="n">change</span><span class="p">,</span><span class="mi">120</span><span class="p">))</span>
+</code></pre></details>
+</section>
+<h2 id="73-让简单对照也有选择机会">7.3 让简单对照也有选择机会</h2>
+<p>在开发集上从 1 到 30 选出平均额外耗时最低的固定间隔。再固定该规则，比较新方法。把 40 作为额外探测时刻，也是一种先验，所以还需给对照一次使用同样信息的机会。第三种策略在窗口前完全不探测，从第 40 步开始按固定间隔重试。</p>
+<section class="example"><details class="code" open=""><summary>代码 3<span>Python · 15 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="n">dev</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">42</span><span class="p">,</span><span class="mi">70</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span><span class="o">+</span><span class="p">[</span><span class="mi">120</span><span class="p">,</span><span class="mi">120</span><span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">wait_until</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">d</span><span class="p">):</span>
+    <span class="c1"># 前 40 步只走 A，延迟损失仍计入总成本</span>
+    <span class="n">times</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span><span class="mi">120</span><span class="p">,</span><span class="n">d</span><span class="p">))</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span> <span class="k">if</span> <span class="n">t</span><span class="o">&gt;=</span><span class="n">c</span><span class="p">),</span><span class="mi">120</span><span class="p">)</span>
+    <span class="n">bad</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span><span class="o">&lt;</span><span class="n">c</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">5</span><span class="o">*</span><span class="n">bad</span><span class="o">+</span><span class="mi">3</span><span class="o">*</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">found</span><span class="o">-</span><span class="n">c</span><span class="p">),</span><span class="n">bad</span><span class="o">+</span><span class="nb">int</span><span class="p">(</span><span class="n">found</span><span class="o">&lt;</span><span class="mi">120</span><span class="p">),</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">found</span><span class="o">-</span><span class="n">c</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tune</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">31</span><span class="p">),</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">fn</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">d</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">dev</span><span class="p">]))</span>
+<span class="n">base</span> <span class="o">=</span> <span class="n">tune</span><span class="p">(</span><span class="k">lambda</span> <span class="n">c</span><span class="p">,</span><span class="n">d</span><span class="p">:</span><span class="n">evaluate</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">d</span><span class="p">))</span>
+<span class="n">wait</span> <span class="o">=</span> <span class="n">tune</span><span class="p">(</span><span class="n">wait_until</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"固定间隔、窗口起始后间隔"</span><span class="p">,</span><span class="n">base</span><span class="p">,</span><span class="n">wait</span><span class="p">)</span>
+<span class="n">methods</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Periodic"</span><span class="p">:</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span><span class="n">evaluate</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">base</span><span class="p">,</span><span class="n">base</span><span class="p">),</span>
+           <span class="s2">"Window"</span><span class="p">:</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span><span class="n">evaluate</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">short</span><span class="p">,</span><span class="mi">24</span><span class="p">),</span>
+           <span class="s2">"Wait"</span><span class="p">:</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span><span class="n">wait_until</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">wait</span><span class="p">)}</span>
+</code></pre></details>
+<pre class="result" tabindex="0">固定间隔、窗口起始后间隔 24 10</pre>
+</section>
+<h2 id="74-故意让假设失败">7.4 故意让假设失败</h2>
+<p>下面逐一枚举恢复时刻，120 表示观察期内没有恢复。先看开发范围附近，再看意外提前和长期未恢复。图里每条锯齿的右边发生了什么？</p>
+<section class="example"><details class="code" open=""><summary>代码 4<span>Python · 10 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">for</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">fn</span><span class="p">),</span><span class="n">ls</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">methods</span><span class="o">.</span><span class="n">items</span><span class="p">(),[</span><span class="s2">"-"</span><span class="p">,</span><span class="s2">"--"</span><span class="p">,</span><span class="s2">":"</span><span class="p">]):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">fn</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">121</span><span class="p">)])</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rows</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span><span class="n">ls</span><span class="o">=</span><span class="n">ls</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="s2">"窗口内平均成本、探测数、发现延迟"</span><span class="p">,</span><span class="n">rows</span><span class="p">[</span><span class="mi">40</span><span class="p">:</span><span class="mi">70</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+          <span class="s2">"提前恢复时平均成本"</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">rows</span><span class="p">[:</span><span class="mi">30</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span><span class="mi">70</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="s2">"grey"</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="mf">.12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Recovery step (120 = never)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Excess cost"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></details>
+<pre class="result" tabindex="0">Periodic 窗口内平均成本、探测数、发现延迟 [44.4  3.7 10.3] 提前恢复时平均成本 43.77
+Window 窗口内平均成本、探测数、发现延迟 [34.5  7.   1.5] 提前恢复时平均成本 39.77
+Wait 窗口内平均成本、探测数、发现延迟 [23.   2.9  4.5] 提前恢复时平均成本 76.5</pre>
+<button aria-label="放大图像" class="picture" type="button"><img alt="科研篇 · 7 从现象到算法，第 4 个代码单元的运行图" loading="lazy" src="../assets/figures/7d2c928d82487fd25de1.png"/></button>
+</section>
+<h2 id="75-六次机会怎样分配">7.5 六次机会怎样分配</h2>
+<p>上面的三种规则实际会试探不同次数。现在把最大尝试次数统一为六次，观察到恢复后就改用 B。一次正常请求只选一个服务。没有新消息时，除去事先约定的时刻，一律走 A。比较这三张日历。</p>
+<ol>
+<li>在全部 120 步内等距尝试。</li>
+<li>从维护窗口开始等距尝试。只用前面的开发任务选择固定间隔，给它和候选同样的窗口消息。</li>
+<li>采用第 7.1 节给出的日历。若没有输入，就看一张把两次尝试移到窗口外的示范。</li>
+</ol>
+<p>先想一个失败样例。某个探测被你移走的下一步，B 恰好恢复。如果下一次探测还很远，省下的开销能否抵消这段等待？</p>
+<section class="example"><details class="code"><summary>代码 5<span>Python · 20 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">measured</span><span class="p">(</span><span class="n">schedule</span><span class="p">,</span><span class="n">c</span><span class="p">):</span>
+    <span class="c1"># 仅评估器知道 c。日历只决定未发现恢复时的探测时刻。</span>
+    <span class="n">trials</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">total</span><span class="p">,</span><span class="n">known</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span><span class="kc">False</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">120</span><span class="p">):</span>
+        <span class="n">use_b</span> <span class="o">=</span> <span class="n">known</span> <span class="ow">or</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">schedule</span>
+        <span class="n">observation</span> <span class="o">=</span> <span class="p">(</span><span class="mi">9</span> <span class="k">if</span> <span class="n">t</span><span class="o">&lt;</span><span class="n">c</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">use_b</span> <span class="k">else</span> <span class="mi">4</span>
+        <span class="k">if</span> <span class="n">use_b</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">known</span><span class="p">:</span>
+            <span class="n">trials</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+            <span class="n">known</span> <span class="o">=</span> <span class="n">observation</span><span class="o">==</span><span class="mi">1</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">observation</span> <span class="o">-</span> <span class="p">(</span><span class="mi">4</span> <span class="k">if</span> <span class="n">t</span><span class="o">&lt;</span><span class="n">c</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">total</span><span class="p">,</span><span class="n">trials</span>
+
+<span class="n">uniform</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">120</span><span class="p">,</span><span class="mi">20</span><span class="p">))</span>
+<span class="n">alternatives</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="mi">40</span><span class="o">+</span><span class="n">d</span><span class="o">*</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">16</span><span class="p">)]</span>
+<span class="n">simple</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">alternatives</span><span class="p">,</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span><span class="nb">sum</span><span class="p">(</span><span class="n">measured</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">c</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">dev</span><span class="p">))</span>
+<span class="n">proposed</span> <span class="o">=</span> <span class="n">my_times</span> <span class="k">if</span> <span class="n">my_times</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="mi">40</span><span class="p">,</span><span class="mi">48</span><span class="p">,</span><span class="mi">56</span><span class="p">,</span><span class="mi">64</span><span class="p">,</span><span class="mi">96</span><span class="p">)</span>
+<span class="n">calendars</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"均匀"</span><span class="p">:</span><span class="n">uniform</span><span class="p">,</span><span class="s2">"窗口等距"</span><span class="p">:</span><span class="n">simple</span><span class="p">,</span><span class="s2">"自己的日历"</span> <span class="k">if</span> <span class="n">my_times</span> <span class="k">else</span> <span class="s2">"示范"</span><span class="p">:</span><span class="n">proposed</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">dates</span> <span class="ow">in</span> <span class="n">calendars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">dates</span><span class="p">,</span><span class="s2">"第 43 步修复时的损失与实际尝试"</span><span class="p">,</span><span class="n">measured</span><span class="p">(</span><span class="n">dates</span><span class="p">,</span><span class="mi">43</span><span class="p">))</span>
+</code></pre></details>
+<pre class="result" tabindex="0">均匀 (0, 20, 40, 60, 80, 100) 第 43 步修复时的损失与实际尝试 (66, [0, 20, 40, 60])
+窗口等距 (40, 46, 52, 58, 64, 70) 第 43 步修复时的损失与实际尝试 (14, [40, 46])
+示范 (20, 40, 48, 56, 64, 96) 第 43 步修复时的损失与实际尝试 (25, [20, 40, 48])</pre>
+</section>
+<p>在相同的允许次数下，有的日历提前发现恢复而省掉后续探测。区分最大预算与实际消耗以后，再看每种方法最不愿遇到的恢复时刻。下面的遍历是对设计假设的压力检查，包含开发用过的条件。</p>
+<section class="example"><details class="code" open=""><summary>代码 6<span>Python · 13 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">scan</span><span class="p">(</span><span class="n">schedule</span><span class="p">):</span>
+    <span class="n">trials</span> <span class="o">=</span> <span class="p">[</span><span class="n">measured</span><span class="p">(</span><span class="n">schedule</span><span class="p">,</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">121</span><span class="p">)]</span>
+    <span class="k">assert</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span><span class="n">t</span> <span class="ow">in</span> <span class="n">trials</span><span class="p">)</span><span class="o">&lt;=</span><span class="mi">6</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">cost</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">))</span> <span class="k">for</span> <span class="n">cost</span><span class="p">,</span><span class="n">t</span> <span class="ow">in</span> <span class="n">trials</span><span class="p">])</span>
+
+<span class="n">reference</span> <span class="o">=</span> <span class="n">scan</span><span class="p">(</span><span class="n">simple</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">dates</span> <span class="ow">in</span> <span class="n">calendars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">observed</span> <span class="o">=</span> <span class="n">scan</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span>
+    <span class="n">benefit</span> <span class="o">=</span> <span class="n">reference</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">observed</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">bad</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">benefit</span><span class="o">.</span><span class="n">argmin</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="s2">"窗口内平均损失、实际探测次数"</span><span class="p">,</span><span class="n">observed</span><span class="p">[</span><span class="mi">40</span><span class="p">:</span><span class="mi">70</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+          <span class="s2">"相对窗口等距最小节省"</span><span class="p">,</span><span class="n">benefit</span><span class="p">[</span><span class="n">bad</span><span class="p">],</span><span class="s2">"对应恢复时刻"</span><span class="p">,</span><span class="n">bad</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"这时的探测记录"</span><span class="p">,</span><span class="n">measured</span><span class="p">(</span><span class="n">dates</span><span class="p">,</span><span class="n">bad</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"参照"</span><span class="p">,</span><span class="n">measured</span><span class="p">(</span><span class="n">simple</span><span class="p">,</span><span class="n">bad</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+</code></pre></details>
+<pre class="result" tabindex="0">均匀 窗口内平均损失、实际探测次数 [48.83  4.27] 相对窗口等距最小节省 -52 对应恢复时刻 41
+这时的探测记录 [0, 20, 40, 60] 参照 [40, 46]
+窗口等距 窗口内平均损失、实际探测次数 [21.67  3.83] 相对窗口等距最小节省 0 对应恢复时刻 0
+这时的探测记录 [40] 参照 [40]
+示范 窗口内平均损失、实际探测次数 [39.23  4.27] 相对窗口等距最小节省 -78 对应恢复时刻 65
+这时的探测记录 [20, 40, 48, 56, 64, 96] 参照 [40, 46, 52, 58, 64, 70]</pre>
+</section>
+<p>示范中 B 在第 65 步恢复，刚好错过第 64 步的一次尝试。下一次等到 96，对照却在 70 就发现了。两组失败探测数相同，差值来自多等的 26 步。若换成自己的日历，先核对两边的失败次数和等待时间。如果你仍想修改日历，先指出一次最想避免的损失。提前一次试探减少了哪些恢复时刻下的等待，又新增了几次失败探测？若知道恢复必然在某一天的某个区间，最强对照也应得到同一消息。若这一消息只能靠额外日志取得，就要把取得它的费用算进去。</p>
+<p>和<a href="02.html">第 2 章的变化检测</a>比较。本例中检测一次必定正确，改变的是信息获取的时机。仅凭胜过这几种日历不足以主张提出了新的探测算法。</p>
+<h2 id="76-审读练习只剩多少改进空间">7.6 审读练习　只剩多少改进空间</h2>
+<blockquote>
+<p>候选方案比均匀探测省钱，值得让团队再花一个月优化它。</p>
+</blockquote>
+<p>假设团队每局还要多付 24 个耗时单位的维护成本。目标仅限于恢复时刻为 40 到 69 的等权平均成本。你希望先知道哪一个上界，才决定是否继续？不必先发明更好的算法。</p>
+<p>如果有一个评估者知道真实恢复时刻，能够每步都选更快的服务，它的额外耗时就是零。任何没有这条消息的方案都不可能比零更低。这给出了相对于一个指定参照方案，最多还能省下的<strong>毛收益</strong>。它可能高估能实现的改进，因为评估者拥有特权信息。</p>
+<section class="example"><details class="code" open=""><summary>代码 7<span>Python · 12 行</span></summary>
+<button class="copy" type="button">复制</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">average_waste</span><span class="p">(</span><span class="n">schedule</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">measured</span><span class="p">(</span><span class="n">schedule</span><span class="p">,</span><span class="n">c</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span><span class="mi">70</span><span class="p">)])</span>
+
+<span class="n">strong_cost</span> <span class="o">=</span> <span class="n">average_waste</span><span class="p">(</span><span class="n">simple</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">baseline</span> <span class="ow">in</span> <span class="p">(</span><span class="n">uniform</span><span class="p">,</span><span class="n">simple</span><span class="p">):</span>
+    <span class="n">room</span> <span class="o">=</span> <span class="n">average_waste</span><span class="p">(</span><span class="n">baseline</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"参照"</span><span class="p">,</span><span class="n">baseline</span><span class="p">,</span><span class="s2">"毛收益上界"</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">room</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span>
+          <span class="s2">"额外维护费为 24 时净收益上界"</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">room</span><span class="o">-</span><span class="mi">24</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">fee</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">24</span><span class="p">):</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="n">strong_cost</span><span class="o">-</span><span class="n">average_waste</span><span class="p">(</span><span class="n">proposed</span><span class="p">)</span><span class="o">-</span><span class="n">fee</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"维护费"</span><span class="p">,</span><span class="n">fee</span><span class="p">,</span><span class="s2">"当前提案对窗口等距的净节省"</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">current</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span>
+          <span class="s2">"知道真实恢复时刻也最多能净省"</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">strong_cost</span><span class="o">-</span><span class="n">fee</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+</code></pre></details>
+<pre class="result" tabindex="0">参照 (0, 20, 40, 60, 80, 100) 毛收益上界 48.83 额外维护费为 24 时净收益上界 24.83
+参照 (40, 46, 52, 58, 64, 70) 毛收益上界 21.67 额外维护费为 24 时净收益上界 -2.33
+维护费 0 当前提案对窗口等距的净节省 -17.57 知道真实恢复时刻也最多能净省 21.67
+维护费 6 当前提案对窗口等距的净节省 -23.57 知道真实恢复时刻也最多能净省 15.67
+维护费 24 当前提案对窗口等距的净节省 -41.57 知道真实恢复时刻也最多能净省 -2.33</pre>
+</section>
+<details>
+<summary>什么时候该停止这条路线</summary>
+<p>同一项费用在不同参照下可能导致不同选择。若维护费固定为 24，窗口等距的平均额外耗时只有约 21.67，即使提前知道真实恢复时刻，也无法挣回费用。若费用只有 6，上界为正，只能说明这个理由不足以叫停，仍须检验什么办法能实现收益。</p>
+<p>实际选题还可能以解释失败机制、减少最坏风险或得到更简单的方法为目标。这些目标要重新指定评价量。这里的计算只回答给定范围内的平均净收益是否还有空间。</p>
+</details>
+<h3 id="再试一题两次试探">再试一题　两次试探</h3>
+<p>在第 0 至 5 步最多选两个时刻检查一台机器。它在第 1 步或第 4 步开始恢复，此后一直可用。查到恢复就停止。若目标是尽早发现，怎么安排？若一次检查要花 10 分，每晚发现一步只损失 1 分，两种恢复时刻等可能且必须查到呢？</p>
+<details>
+<summary>想好以后再核对</summary>
+<p>只看等待，选第 1 和第 4 步，两种情况都无需等。计费后可以只在第 4 步查一次，平均成本 11.5，早晚各查一次平均要 15。只要第一次检查早于第 4 步，晚恢复时至少需要第二次检查。若题目要求实际必须做满两次，费用就不再有这种差异。</p>
+</details>
+<h2 id="77-小结">7.7 小结</h2>
+<p>默认设置下，窗口内的平均额外耗时从周期规则的 44.4 降到 34.5，但简单等待只花 23。刚好错过一次试探，要多等一个间隔。已知维护窗口时，“先等再试”就是有力的简单对照。三种方法每个请求都只需常数时间和常数个计数器，实际探测次数仍有区别。固定间隔没用上窗口，另外两种方法用了。窗口策略若只赢第一种，就还不能归功于动态改变频率。</p>
+<p>这是一项构造改法的练习。枚举图已用于解释结果，不能事后挑出有利区段宣称验证成功。下一步先问真实维护窗口是否可用，并在独立时间段检查它的误差。若探测本身会改变后续耗时，还要换模型。</p>
+</article>
+    <nav class="pager" aria-label="翻页"><a href="../research/06.html"><span>上一章</span>不确定性与泛化</a><a href="../research/08.html"><span>下一章</span>从算法到系统证据</a></nav></main>
+    <aside class="toc"><nav aria-label="本页内容"><strong>本页内容</strong><a href="#71-从一串浪费的请求开始">7.1 从一串浪费的请求开始</a><a href="#72-把直觉变成可运行的规则">7.2 把直觉变成可运行的规则</a><a href="#73-让简单对照也有选择机会">7.3 让简单对照也有选择机会</a><a href="#74-故意让假设失败">7.4 故意让假设失败</a><a href="#75-六次机会怎样分配">7.5 六次机会怎样分配</a><a href="#76-审读练习只剩多少改进空间">7.6 审读练习　只剩多少改进空间</a><a href="#77-小结">7.7 小结</a></nav><div class="tools"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/research/%E7%AC%AC7%E7%AB%A0-%E4%BB%8E%E7%8E%B0%E8%B1%A1%E5%88%B0%E7%AE%97%E6%B3%95.ipynb">查看 Notebook ↗</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a><a href="#main">回页首 ↑</a></div></aside></div>
+<footer><div><span>强化学习决策实验室　v0.2.0</span>
+<nav aria-label="更多资料"><a href="../basics.html">前置知识</a><a href="../run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版</a>
+<a href="../sources.html">资料来源</a><a href="../license.html">许可</a>
+<a href="../LICENSES/KaTeX-MIT.txt">KaTeX</a><a href="../contribute.html">勘误</a></nav></div></footer>
+<dialog id="search" aria-label="查找章节"><form method="dialog"><input type="search" placeholder="搜索标题、问题或算法名" autocomplete="off" aria-label="查找章节" id="query"><button>关闭</button></form>
+<div class="match" aria-live="polite"></div><div class="matches"></div></dialog>
+<dialog id="zoom" aria-label="放大图像"><form method="dialog"><button>关闭</button></form><img alt=""></dialog>
+</body></html>

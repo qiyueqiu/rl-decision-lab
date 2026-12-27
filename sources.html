@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hans" data-base="">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>材料来源与复验 · 强化学习决策实验室</title><meta name="theme-color" content="#fbfcfa">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/reader.css"><script defer src="assets/index.js"></script><script defer src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitebar"><div>
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="35" height="35" alt="">强化学习决策实验室</a>
+<nav aria-label="主导航"><a href="index.html#book">四篇目录</a><a href="plan.html">学习计划</a>
+<a href="trial.html">试读题</a><a href="projects/实验场.html">实验场</a></nav>
+<button type="button" class="find" id="find" aria-label="查找章节"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>查找章节</span><kbd>Ctrl K</kbd></button>
+<a class="source" href="https://github.com/qiyueqiu/rl-decision-lab">GitHub ↗</a>
+</div><div id="progress"></div></header>
+<div class="reading"><button id="veil" type="button" aria-label="关闭章节目录" hidden></button><aside class="panel" id="panel"><div class="handle">篇章目录<button type="button" id="shut">收起</button></div><nav class="guide" aria-label="阅读资料"><a href="plan.html">学习计划</a><a href="trial.html">试读题</a><a href="basics.html">前置知识</a><a href="run.html">运行说明</a><a href="sources.html">资料来源</a><a href="versions.html">版本记录</a></nav><nav class="tree" aria-label="篇章目录"><details ><summary>项目篇</summary><a class="group" href="projects/index.html">项目篇导读 ↗</a><ol><li><a href="projects/01.html"><b>01</b><span>火箭着陆</span></a></li><li><a href="projects/02.html"><b>02</b><span>弯道赛车</span></a></li><li><a href="projects/03.html"><b>03</b><span>会变化的迷宫</span></a></li><li><a href="projects/04.html"><b>04</b><span>双人传球</span></a></li><li><a href="projects/05.html"><b>05</b><span>工具寻宝</span></a></li><li><a href="projects/06.html"><b>06</b><span>桌面绕障</span></a></li><li><a href="projects/07.html"><b>07</b><span>共享单车调度</span></a></li><li><a href="projects/08.html"><b>08</b><span>修复小程序</span></a></li><li><a href="projects/09.html"><b>09</b><span>微型交通城</span></a></li><li><a href="projects/10.html"><b>10</b><span>多机器人探险</span></a></li></ol></details><details ><summary>进阶篇</summary><a class="group" href="course/index.html">进阶篇导读 ↗</a><ol><li><a href="course/01.html"><b>01</b><span>优先经验回放</span></a></li><li><a href="course/02.html"><b>02</b><span>回报分布与C51算法</span></a></li><li><a href="course/03.html"><b>03</b><span>分位数回归与QR-DQN算法</span></a></li><li><a href="course/04.html"><b>04</b><span>噪声网络与Rainbow算法</span></a></li><li><a href="course/05.html"><b>05</b><span>TD3算法</span></a></li><li><a href="course/06.html"><b>06</b><span>截断分位数评论家TQC</span></a></li><li><a href="course/07.html"><b>07</b><span>随机集成双重Q学习REDQ</span></a></li><li><a href="course/08.html"><b>08</b><span>隐式Q学习IQL</span></a></li><li><a href="course/09.html"><b>09</b><span>决策Transformer</span></a></li><li><a href="course/10.html"><b>10</b><span>扩散策略</span></a></li><li><a href="course/11.html"><b>11</b><span>流匹配与Flow-Q学习</span></a></li><li><a href="course/12.html"><b>12</b><span>部分可观测决策与DRQN</span></a></li><li><a href="course/13.html"><b>13</b><span>循环状态空间模型与DreamerV3</span></a></li><li><a href="course/14.html"><b>14</b><span>潜在空间规划与TD-MPC2</span></a></li><li><a href="course/15.html"><b>15</b><span>随机网络蒸馏RND</span></a></li><li><a href="course/16.html"><b>16</b><span>无监督技能发现DIAYN</span></a></li><li><a href="course/17.html"><b>17</b><span>时间抽象与分层强化学习</span></a></li><li><a href="course/18.html"><b>18</b><span>价值分解与QMIX</span></a></li><li><a href="course/19.html"><b>19</b><span>MAPPO与集中式价值函数</span></a></li><li><a href="course/20.html"><b>20</b><span>偏好学习与RLHF</span></a></li><li><a href="course/21.html"><b>21</b><span>直接偏好优化DPO</span></a></li><li><a href="course/22.html"><b>22</b><span>可验证奖励与GRPO</span></a></li><li><a href="course/23.html"><b>23</b><span>多轮工具调用与信用分配</span></a></li></ol></details><details ><summary>数学伴学篇</summary><a class="group" href="math/index.html">数学伴学篇导读 ↗</a><ol><li><a href="math/01.html"><b>01</b><span>函数与变化</span></a></li><li><a href="math/02.html"><b>02</b><span>概率与决策</span></a></li><li><a href="math/03.html"><b>03</b><span>向量与矩阵</span></a></li><li><a href="math/04.html"><b>04</b><span>优化</span></a></li><li><a href="math/05.html"><b>05</b><span>信息与推断</span></a></li><li><a href="math/06.html"><b>06</b><span>动态系统</span></a></li><li><a href="math/07.html"><b>07</b><span>统计与证据</span></a></li><li><a href="math/08.html"><b>08</b><span>协调与博弈</span></a></li></ol></details><details ><summary>科研篇</summary><a class="group" href="research/index.html">科研篇导读 ↗</a><ol><li><a href="research/01.html"><b>01</b><span>从现象到可检验的假设</span></a></li><li><a href="research/02.html"><b>02</b><span>文献与问题定位</span></a></li><li><a href="research/03.html"><b>03</b><span>建模与可识别性</span></a></li><li><a href="research/04.html"><b>04</b><span>复现与基线选择</span></a></li><li><a href="research/05.html"><b>05</b><span>机制与消融</span></a></li><li><a href="research/06.html"><b>06</b><span>不确定性与泛化</span></a></li><li><a href="research/07.html"><b>07</b><span>从现象到算法</span></a></li><li><a href="research/08.html"><b>08</b><span>从算法到系统证据</span></a></li><li><a href="research/09.html"><b>09</b><span>独立复核与写作</span></a></li></ol></details></nav></aside>
+    <main id="main" class="chapter" data-page="sources.html" data-label="材料来源与复验"><div class="crumb"><button type="button" id="open" aria-controls="panel" aria-expanded="false">☰ 目录</button><a href="index.html#book">四篇目录</a>　/　阅读资料</div>
+    <h1>材料来源与复验</h1><div class="quick"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/SOURCES.md">查看源文件 ↗</a><a href="run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a></div>
+    <article><p>本项目是独立的强化学习实验教材。文中“原书”指张伟楠、沈键、俞勇的<a href="https://hrl.boyuai.com/" rel="noopener noreferrer">《动手学强化学习》</a>。感谢原作者与<a href="https://github.com/boyu-ai/Hands-on-RL" rel="noopener noreferrer">上游代码仓库</a>的贡献者。这里的练习、试读意见及实验结论由本项目负责。</p>
+<h2 id="哪些材料来自哪里">哪些材料来自哪里</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>材料</th>
+<th>来源及范围</th>
+<th>核对方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原书正文、原图、排版公式及课件</td>
+<td>请查阅<a href="https://hrl.boyuai.com/" rel="noopener noreferrer">原书网站</a>和<a href="https://hrl.boyuai.com/slides/" rel="noopener noreferrer">官方课件</a>。这些材料的使用条件应向相应权利人确认</td>
+<td>上游 README 单独说明了<a href="https://github.com/boyu-ai/Hands-on-RL/tree/4a151a4bfeafd3061c0e0ef59bece25ca8fb2bf8" rel="noopener noreferrer">代码版的用途</a></td>
+</tr>
+<tr>
+<td><a href="course/rl_pendulum.py">随书单摆</a></td>
+<td>以 <a href="https://github.com/openai/gym/blob/0.18.3/gym/envs/classic_control/pendulum.py" rel="noopener noreferrer">Gym 0.18.3 的单摆</a>和<a href="https://github.com/openai/gym/blob/0.18.3/gym/utils/seeding.py" rel="noopener noreferrer">初始随机流</a>为数值参照，改写为只依赖 NumPy 的教学模型。另见<a href="LICENSES/Gym-0.18.3.txt">许可</a></td>
+<td>对照初始观测、力矩裁剪、报酬、先更新角度再限速的时序以及每局 200 步的边界</td>
+</tr>
+<tr>
+<td><a href="research/pendulum/models.py">摆杆实验模型</a></td>
+<td>改自<a href="https://github.com/boyu-ai/Hands-on-RL/blob/4a151a4bfeafd3061c0e0ef59bece25ca8fb2bf8/%E7%AC%AC18%E7%AB%A0-%E7%A6%BB%E7%BA%BF%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.ipynb" rel="noopener noreferrer">上游第 18 章</a>中的 SAC 和 CQL 实现。提取成模块，显式绑定设备，允许调整均匀采样的范围与密度</td>
+<td>文件头有修改说明。上游代码的<a href="https://github.com/boyu-ai/Hands-on-RL/blob/4a151a4bfeafd3061c0e0ef59bece25ca8fb2bf8/LICENSE" rel="noopener noreferrer">许可文本</a>为 Apache-2.0。默认采用实际力矩密度。采集旧日志及 A、B、C 组显式复现上游的旧密度，D、E 组采用修正密度。比较时请读<a href="research/04.html">科研篇第 4 章</a></td>
+</tr>
+<tr>
+<td>论文、算法与论文中的数字</td>
+<td>各章在相关小节或参考文献中指向原始工作。<a href="research/02.html">科研篇第 2 章</a>取自 <a href="https://proceedings.mlr.press/v80/fujimoto18a/fujimoto18a.pdf#page=8" rel="noopener noreferrer">TD3 论文表 2</a>的几项数值只供练习复算差值</td>
+<td>区分论文报告、教学构造与本地重跑。引用原始研究结果时请直接引用原论文</td>
+</tr>
+<tr>
+<td>十个交互关卡、实时驾驶场、各章图与数值练习</td>
+<td>关卡在浏览器本地运行，图表可从对应单元格重新生成。练习中的服务、机器人与测试任务均为教学模型</td>
+<td>先看每项任务中能看到什么、何时决策、怎样计分。网页和同名 Notebook 可能采用不同的动作空间与时间尺度</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="复验记录">复验记录</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>生成方式与可复核范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="research/maze_results.csv">迷宫主实验</a>、<a href="research/maze_control.csv">对照</a>与<a href="research/maze_curves.png">曲线</a></td>
+<td>运行<a href="research/replication.html">动态迷宫实验</a>。主实验 240 条记录使用种子 10–29，四组对照 80 条记录使用种子 30–49。核对种子、条件、状态指纹和抵达次数，耗时随设备和负载变化。详见<a href="research/brief.html">短报告</a></td>
+</tr>
+<tr>
+<td><a href="research/pendulum/replay.npz">摆杆回放</a>、<a href="research/pendulum/pilot.csv">第一批评估</a>与<a href="research/pendulum/density.csv">订正后的对照</a></td>
+<td>从新目录用绝对路径调用<a href="research/pendulum/reproduce.py">复验脚本</a>，保留同目录模型和进阶篇的单摆模块。回放含 4,000 条仿真转移。保持采集日志不变。A、B、C 三组共 120 条，D、E 两组共 80 条。每组使用两个相同编号的训练种子，每次训练后在 20 个共同起点评估。数据只支持这次小预算对照</td>
+</tr>
+<tr>
+<td><a href="research/09.html">科研篇第 9 章</a>的下载材料</td>
+<td>在本地运行第 9.6–9.7 节，按选择的配置生成报告、121 行记录和复核说明。自由输入的判断不写进下载包。静态预览可直接读示例表格</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="如何引用一次结果">如何引用一次结果</h2>
+<p>引用教材中的实验时，写清篇名、章节、小节、所用版本或提交、配置和结果来源。重跑时另存输出，报告会改变结论的差异。若复用了上游代码，同时保留相应出处、修改说明和许可。本文只记录来源与复验范围，具体许可应查阅所用版本随附的许可文件。</p>
+<h2 id="选读试读和离线阅读">选读、试读和离线阅读</h2>
+<p><a href="course/index.html#从本章走到一篇新论文">前沿选读</a>标明本次选读日期，保留原始预印本链接。第 13 章的放置计数与第 22 章的分组概率都是教学构造，未复现相应论文的大规模机器人或语言模型训练。试读由智能体在教材和浏览器上完成，范围包括决策反例、交互和结果核对，未测量真人的学习增益。</p>
+<p>阅读版从各章保存的文字和图片生成。网页仅使用本地的样式、数学字体、已排版的公式和脚本，KaTeX 的许可与字体声明见<a href="license.html">许可说明</a>。交互入口共用项目篇的关卡和策略，试读页从 Notebook 抽取同一题面与折页答案。</p>
+</article>
+    <nav class="pager" aria-label="翻页"></nav></main>
+    <aside class="toc"><nav aria-label="本页内容"><strong>本页内容</strong><a href="#哪些材料来自哪里">哪些材料来自哪里</a><a href="#复验记录">复验记录</a><a href="#如何引用一次结果">如何引用一次结果</a><a href="#选读试读和离线阅读">选读、试读和离线阅读</a></nav><div class="tools"><a href="https://github.com/qiyueqiu/rl-decision-lab/blob/v0.2.0/SOURCES.md">查看源文件 ↗</a><a href="run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版 ↓</a><a href="#main">回页首 ↑</a></div></aside></div>
+<footer><div><span>强化学习决策实验室　v0.2.0</span>
+<nav aria-label="更多资料"><a href="basics.html">前置知识</a><a href="run.html">运行说明</a><a href="https://github.com/qiyueqiu/rl-decision-lab/releases/download/v0.2.0/rl-decision-lab-v0.2.0.zip">下载离线版</a>
+<a href="sources.html">资料来源</a><a href="license.html">许可</a>
+<a href="LICENSES/KaTeX-MIT.txt">KaTeX</a><a href="contribute.html">勘误</a></nav></div></footer>
+<dialog id="search" aria-label="查找章节"><form method="dialog"><input type="search" placeholder="搜索标题、问题或算法名" autocomplete="off" aria-label="查找章节" id="query"><button>关闭</button></form>
+<div class="match" aria-live="polite"></div><div class="matches"></div></dialog>
+<dialog id="zoom" aria-label="放大图像"><form method="dialog"><button>关闭</button></form><img alt=""></dialog>
+</body></html>
