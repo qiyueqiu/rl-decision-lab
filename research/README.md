@@ -112,6 +112,6 @@ R1 至 R9 是本篇的主题编号。九章均可独立运行。第 1、4、6 �
 
 第 4 章先读取[三组旧版记录](pendulum/pilot.csv)，再读取[两组订正后的对照](pendulum/density.csv)。两批共用同一份日志。先猜平均回报提高是否意味着多数起点都能获益，再看图 4-2。日常阅读无需重新训练。完整复验时保留[采集脚本](pendulum/reproduce.py)、[模型](pendulum/models.py)和[单摆](../course/rl_pendulum.py)原来的相对位置，从空目录运行采集脚本。下列步骤仅针对迷宫。
 
-1. 选择 Python (hrl) 内核，在本目录打开第 1 章。它会读取 [maze_results.csv](maze_results.csv) 和 [maze_control.csv](maze_control.csv)，不改动历史记录。
+1. 选择 [准备好的 Python 内核](../RUNNING.md)，在本目录打开第 1 章。它会读取 [maze_results.csv](maze_results.csv) 和 [maze_control.csv](maze_control.csv)，不改动历史记录。
 2. 阅读[研究简报](01-review.md)，核对[原始 240 条记录](maze_results.csv)和[四组对照 80 条记录](maze_control.csv)的区别。
 3. 从头运行[动态迷宫实验](01-changing-maze.ipynb)。它会把同名 CSV 和图放进工作目录下新建的 `maze-run-*` 子目录，保留随书文件。计时受机器负载影响。比较时先核对种子、条件、学习状态和目标计数。

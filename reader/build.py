@@ -100,8 +100,8 @@ def adapt(markup, src, page, key, label):
         attr='href' if tag.name=='a' else 'src'
         url=urlsplit(tag[attr])
         # 本站在在线和离线两种方式下使用同一组书页。
-        if tag[attr]=="https://qiyueqiu.github.io/rl-decision-lab/trial.html":
-            tag[attr]=rel(page,"trial.html")
+        if tag[attr] in ("https://qiyueqiu.github.io/rl-decision-lab/","https://qiyueqiu.github.io/rl-decision-lab/trial.html"):
+            tag[attr]=rel(page,"trial.html" if url.path.endswith("trial.html") else "index.html")
             continue
         if url.scheme and url.scheme not in ['https','http']:raise ValueError(tag[attr])
         if url.scheme or url.netloc:
@@ -215,8 +215,16 @@ def assets():
     for name in ['实验场.html','驾驶场.html']:
         dest=OUT/'projects'/name
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text((source/name).read_text(encoding='utf-8').replace('<div class="links">','<div class="links"><a href="../index.html">阅读站</a>'),encoding='utf-8')
-    shutil.copytree(source/'lab',OUT/'projects/lab')
+        markup=(source/name).read_text(encoding='utf-8')
+        if name=='实验场.html':
+            markup=markup.replace('<div class="links">','<div class="links"><a href="../index.html">阅读站</a>')
+        else:
+            markup=markup.replace('<nav>','<nav><a href="../index.html" style="color:white">阅读站</a>',1)
+        dest.write_text(markup,encoding='utf-8')
+    lab_assets=OUT/'projects/lab'
+    lab_assets.mkdir()
+    for script in ("city.js","core.js","flight.js","policy.js","routes.js","studio.css","studio.js","workshop.js"):
+        shutil.copyfile(source/'lab'/script,lab_assets/script)
     path=OUT/'projects/lab/studio.js'
     s=path.read_text(encoding='utf-8')
     s,n=re.subn(r'(\$\("lesson"\)\.href=).*?;',r'\1String(number).padStart(2,"0")+".html";',s)
